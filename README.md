@@ -28,6 +28,9 @@ so lassen sie sich hier schon ausprobieren. Zurzeit:
 - `1917-gridfinity-groesse.patch` – Gridfinity-Behälter und -Tabletts so groß,
   wie das gewählte Druckbett reicht (Discussion #1917; Zweig
   `gridfinity-larger-boxes-1917` in marcus040473/layerling).
+- `bauteile-modellhaeuser.patch` – Bauteile für Modellhäuser: 60 Türen, Fenster,
+  Gauben, Kamine, Schilder und Wasserspeier in 9 Stilen, in der Formen-Bibliothek
+  unter „Häuser & Bauteile“ (Zweig `ccr-08f16cc1-bg21zf` in marcus040473/layerling).
 
 Ausbauen: die Datei löschen. Passt eine Datei nicht mehr, wird sie übersprungen
 (Warnung unter Actions), die Seite wird trotzdem gebaut.
