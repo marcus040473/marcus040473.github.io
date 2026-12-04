@@ -31,6 +31,11 @@ so lassen sie sich hier schon ausprobieren. Zurzeit:
 - `bauteile-modellhaeuser.patch` – Bauteile für Modellhäuser: 60 Türen, Fenster,
   Gauben, Kamine, Schilder und Wasserspeier in 9 Stilen, in der Formen-Bibliothek
   unter „Häuser & Bauteile“ (Zweig `ccr-08f16cc1-bg21zf` in marcus040473/layerling).
+- `skadis-halter.patch` – Skådis-Halter: Generator für Halter am IKEA-Skådis-Brett
+  (5 Grundformen, 30 Vorlagen, Beschriftung, Magnetfächer, Passungstest), in der
+  Formen-Bibliothek neben Stefans Skådis-Haken (Zweig `skadis-generator` in
+  marcus040473/layerling). Baut auf `bauteile-modellhaeuser.patch` auf: Wird
+  diese ausgebaut, muss der Skådis-Halter neu erzeugt werden.
 
 Ausbauen: die Datei löschen. Passt eine Datei nicht mehr, wird sie übersprungen
 (Warnung unter Actions), die Seite wird trotzdem gebaut.
