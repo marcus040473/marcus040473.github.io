@@ -25,12 +25,10 @@ und von Hand unter **Actions → Layerling-Webseite → Run workflow**.
 [`testaenderungen/`](testaenderungen/) und werden beim Bauen dazugenommen –
 so lassen sie sich hier schon ausprobieren. Zurzeit:
 
-- `1917-gridfinity-groesse.patch` – Gridfinity-Behälter und -Tabletts so groß,
-  wie das gewählte Druckbett reicht (Discussion #1917; Zweig
-  `gridfinity-larger-boxes-1917` in marcus040473/layerling).
-- `bauteile-modellhaeuser.patch` – Bauteile für Modellhäuser: 60 Türen, Fenster,
-  Gauben, Kamine, Schilder und Wasserspeier in 9 Stilen, in der Formen-Bibliothek
-  unter „Häuser & Bauteile“ (Zweig `ccr-08f16cc1-bg21zf` in marcus040473/layerling).
+- `bauteile-modellhaeuser.patch` – Bauteile für Modellhäuser: Türen, Fenster,
+  Gauben, Kamine und Schilder in mehreren Stilen, in der Formen-Bibliothek
+  (PR #2422 bei Stefan, Zweig `model-house-building-parts` in
+  marcus040473/layerling; die Datei ist auf `marcus` angepasst).
 
 Ausbauen: die Datei löschen. Passt eine Datei nicht mehr, wird sie übersprungen
 (Warnung unter Actions), die Seite wird trotzdem gebaut.
