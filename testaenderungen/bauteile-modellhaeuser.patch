@@ -1,4 +1,4 @@
-From c5864c6cb6eb2ba692f18ef9f52b2c0a7440f005 Mon Sep 17 00:00:00 2001
+From 0add8779a4b3acf5314bafc2ef6f6f6a01579a93 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 4 Dec 2026 20:04:18 +0000
 Subject: [PATCH] Building parts for model houses: doors, windows, dormers,
@@ -128,7 +128,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
  create mode 100644 tests/unit/archPart.test.ts
 
 diff --git a/.agents/skills/layerling-mcp-skill/SKILL.md b/.agents/skills/layerling-mcp-skill/SKILL.md
-index 2278155eb..85bdd3c91 100644
+index e12bbb2a1..7698c06f4 100644
 --- a/.agents/skills/layerling-mcp-skill/SKILL.md
 +++ b/.agents/skills/layerling-mcp-skill/SKILL.md
 @@ -86,6 +86,7 @@ layerling_list_objects({ editorNumber })
@@ -143,13 +143,13 @@ index 2278155eb..85bdd3c91 100644
  
  Creating
  - `shape_settings` - the settings of a shape kind; ask before using any beyond the ones `create_shape` shows.
--- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), box generator (a box, its lid or a loose insert from settings: one shape per part), screw holes, ports, enclosure parts, loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
-+- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), box generator (a box, its lid or a loose insert from settings: one shape per part), screw holes, ports, enclosure parts, building parts for model houses (`archPart`), loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
+-- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), screw holes, ports, enclosure parts, loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
++- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), screw holes, ports, enclosure parts, building parts for model houses (`archPart`), loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
  - `text_block` (several lines), `layer_text` / `layer_icon` (layered multicolour text or SVG icon tag), `create_qr_code`, `create_sbc_board` (Raspberry Pi, ESP32, Arduino ... true to size), `create_fan`, `create_folding_handle` (a carry handle that folds flat, printed in place with its lugs and pins, on a face or in a tray of its own), `create_tool_insert` (a tray with pockets fitted to tools, from a photo of them on a sheet of paper or from an SVG; box insert or Gridfinity block), `reference_image`.
  - `sweep_sketch` (a section along a path), `loft_sketches` (between two sketch bodies), `sketch_from_section`, `sketch_from_face` (start a mating part from an outline), `sketch_from_outline` (whole objects seen onto the workplane).
  - `import_file` (STL, OBJ, 3MF, STEP, SVG, DXF, ZIP), `import_mesh` (raw triangles), `add_font` / `list_fonts`.
 diff --git a/.claude/skills/layerling-mcp-skill/SKILL.md b/.claude/skills/layerling-mcp-skill/SKILL.md
-index 2278155eb..85bdd3c91 100644
+index e12bbb2a1..7698c06f4 100644
 --- a/.claude/skills/layerling-mcp-skill/SKILL.md
 +++ b/.claude/skills/layerling-mcp-skill/SKILL.md
 @@ -86,6 +86,7 @@ layerling_list_objects({ editorNumber })
@@ -164,8 +164,8 @@ index 2278155eb..85bdd3c91 100644
  
  Creating
  - `shape_settings` - the settings of a shape kind; ask before using any beyond the ones `create_shape` shows.
--- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), box generator (a box, its lid or a loose insert from settings: one shape per part), screw holes, ports, enclosure parts, loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
-+- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), box generator (a box, its lid or a loose insert from settings: one shape per part), screw holes, ports, enclosure parts, building parts for model houses (`archPart`), loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
+-- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), screw holes, ports, enclosure parts, loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
++- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), screw holes, ports, enclosure parts, building parts for model houses (`archPart`), loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
  - `text_block` (several lines), `layer_text` / `layer_icon` (layered multicolour text or SVG icon tag), `create_qr_code`, `create_sbc_board` (Raspberry Pi, ESP32, Arduino ... true to size), `create_fan`, `create_folding_handle` (a carry handle that folds flat, printed in place with its lugs and pins, on a face or in a tray of its own), `create_tool_insert` (a tray with pockets fitted to tools, from a photo of them on a sheet of paper or from an SVG; box insert or Gridfinity block), `reference_image`.
  - `sweep_sketch` (a section along a path), `loft_sketches` (between two sketch bodies), `sketch_from_section`, `sketch_from_face` (start a mating part from an outline), `sketch_from_outline` (whole objects seen onto the workplane).
  - `import_file` (STL, OBJ, 3MF, STEP, SVG, DXF, ZIP), `import_mesh` (raw triangles), `add_font` / `list_fonts`.
@@ -1391,10 +1391,10 @@ literal 0
 HcmV?d00001
 
 diff --git a/apps/web/src/components/LayerlingEditor.tsx b/apps/web/src/components/LayerlingEditor.tsx
-index 5b7fb7bab..e7a5a1a6f 100644
+index d44da7cf9..dc792077f 100644
 --- a/apps/web/src/components/LayerlingEditor.tsx
 +++ b/apps/web/src/components/LayerlingEditor.tsx
-@@ -345,6 +345,7 @@ import { normalizeSurfaceTexture, SURFACE_TEXTURE_AXES, SURFACE_TEXTURE_CAP_EDGE
+@@ -344,6 +344,7 @@ import { normalizeSurfaceTexture, SURFACE_TEXTURE_AXES, SURFACE_TEXTURE_CAP_EDGE
  import { useToolForBody } from "@/lib/toolSidebar";
  import { normalizeSurfaceTextureOwnImage, SURFACE_TEXTURE_OWN_IMAGE_SIZE } from "@/lib/surfaceTextureImages";
  import { SURFACE_TEXT_FONTS, surfaceTextOutline } from "@/lib/surfaceTextOutline";
@@ -1402,7 +1402,7 @@ index 5b7fb7bab..e7a5a1a6f 100644
  import { canChangeSurfaceTexture, canTextureSurface, isSurfacePatternBundle, offersSurfaceTexture, offersSurfaceTextureMask, rememberPatternColor, sceneWithSurfaceBody, shapeUnderSurfaceTexture, surfaceTextureEntry, surfaceTextureGoldShape, surfacePatternLabel, surfacePatternPartOf, surfacePatternPartWay, surfaceTextureResultShape, surfaceTextureInput, surfaceTextureMaskOf, surfaceTextureMasksFor, surfaceTextureLayersToMake, surfaceTextureLayerPlaced, mergedSurfaceTextureOutcome, textureSurfaceOffThread } from "@/lib/surfaceTextureShape";
  import { vaseSettingsFromRequest } from "@/lib/vaseRelief";
  import { normalizeVaseSettings, parseVaseSettingsInput } from "@/lib/vaseSettings";
-@@ -10503,7 +10504,7 @@ export function LayerlingEditor({
+@@ -10502,7 +10503,7 @@ export function LayerlingEditor({
      let shapes = next.shapes;
      if (plain !== body) {
        const remade = shapes.find((shape) => shape.id === body.id);
@@ -1411,7 +1411,7 @@ index 5b7fb7bab..e7a5a1a6f 100644
        if (!textured) {
          setNotice(t("lid.error.textureAgain"));
          return { ok: false as const, message: t("lid.error.textureAgain") };
-@@ -11473,7 +11474,7 @@ export function LayerlingEditor({
+@@ -11472,7 +11473,7 @@ export function LayerlingEditor({
        void (async () => {
          const rebuilt = await rehollowedShape(under, stale);
          if (!rebuilt) throw new Error("not rebuilt");
@@ -1420,7 +1420,7 @@ index 5b7fb7bab..e7a5a1a6f 100644
          if (!textured) throw new Error("no texture");
          if (replaceRebuiltShape(stale.id, fingerprint, textured)) setNotice(t("status.shellRebuilt", { size: Number((shellRebuildEntry(rebuilt)?.feature.amount ?? 0).toFixed(2)) }));
        })()
-@@ -15586,7 +15587,8 @@ export function LayerlingEditor({
+@@ -15579,7 +15580,8 @@ export function LayerlingEditor({
        // Several layers are made one after the other on the same body, each on the faces it takes (see surfaceTextureLayersToMake).
        let positions: Float64Array = surfaceTextureInput(source);
        for (const layer of surfaceTextureLayersToMake(used, usedLayers)) {
@@ -1430,7 +1430,7 @@ index 5b7fb7bab..e7a5a1a6f 100644
          outcomes.push(made);
          positions = made.positions;
        }
-@@ -16327,6 +16329,19 @@ export function LayerlingEditor({
+@@ -16229,6 +16231,19 @@ export function LayerlingEditor({
      return settings ? { settings, onRegenerate: regenerateSelectedFoldingHandle } : null;
    }, [regenerateSelectedFoldingHandle, selectedShape, selectedShapes.length]);
  
@@ -1450,7 +1450,7 @@ index 5b7fb7bab..e7a5a1a6f 100644
    const sbcBoardControls = useMemo(() => {
      const settings = selectedShapes.length === 1 && !bodyLocked(selectedShape) ? sbcBoardOf(selectedShape) : null;
      return settings ? { settings, onRegenerate: regenerateSelectedSbcBoard } : null;
-@@ -17227,6 +17242,20 @@ export function LayerlingEditor({
+@@ -17129,6 +17144,20 @@ export function LayerlingEditor({
            if (shape.kind === "cove" && params.coveLand !== undefined) shape = { ...shape, coveLand: mcpCoveLand(params.coveLand, shapeWidth(shape), shape.height) };
            if (shape.kind === "cove" && params.coveRadius !== undefined) shape = { ...shape, coveRadius: mcpCoveRadius(params.coveRadius, shapeWidth(shape), shape.height, shape.coveLand ?? 0) };
            if (typeof params.tubeBoreHole === "boolean" && (shape.kind === "tube" || shape.kind === "ring" || shape.kind === "bentTube")) shape = { ...shape, tubeBoreHole: params.tubeBoreHole || undefined };
@@ -1471,7 +1471,7 @@ index 5b7fb7bab..e7a5a1a6f 100644
            if (shape.kind === "thread") {
              shape = applyMcpThreadSettings(shape, shapeParams, true);
            }
-@@ -17477,6 +17506,13 @@ export function LayerlingEditor({
+@@ -17379,6 +17408,13 @@ export function LayerlingEditor({
          // A filleted tube is a mesh, which the shape's own settings below do not cover; its bore still can cut (#1067).
          if (typeof params.tubeBoreHole === "boolean" && tubeBeforeEdgeTreatments(target)) patch.tubeBoreHole = params.tubeBoreHole;
          if (target.kind === "slot" && params.slotEndRatio !== undefined) patch.slotEndRatio = mcpSlotEndRatio(params.slotEndRatio);
@@ -1485,7 +1485,7 @@ index 5b7fb7bab..e7a5a1a6f 100644
          if (target.kind === "cove" && (params.coveRadius !== undefined || params.coveLand !== undefined)) {
            const coveWidth = mcpNumber(params.width, shapeWidth(target));
            const coveHeight = mcpNumber(params.height, target.height);
-@@ -19808,7 +19844,7 @@ export function LayerlingEditor({
+@@ -19710,7 +19746,7 @@ export function LayerlingEditor({
          const outcomes: Awaited<ReturnType<typeof textureSurfaceOffThread>>[] = [];
          let layerPositions: Float64Array = surfaceTextureInput(source);
          for (const layer of surfaceTextureLayersToMake(settings, layerSettings)) {
@@ -1494,7 +1494,7 @@ index 5b7fb7bab..e7a5a1a6f 100644
            outcomes.push(made);
            layerPositions = made.positions;
          }
-@@ -24427,6 +24463,7 @@ export function LayerlingEditor({
+@@ -24326,6 +24362,7 @@ export function LayerlingEditor({
            onTextTags={selectedShapes.length === 1 && offersTextLayers(selectedShape) ? makeTextTags : undefined}
            onTextBlock={selectedShapes.length === 1 && offersTextBlock(selectedShape) && !historyViewState ? makeTextBlock : undefined}
            onFixKeyringTab={selectedShapes.length === 1 && selectedShape?.keyringTab && !historyViewState ? () => void fixKeyringTab() : undefined}
@@ -1502,7 +1502,7 @@ index 5b7fb7bab..e7a5a1a6f 100644
            onPortPresetWithScrewHoles={selectedShapes.length === 1 && selectedShape?.kind === "port" && !historyViewState ? choosePortPresetWithScrewHoles : undefined}
            textLayerStack={selectedNameTag}
            iconTag={historyViewState ? null : iconTagControls}
-@@ -25562,15 +25599,18 @@ export function LayerlingEditor({
+@@ -25461,15 +25498,18 @@ export function LayerlingEditor({
  }
  
  
@@ -1525,10 +1525,10 @@ index 5b7fb7bab..e7a5a1a6f 100644
      positions = made.positions;
    }
 diff --git a/apps/web/src/components/WorkplaneViewport.tsx b/apps/web/src/components/WorkplaneViewport.tsx
-index f2eaed3d6..5f5d2c5ec 100644
+index 0fd92ae64..b22ffd064 100644
 --- a/apps/web/src/components/WorkplaneViewport.tsx
 +++ b/apps/web/src/components/WorkplaneViewport.tsx
-@@ -337,6 +337,8 @@ type WorkplaneViewportProps = {
+@@ -331,6 +331,8 @@ type WorkplaneViewportProps = {
    onTextBlock?: (lines: string[], options: TextBlockOptions) => void;
    /** Fixes the selected key ring tab to the nearest tag, where it was put (#598). */
    onFixKeyringTab?: () => void;
@@ -1537,7 +1537,7 @@ index f2eaed3d6..5f5d2c5ec 100644
    /** Puts the selected D-Sub opening's screw holes beside it. */
    onPortPresetWithScrewHoles?: (patch: Partial<WorkplaneShape>) => void;
    /** The selected name tag as its card shows it (#215). */
-@@ -2024,6 +2026,7 @@ export function WorkplaneViewport({
+@@ -2015,6 +2017,7 @@ export function WorkplaneViewport({
    onTextTags,
    onTextBlock,
    onFixKeyringTab,
@@ -1545,7 +1545,7 @@ index f2eaed3d6..5f5d2c5ec 100644
    onPortPresetWithScrewHoles,
    textLayerStack,
    iconTag,
-@@ -11287,6 +11290,7 @@ export function WorkplaneViewport({
+@@ -11255,6 +11258,7 @@ export function WorkplaneViewport({
            onTextTags={onTextTags}
            onTextBlock={onTextBlock}
            onFixKeyringTab={onFixKeyringTab}
@@ -1568,10 +1568,10 @@ index 6a56d56aa..fa5978f5f 100644
    };
    const addSketchShapeFromMenu = (primitive: SketchPrimitive) => {
 diff --git a/apps/web/src/components/workplane/ShapeInspector.tsx b/apps/web/src/components/workplane/ShapeInspector.tsx
-index 7b91baa58..4b9827b48 100644
+index b83ecedb9..c4cbbaa0a 100644
 --- a/apps/web/src/components/workplane/ShapeInspector.tsx
 +++ b/apps/web/src/components/workplane/ShapeInspector.tsx
-@@ -192,7 +192,7 @@ import {
+@@ -191,7 +191,7 @@ import {
  import { alignBounds } from "@/lib/alignSize";
  import { fullCircleWrapDiameter } from "@/lib/cylinderWrap";
  import { currentLengthUnitLabel, displayStepFromMillimeters, formatFractionalInches, formatLengthMm, showsInchFractions, displayToMillimeters, formatMeasurementNumber, lengthDisplayUnit, localDecimals, measurementOptionLabel, millimetersToDisplay, parseMeasurementInput, resolveMeasurementInput } from "@/lib/measurementUnits";
@@ -1580,7 +1580,7 @@ index 7b91baa58..4b9827b48 100644
  import { localizedError } from "@/lib/userErrors";
  import { normalizeHexColor } from "@/lib/coloredImport";
  import { displayShapeName, makeShapeFromAsset, renamedShapeName, shapeAssetDefaultDimensions } from "@/lib/shapeCatalog";
-@@ -221,6 +221,8 @@ import { DEFAULT_DRILL_POINT_ANGLE, DRILL_POINT_ANGLES, MAX_DRILL_POINT_ANGLE, M
+@@ -220,6 +220,8 @@ import { DEFAULT_DRILL_POINT_ANGLE, DRILL_POINT_ANGLES, MAX_DRILL_POINT_ANGLE, M
  import { DEFAULT_CORNER_RELIEF, MAX_CORNER_RELIEF, MIN_CORNER_RELIEF, normalizeCornerRelief, shapeTakesCornerRelief } from "@/lib/cornerRelief";
  import { MAX_TEARDROP_TIP_ANGLE, MIN_TEARDROP_TIP_ANGLE, normalizeTeardropTipAngle, teardropHeightForTipAngle, teardropTipAngle } from "@/lib/teardropGeometry";
  import { coveLand, coveMaxLand, coveMinRadius, coveRadius, normalizeCoveLand, normalizeCoveRadius } from "@/lib/coveGeometry";
@@ -1589,16 +1589,16 @@ index 7b91baa58..4b9827b48 100644
  import { MAX_WEDGE_ANGLE, MIN_WEDGE_ANGLE, wedgeAngle, wedgeHeightForAngle } from "@/lib/wedgeAngle";
  import { MAX_PORT_CLEARANCE, maxPortCorner, normalizePortClearance, normalizePortCorner, PORT_PRESET_ORDER, PORT_PRESETS, portPresetFor, portPresetSize, type PortPreset } from "@/lib/portGeometry";
  import {
-@@ -922,7 +924,7 @@ function scrollingAncestor(element: HTMLElement): HTMLElement | null {
+@@ -887,7 +889,7 @@ function scrollingAncestor(element: HTMLElement): HTMLElement | null {
  export function propertyUsesLengthUnit(rowKey: string) {
    // A plant pot's and a lampshade's own blocks hold the same rows as the bottom's and the accessories' cards.
    const key = rowKey.replace(/^(vaseSaucer|vaseInner|vaseWall)\./, "vaseParts.").replace(/^vaseUse\./, "vaseFloor.");
--  return ["pattiesGap", "pattiesFrame", "pattiesChamfer", "pattiesBase", "pattiesFanTop", "pattiesFanBottom", "pattiesFanSide", "boxWall", "boxFloor", "boxCornerRadius", "boxDivider", "boxLidPlate", "boxFit", "textLineWidth", "textBlockGap", "textEdgeSize", "letterSize", "flushDepth", "iconWidth", "keyringDiameter", "keyringAlong", "positionX", "positionY", "positionZ", "pivotX", "pivotY", "pivotZ", "radius", "length", "width", "height", "bevel", "topRadius", "baseRadius", "curvedConeTop", "thickness", "outerDiameter", "innerDiameter", "textRadius", "extrudeTopOffsetX", "extrudeTopOffsetZ", "toothSize", "toothWidth", "gearBacklash", "centerHole", "slotSmallEnd", "slotCentreDistance", "torusTube", "sketchLineWidth", "sketchCuttingEdge", "topLength", "topWidth", "bottomLength", "bottomWidth", "diameter", "pitch", "clearance", "axialClearance", "boltClearance", "threadDepth", "threadCoreDiameter", "threadLength", "headHeight", "headDiameter", "collarHeight", "collarDiameter", "driveSize", "driveDepth", "chamfer", "chamferBottom", "headChamfer", "wire", "starOuterSize", "starInnerSize", "starOuterFillet", "starInnerFillet", "heartTipFillet", "crescentThickness", "crescentTipFillet", "sectorEndRadius", "honeycombCellSize", "honeycombWallThickness", "honeycombFrameWidth", "cornerFillet", "topBottomFillet", "bentTubeSize", "bentTubeInner", "bentTubeWall", "bentTubeSegmentLength", "bentTubeBendRadius", "dovetailNeckWidth", "dovetailClearance", "skadisPlate", "skadisClearance", "skadisDiameter", "skadisHolder", "skadisWall", "skadisFloor", "skadisCornerRadius", "skadisBoard", "skadisSpacer", "screwBossHole", "screwBossHoleDepth", "screwBossDiameter", "screwBossGussetHeight", "screwBossGussetThickness", "screwBossReach", "snapFitThickness", "snapFitUndercut", "snapFitClearance", "snapFitFoot", "ribLength", "ribThickness", "ribFootThickness", "portClearance", "hingePinDiameter", "hingeLeafThickness", "hingeClearance", "hingeCornerRadius", "hingeScrewDiameter", "hingeScrewSpacing", "hingeScrewAcross", "hingeNutWidth", "hingeSnapGrip", "screwHoleShaft", "screwHoleHeadDepth", "screwHoleSlotLength", "screwHoleRecess", "screwHoleChamfer", "screwHoleLengthBelowHead", "knurlDepth", "knurlChamfer", "loftBottomWidth", "loftBottomDepth", "loftTopWidth", "loftTopDepth", "loftBottomCorner", "loftTopCorner", "loftOffsetX", "loftOffsetZ", "loftWall", "loftTopWall", "loftSectionHeight", "loftSectionWidth", "loftSectionDepth", "loftSectionCorner", "loftSectionOffsetX", "loftSectionOffsetZ", "gridfinityLabelBackLength", "gridfinityLabelBackOffset", "gridfinityLabelBackWidth", "gridfinityLabelCornerSize", "gridfinityLabelTextSize", "gridfinityLabelFrontLength", "gridfinityLabelFrontOffset", "gridfinityLabelFrontWidth", "gridfinityLabelLeftLength", "gridfinityLabelLeftOffset", "gridfinityLabelLeftWidth", "gridfinityLabelRightLength", "gridfinityLabelRightOffset", "gridfinityLabelRightWidth", "gridfinityScoopRadius", "gridfinityFloorHeight", "gridfinityLipChamfer", "gridfinityWallThickness", "gridfinityDrawerWidth", "gridfinityDrawerDepth", "gridfinityPaddingBack", "gridfinityPaddingFront", "gridfinityPaddingLeft", "gridfinityPaddingRight", "gridfinityOverhangBack", "gridfinityOverhangFront", "gridfinityOverhangLeft", "gridfinityOverhangRight", "gridfinityOverhangChamfer", "gridfinityCornerRadius", "gridfinityBinCornerRadius", "gridfinitySwallowtailClearance", "gridfinityDividerThickness", "gridfinityDividerHeight", "gridfinityDividerPositionX", "gridfinityDividerPositionZ", "gridfinityCompartmentLabelWidth", "gridfinityOpeningCornerSize", "gridfinityOpeningDepthBack", "gridfinityOpeningDepthFront", "gridfinityOpeningDepthLeft", "gridfinityOpeningDepthRight", "gridfinityOpeningWidthBack", "gridfinityOpeningWidthFront", "gridfinityOpeningWidthLeft", "gridfinityOpeningWidthRight", "gridfinityOpeningDistanceBack", "gridfinityOpeningDistanceFront", "gridfinityOpeningDistanceLeft", "gridfinityOpeningDistanceRight", "surfaceSpacing", "surfaceDepth", "surfaceFade", "surfaceMargin", "surfaceCrackWidth", "surfaceCrackRecess", "surfaceTextSize", "surfaceCarbonCross", "surfaceBrickHeight", "surfaceBrickJoint", "surfaceTimberHeight", "surfaceTimberBeam", "surfaceStoneJoint", "surfaceTileGap", "surfaceRingWidth", "surfaceTileHeight", "vasePrint.wall", "vasePrint.bottom", "vasePrint.rimEdgeSize", "vasePrint.baseEdgeSize", "vasePattern.ribDepth", "vasePattern.stripeDepth", "vasePattern.voronoiCell", "vasePattern.voronoiGap", "vasePattern.voronoiDepth", "vasePattern.waveAmplitude", "vasePattern.reliefDepth", "vasePatternMore.zoneFade", "vase.wall", "vase.bottom", "vase.ribDepth", "vase.stripeDepth", "vase.voronoiCell", "vase.voronoiGap", "vase.voronoiDepth", "vase.waveAmplitude", "vaseFloor.drainDiameter", "vaseFloor.floorSlope", "vaseFloor.footHeight", "vaseFloor.rubberFootDiameter", "vaseFloor.rubberFootDepth", "vaseFloor.cutoutSize", "vaseFloor.cutoutWeb", "vaseFloor.lampHole", "vaseFloor.puckDiameter", "vaseFloor.lampNotch", "vaseFloor.lampNotchHeight", "vaseFloor.reinforceDepth", "vaseFloor.slitWidth", "vaseFloor.lineWidth", "vasePrint.lineWidth", "vaseParts.legHeight", "vaseParts.legDiameter", "vaseParts.saucerHeight", "vaseParts.saucerGap", "vaseParts.saucerWall", "vaseParts.saucerRise", "vaseParts.magnetDiameter", "vaseParts.magnetHeight", "vaseParts.lampWallScrew", "vaseFloor.lampWallScrew", "vaseParts.insertWall", "vaseParts.insertStandoff", "vaseParts.reservoirHeight", "vaseParts.frogHole", "vaseParts.tubeDiameter", "vaseParts.lidClearance", "vaseParts.lidThickness", "vaseParts.lidDepth", "vaseParts.lidHeight", "vaseParts.lidJoint", "vaseParts.threadPitch", "vaseParts.fitClearance", "torusWall", "boxFrameX", "boxFrameY", "boxFrameZ", "vase.rimEdgeSize", "vase.baseEdgeSize"].includes(key);
-+  return ["pattiesGap", "pattiesFrame", "pattiesChamfer", "pattiesBase", "pattiesFanTop", "pattiesFanBottom", "pattiesFanSide", "boxWall", "boxFloor", "boxCornerRadius", "boxDivider", "boxLidPlate", "boxFit", "textLineWidth", "textBlockGap", "textEdgeSize", "letterSize", "flushDepth", "iconWidth", "keyringDiameter", "keyringAlong", "positionX", "positionY", "positionZ", "pivotX", "pivotY", "pivotZ", "radius", "length", "width", "height", "bevel", "topRadius", "baseRadius", "curvedConeTop", "thickness", "outerDiameter", "innerDiameter", "textRadius", "extrudeTopOffsetX", "extrudeTopOffsetZ", "toothSize", "toothWidth", "gearBacklash", "centerHole", "slotSmallEnd", "slotCentreDistance", "torusTube", "sketchLineWidth", "sketchCuttingEdge", "topLength", "topWidth", "bottomLength", "bottomWidth", "diameter", "pitch", "clearance", "axialClearance", "boltClearance", "threadDepth", "threadCoreDiameter", "threadLength", "headHeight", "headDiameter", "collarHeight", "collarDiameter", "driveSize", "driveDepth", "chamfer", "chamferBottom", "headChamfer", "wire", "starOuterSize", "starInnerSize", "starOuterFillet", "starInnerFillet", "heartTipFillet", "crescentThickness", "crescentTipFillet", "sectorEndRadius", "honeycombCellSize", "honeycombWallThickness", "honeycombFrameWidth", "cornerFillet", "topBottomFillet", "bentTubeSize", "bentTubeInner", "bentTubeWall", "bentTubeSegmentLength", "bentTubeBendRadius", "dovetailNeckWidth", "dovetailClearance", "skadisPlate", "skadisClearance", "skadisDiameter", "skadisHolder", "skadisWall", "skadisFloor", "skadisCornerRadius", "skadisBoard", "skadisSpacer", "screwBossHole", "screwBossHoleDepth", "screwBossDiameter", "screwBossGussetHeight", "screwBossGussetThickness", "screwBossReach", "snapFitThickness", "snapFitUndercut", "snapFitClearance", "snapFitFoot", "ribLength", "ribThickness", "ribFootThickness", "portClearance", "hingePinDiameter", "hingeLeafThickness", "hingeClearance", "hingeCornerRadius", "hingeScrewDiameter", "hingeScrewSpacing", "hingeScrewAcross", "hingeNutWidth", "hingeSnapGrip", "screwHoleShaft", "screwHoleHeadDepth", "screwHoleSlotLength", "screwHoleRecess", "screwHoleChamfer", "screwHoleLengthBelowHead", "knurlDepth", "knurlChamfer", "loftBottomWidth", "loftBottomDepth", "loftTopWidth", "loftTopDepth", "loftBottomCorner", "loftTopCorner", "loftOffsetX", "loftOffsetZ", "loftWall", "loftTopWall", "loftSectionHeight", "loftSectionWidth", "loftSectionDepth", "loftSectionCorner", "loftSectionOffsetX", "loftSectionOffsetZ", "gridfinityLabelBackLength", "gridfinityLabelBackOffset", "gridfinityLabelBackWidth", "gridfinityLabelCornerSize", "gridfinityLabelTextSize", "gridfinityLabelFrontLength", "gridfinityLabelFrontOffset", "gridfinityLabelFrontWidth", "gridfinityLabelLeftLength", "gridfinityLabelLeftOffset", "gridfinityLabelLeftWidth", "gridfinityLabelRightLength", "gridfinityLabelRightOffset", "gridfinityLabelRightWidth", "gridfinityScoopRadius", "gridfinityFloorHeight", "gridfinityLipChamfer", "gridfinityWallThickness", "gridfinityDrawerWidth", "gridfinityDrawerDepth", "gridfinityPaddingBack", "gridfinityPaddingFront", "gridfinityPaddingLeft", "gridfinityPaddingRight", "gridfinityOverhangBack", "gridfinityOverhangFront", "gridfinityOverhangLeft", "gridfinityOverhangRight", "gridfinityOverhangChamfer", "gridfinityCornerRadius", "gridfinityBinCornerRadius", "gridfinitySwallowtailClearance", "gridfinityDividerThickness", "gridfinityDividerHeight", "gridfinityDividerPositionX", "gridfinityDividerPositionZ", "gridfinityCompartmentLabelWidth", "gridfinityOpeningCornerSize", "gridfinityOpeningDepthBack", "gridfinityOpeningDepthFront", "gridfinityOpeningDepthLeft", "gridfinityOpeningDepthRight", "gridfinityOpeningWidthBack", "gridfinityOpeningWidthFront", "gridfinityOpeningWidthLeft", "gridfinityOpeningWidthRight", "gridfinityOpeningDistanceBack", "gridfinityOpeningDistanceFront", "gridfinityOpeningDistanceLeft", "gridfinityOpeningDistanceRight", "surfaceSpacing", "surfaceDepth", "surfaceFade", "surfaceMargin", "surfaceCrackWidth", "surfaceCrackRecess", "surfaceTextSize", "surfaceCarbonCross", "surfaceBrickHeight", "surfaceBrickJoint", "surfaceTimberHeight", "surfaceTimberBeam", "surfaceStoneJoint", "surfaceTileGap", "surfaceRingWidth", "surfaceTileHeight", "vasePrint.wall", "vasePrint.bottom", "vasePrint.rimEdgeSize", "vasePrint.baseEdgeSize", "vasePattern.ribDepth", "vasePattern.stripeDepth", "vasePattern.voronoiCell", "vasePattern.voronoiGap", "vasePattern.voronoiDepth", "vasePattern.waveAmplitude", "vasePattern.reliefDepth", "vasePatternMore.zoneFade", "vase.wall", "vase.bottom", "vase.ribDepth", "vase.stripeDepth", "vase.voronoiCell", "vase.voronoiGap", "vase.voronoiDepth", "vase.waveAmplitude", "vaseFloor.drainDiameter", "vaseFloor.floorSlope", "vaseFloor.footHeight", "vaseFloor.rubberFootDiameter", "vaseFloor.rubberFootDepth", "vaseFloor.cutoutSize", "vaseFloor.cutoutWeb", "vaseFloor.lampHole", "vaseFloor.puckDiameter", "vaseFloor.lampNotch", "vaseFloor.lampNotchHeight", "vaseFloor.reinforceDepth", "vaseFloor.slitWidth", "vaseFloor.lineWidth", "vasePrint.lineWidth", "vaseParts.legHeight", "vaseParts.legDiameter", "vaseParts.saucerHeight", "vaseParts.saucerGap", "vaseParts.saucerWall", "vaseParts.saucerRise", "vaseParts.magnetDiameter", "vaseParts.magnetHeight", "vaseParts.lampWallScrew", "vaseFloor.lampWallScrew", "vaseParts.insertWall", "vaseParts.insertStandoff", "vaseParts.reservoirHeight", "vaseParts.frogHole", "vaseParts.tubeDiameter", "vaseParts.lidClearance", "vaseParts.lidThickness", "vaseParts.lidDepth", "vaseParts.lidHeight", "vaseParts.lidJoint", "vaseParts.threadPitch", "vaseParts.fitClearance", "torusWall", "boxFrameX", "boxFrameY", "boxFrameZ", "vase.rimEdgeSize", "vase.baseEdgeSize", "archPartWidth", "archPartHeight", "archPartRelief", "archPartSmokeDia", "archPartWall", "archPartClearance"].includes(key);
+-  return ["pattiesGap", "pattiesFrame", "pattiesChamfer", "pattiesBase", "pattiesFanTop", "pattiesFanBottom", "pattiesFanSide", "textLineWidth", "textBlockGap", "textEdgeSize", "letterSize", "flushDepth", "iconWidth", "keyringDiameter", "keyringAlong", "positionX", "positionY", "positionZ", "pivotX", "pivotY", "pivotZ", "radius", "length", "width", "height", "bevel", "topRadius", "baseRadius", "curvedConeTop", "thickness", "outerDiameter", "innerDiameter", "textRadius", "extrudeTopOffsetX", "extrudeTopOffsetZ", "toothSize", "toothWidth", "gearBacklash", "centerHole", "slotSmallEnd", "slotCentreDistance", "torusTube", "sketchLineWidth", "sketchCuttingEdge", "topLength", "topWidth", "bottomLength", "bottomWidth", "diameter", "pitch", "clearance", "axialClearance", "boltClearance", "threadDepth", "threadCoreDiameter", "threadLength", "headHeight", "headDiameter", "collarHeight", "collarDiameter", "driveSize", "driveDepth", "chamfer", "chamferBottom", "headChamfer", "wire", "starOuterSize", "starInnerSize", "starOuterFillet", "starInnerFillet", "heartTipFillet", "crescentThickness", "crescentTipFillet", "sectorEndRadius", "honeycombCellSize", "honeycombWallThickness", "honeycombFrameWidth", "cornerFillet", "topBottomFillet", "bentTubeSize", "bentTubeInner", "bentTubeWall", "bentTubeSegmentLength", "bentTubeBendRadius", "dovetailNeckWidth", "dovetailClearance", "skadisPlate", "skadisClearance", "skadisDiameter", "skadisHolder", "skadisWall", "skadisFloor", "skadisCornerRadius", "skadisBoard", "skadisSpacer", "screwBossHole", "screwBossHoleDepth", "screwBossDiameter", "screwBossGussetHeight", "screwBossGussetThickness", "screwBossReach", "snapFitThickness", "snapFitUndercut", "snapFitClearance", "snapFitFoot", "ribLength", "ribThickness", "ribFootThickness", "portClearance", "hingePinDiameter", "hingeLeafThickness", "hingeClearance", "hingeCornerRadius", "hingeScrewDiameter", "hingeScrewSpacing", "hingeScrewAcross", "hingeNutWidth", "hingeSnapGrip", "screwHoleShaft", "screwHoleHeadDepth", "screwHoleSlotLength", "screwHoleRecess", "screwHoleChamfer", "screwHoleLengthBelowHead", "knurlDepth", "knurlChamfer", "loftBottomWidth", "loftBottomDepth", "loftTopWidth", "loftTopDepth", "loftBottomCorner", "loftTopCorner", "loftOffsetX", "loftOffsetZ", "loftWall", "loftTopWall", "loftSectionHeight", "loftSectionWidth", "loftSectionDepth", "loftSectionCorner", "loftSectionOffsetX", "loftSectionOffsetZ", "gridfinityLabelBackLength", "gridfinityLabelBackOffset", "gridfinityLabelBackWidth", "gridfinityLabelCornerSize", "gridfinityLabelTextSize", "gridfinityLabelFrontLength", "gridfinityLabelFrontOffset", "gridfinityLabelFrontWidth", "gridfinityLabelLeftLength", "gridfinityLabelLeftOffset", "gridfinityLabelLeftWidth", "gridfinityLabelRightLength", "gridfinityLabelRightOffset", "gridfinityLabelRightWidth", "gridfinityScoopRadius", "gridfinityFloorHeight", "gridfinityLipChamfer", "gridfinityWallThickness", "gridfinityDrawerWidth", "gridfinityDrawerDepth", "gridfinityPaddingBack", "gridfinityPaddingFront", "gridfinityPaddingLeft", "gridfinityPaddingRight", "gridfinityOverhangBack", "gridfinityOverhangFront", "gridfinityOverhangLeft", "gridfinityOverhangRight", "gridfinityOverhangChamfer", "gridfinityCornerRadius", "gridfinityBinCornerRadius", "gridfinitySwallowtailClearance", "gridfinityDividerThickness", "gridfinityDividerHeight", "gridfinityDividerPositionX", "gridfinityDividerPositionZ", "gridfinityCompartmentLabelWidth", "gridfinityOpeningCornerSize", "gridfinityOpeningDepthBack", "gridfinityOpeningDepthFront", "gridfinityOpeningDepthLeft", "gridfinityOpeningDepthRight", "gridfinityOpeningWidthBack", "gridfinityOpeningWidthFront", "gridfinityOpeningWidthLeft", "gridfinityOpeningWidthRight", "gridfinityOpeningDistanceBack", "gridfinityOpeningDistanceFront", "gridfinityOpeningDistanceLeft", "gridfinityOpeningDistanceRight", "surfaceSpacing", "surfaceDepth", "surfaceFade", "surfaceMargin", "surfaceCrackWidth", "surfaceCrackRecess", "surfaceTextSize", "surfaceCarbonCross", "surfaceBrickHeight", "surfaceBrickJoint", "surfaceTimberHeight", "surfaceTimberBeam", "surfaceStoneJoint", "surfaceTileGap", "surfaceRingWidth", "surfaceTileHeight", "vasePrint.wall", "vasePrint.bottom", "vasePrint.rimEdgeSize", "vasePrint.baseEdgeSize", "vasePattern.ribDepth", "vasePattern.stripeDepth", "vasePattern.voronoiCell", "vasePattern.voronoiGap", "vasePattern.voronoiDepth", "vasePattern.waveAmplitude", "vasePattern.reliefDepth", "vasePatternMore.zoneFade", "vase.wall", "vase.bottom", "vase.ribDepth", "vase.stripeDepth", "vase.voronoiCell", "vase.voronoiGap", "vase.voronoiDepth", "vase.waveAmplitude", "vaseFloor.drainDiameter", "vaseFloor.floorSlope", "vaseFloor.footHeight", "vaseFloor.rubberFootDiameter", "vaseFloor.rubberFootDepth", "vaseFloor.cutoutSize", "vaseFloor.cutoutWeb", "vaseFloor.lampHole", "vaseFloor.puckDiameter", "vaseFloor.lampNotch", "vaseFloor.lampNotchHeight", "vaseFloor.reinforceDepth", "vaseFloor.slitWidth", "vaseFloor.lineWidth", "vasePrint.lineWidth", "vaseParts.legHeight", "vaseParts.legDiameter", "vaseParts.saucerHeight", "vaseParts.saucerGap", "vaseParts.saucerWall", "vaseParts.saucerRise", "vaseParts.magnetDiameter", "vaseParts.magnetHeight", "vaseParts.lampWallScrew", "vaseFloor.lampWallScrew", "vaseParts.insertWall", "vaseParts.insertStandoff", "vaseParts.reservoirHeight", "vaseParts.frogHole", "vaseParts.tubeDiameter", "vaseParts.lidClearance", "vaseParts.lidThickness", "vaseParts.lidDepth", "vaseParts.lidHeight", "vaseParts.lidJoint", "vaseParts.threadPitch", "vaseParts.fitClearance", "torusWall", "boxFrameX", "boxFrameY", "boxFrameZ", "vase.rimEdgeSize", "vase.baseEdgeSize"].includes(key);
++  return ["pattiesGap", "pattiesFrame", "pattiesChamfer", "pattiesBase", "pattiesFanTop", "pattiesFanBottom", "pattiesFanSide", "textLineWidth", "textBlockGap", "textEdgeSize", "letterSize", "flushDepth", "iconWidth", "keyringDiameter", "keyringAlong", "positionX", "positionY", "positionZ", "pivotX", "pivotY", "pivotZ", "radius", "length", "width", "height", "bevel", "topRadius", "baseRadius", "curvedConeTop", "thickness", "outerDiameter", "innerDiameter", "textRadius", "extrudeTopOffsetX", "extrudeTopOffsetZ", "toothSize", "toothWidth", "gearBacklash", "centerHole", "slotSmallEnd", "slotCentreDistance", "torusTube", "sketchLineWidth", "sketchCuttingEdge", "topLength", "topWidth", "bottomLength", "bottomWidth", "diameter", "pitch", "clearance", "axialClearance", "boltClearance", "threadDepth", "threadCoreDiameter", "threadLength", "headHeight", "headDiameter", "collarHeight", "collarDiameter", "driveSize", "driveDepth", "chamfer", "chamferBottom", "headChamfer", "wire", "starOuterSize", "starInnerSize", "starOuterFillet", "starInnerFillet", "heartTipFillet", "crescentThickness", "crescentTipFillet", "sectorEndRadius", "honeycombCellSize", "honeycombWallThickness", "honeycombFrameWidth", "cornerFillet", "topBottomFillet", "bentTubeSize", "bentTubeInner", "bentTubeWall", "bentTubeSegmentLength", "bentTubeBendRadius", "dovetailNeckWidth", "dovetailClearance", "skadisPlate", "skadisClearance", "skadisDiameter", "skadisHolder", "skadisWall", "skadisFloor", "skadisCornerRadius", "skadisBoard", "skadisSpacer", "screwBossHole", "screwBossHoleDepth", "screwBossDiameter", "screwBossGussetHeight", "screwBossGussetThickness", "screwBossReach", "snapFitThickness", "snapFitUndercut", "snapFitClearance", "snapFitFoot", "ribLength", "ribThickness", "ribFootThickness", "portClearance", "hingePinDiameter", "hingeLeafThickness", "hingeClearance", "hingeCornerRadius", "hingeScrewDiameter", "hingeScrewSpacing", "hingeScrewAcross", "hingeNutWidth", "hingeSnapGrip", "screwHoleShaft", "screwHoleHeadDepth", "screwHoleSlotLength", "screwHoleRecess", "screwHoleChamfer", "screwHoleLengthBelowHead", "knurlDepth", "knurlChamfer", "loftBottomWidth", "loftBottomDepth", "loftTopWidth", "loftTopDepth", "loftBottomCorner", "loftTopCorner", "loftOffsetX", "loftOffsetZ", "loftWall", "loftTopWall", "loftSectionHeight", "loftSectionWidth", "loftSectionDepth", "loftSectionCorner", "loftSectionOffsetX", "loftSectionOffsetZ", "gridfinityLabelBackLength", "gridfinityLabelBackOffset", "gridfinityLabelBackWidth", "gridfinityLabelCornerSize", "gridfinityLabelTextSize", "gridfinityLabelFrontLength", "gridfinityLabelFrontOffset", "gridfinityLabelFrontWidth", "gridfinityLabelLeftLength", "gridfinityLabelLeftOffset", "gridfinityLabelLeftWidth", "gridfinityLabelRightLength", "gridfinityLabelRightOffset", "gridfinityLabelRightWidth", "gridfinityScoopRadius", "gridfinityFloorHeight", "gridfinityLipChamfer", "gridfinityWallThickness", "gridfinityDrawerWidth", "gridfinityDrawerDepth", "gridfinityPaddingBack", "gridfinityPaddingFront", "gridfinityPaddingLeft", "gridfinityPaddingRight", "gridfinityOverhangBack", "gridfinityOverhangFront", "gridfinityOverhangLeft", "gridfinityOverhangRight", "gridfinityOverhangChamfer", "gridfinityCornerRadius", "gridfinityBinCornerRadius", "gridfinitySwallowtailClearance", "gridfinityDividerThickness", "gridfinityDividerHeight", "gridfinityDividerPositionX", "gridfinityDividerPositionZ", "gridfinityCompartmentLabelWidth", "gridfinityOpeningCornerSize", "gridfinityOpeningDepthBack", "gridfinityOpeningDepthFront", "gridfinityOpeningDepthLeft", "gridfinityOpeningDepthRight", "gridfinityOpeningWidthBack", "gridfinityOpeningWidthFront", "gridfinityOpeningWidthLeft", "gridfinityOpeningWidthRight", "gridfinityOpeningDistanceBack", "gridfinityOpeningDistanceFront", "gridfinityOpeningDistanceLeft", "gridfinityOpeningDistanceRight", "surfaceSpacing", "surfaceDepth", "surfaceFade", "surfaceMargin", "surfaceCrackWidth", "surfaceCrackRecess", "surfaceTextSize", "surfaceCarbonCross", "surfaceBrickHeight", "surfaceBrickJoint", "surfaceTimberHeight", "surfaceTimberBeam", "surfaceStoneJoint", "surfaceTileGap", "surfaceRingWidth", "surfaceTileHeight", "vasePrint.wall", "vasePrint.bottom", "vasePrint.rimEdgeSize", "vasePrint.baseEdgeSize", "vasePattern.ribDepth", "vasePattern.stripeDepth", "vasePattern.voronoiCell", "vasePattern.voronoiGap", "vasePattern.voronoiDepth", "vasePattern.waveAmplitude", "vasePattern.reliefDepth", "vasePatternMore.zoneFade", "vase.wall", "vase.bottom", "vase.ribDepth", "vase.stripeDepth", "vase.voronoiCell", "vase.voronoiGap", "vase.voronoiDepth", "vase.waveAmplitude", "vaseFloor.drainDiameter", "vaseFloor.floorSlope", "vaseFloor.footHeight", "vaseFloor.rubberFootDiameter", "vaseFloor.rubberFootDepth", "vaseFloor.cutoutSize", "vaseFloor.cutoutWeb", "vaseFloor.lampHole", "vaseFloor.puckDiameter", "vaseFloor.lampNotch", "vaseFloor.lampNotchHeight", "vaseFloor.reinforceDepth", "vaseFloor.slitWidth", "vaseFloor.lineWidth", "vasePrint.lineWidth", "vaseParts.legHeight", "vaseParts.legDiameter", "vaseParts.saucerHeight", "vaseParts.saucerGap", "vaseParts.saucerWall", "vaseParts.saucerRise", "vaseParts.magnetDiameter", "vaseParts.magnetHeight", "vaseParts.lampWallScrew", "vaseFloor.lampWallScrew", "vaseParts.insertWall", "vaseParts.insertStandoff", "vaseParts.reservoirHeight", "vaseParts.frogHole", "vaseParts.tubeDiameter", "vaseParts.lidClearance", "vaseParts.lidThickness", "vaseParts.lidDepth", "vaseParts.lidHeight", "vaseParts.lidJoint", "vaseParts.threadPitch", "vaseParts.fitClearance", "torusWall", "boxFrameX", "boxFrameY", "boxFrameZ", "vase.rimEdgeSize", "vase.baseEdgeSize", "archPartWidth", "archPartHeight", "archPartRelief", "archPartSmokeDia", "archPartWall", "archPartClearance"].includes(key);
  }
  
  /**
-@@ -1122,6 +1124,151 @@ type ShapePropertyView = {
+@@ -1087,6 +1089,151 @@ type ShapePropertyView = {
  };
  const NO_PROPERTY_VIEW: ShapePropertyView = { loftSection: 0, setLoftSection: () => undefined };
  
@@ -1750,7 +1750,7 @@ index 7b91baa58..4b9827b48 100644
  /** How a ready figure of Patties stands in the one list of patterns and figures: this, then the figure's name. */
  const MOTIF_CHOICE = "motif:";
  
-@@ -4003,6 +4150,16 @@ if (box.boxPart !== "insert") properties.push({ id: "boxWall", label: t("prop.bo
+@@ -3772,6 +3919,16 @@ function getShapePropertiesWithAppLimits(shape: WorkplaneShape, onUpdate: ShapeI
      ];
    }
  
@@ -1767,7 +1767,7 @@ index 7b91baa58..4b9827b48 100644
    if (shape.kind === "cove") {
      // The hollow's radius beside the sizes: the smallest the sides allow unless one is set, and never below it.
      const land = coveLand(width, shape.height, shape.coveLand);
-@@ -6058,6 +6215,7 @@ export function ShapeInspector({
+@@ -5825,6 +5982,7 @@ export function ShapeInspector({
    fan,
    foldingHandle,
    referenceImage,
@@ -1775,7 +1775,7 @@ index 7b91baa58..4b9827b48 100644
    onInteractionActiveChange,
    onSnapGridAwayChange,
    proportionLock = false,
-@@ -6162,6 +6320,8 @@ export function ShapeInspector({
+@@ -5923,6 +6081,8 @@ export function ShapeInspector({
    foldingHandle?: FoldingHandleControls | null;
    /** The reference image card's wiring (#680), for a reference image; null for anything else. */
    referenceImage?: ReferenceImageControls | null;
@@ -1784,7 +1784,7 @@ index 7b91baa58..4b9827b48 100644
    onInteractionActiveChange?: (active: boolean) => void;
    /** The snap control lives in the expanded panel; collapsed, the workplane shows its own. */
    /** Called with true while the inspector does not carry the snap grid control (collapsed, or floating), so the workplane shows it. */
-@@ -6733,6 +6893,7 @@ export function ShapeInspector({
+@@ -6491,6 +6651,7 @@ export function ShapeInspector({
        {shape.kind === "text" && onLayerText ? <MakeLayersButton disabled={frozen} onLayerText={onLayerText} /> : null}
        {qrCode ? <QrCodeCard key={`qr-code-${shape.id}`} shapeId={shape.id} controls={qrCode} disabled={frozen} /> : null}
        {foldingHandle ? <FoldingHandleCard key={`folding-handle-${shape.id}`} shapeId={shape.id} controls={foldingHandle} workspace={workspace} disabled={frozen} onInteractionActiveChange={onInteractionActiveChange} /> : null}
@@ -1793,10 +1793,10 @@ index 7b91baa58..4b9827b48 100644
        {sbcBoard ? <SbcBoardCard key={`sbc-board-${shape.id}`} shapeId={shape.id} controls={sbcBoard} workspace={workspace} disabled={frozen} onInteractionActiveChange={onInteractionActiveChange} /> : null}
        {referenceImage ? <ReferenceImageCard key={`reference-image-${shape.id}`} shapeId={shape.id} controls={referenceImage} workspace={workspace} locked={frozen} onInteractionActiveChange={onInteractionActiveChange} /> : null}
 diff --git a/apps/web/src/components/workplane/viewportShapeObjects.ts b/apps/web/src/components/workplane/viewportShapeObjects.ts
-index c41206e96..ff6f6146f 100644
+index 566c09d84..7bed7a149 100644
 --- a/apps/web/src/components/workplane/viewportShapeObjects.ts
 +++ b/apps/web/src/components/workplane/viewportShapeObjects.ts
-@@ -51,6 +51,7 @@ import { createThreadGeometry } from "@/lib/threadGeometry";
+@@ -50,6 +50,7 @@ import { createThreadGeometry } from "@/lib/threadGeometry";
  import { createSpringGeometry } from "@/lib/springGeometry";
  import { textDisplayGeometry } from "@/lib/textFill";
  import { loadedManifoldRuntime, manifoldRevision, requestManifoldRuntime } from "@/lib/manifoldHandle";
@@ -1804,7 +1804,7 @@ index c41206e96..ff6f6146f 100644
  import { buildGroupDisplayMesh } from "@/lib/editorBooleans";
  import { boundsForShapesOfVertices } from "@/lib/editorMeshCore";
  import { customFontRevision } from "@/lib/textFonts";
-@@ -597,6 +598,25 @@ export function tapeShapeTopologyKey(shape: WorkplaneShape): string {
+@@ -594,6 +595,25 @@ export function tapeShapeTopologyKey(shape: WorkplaneShape): string {
      slotEndRatio: shape.slotEndRatio,
      coveRadius: shape.coveRadius,
      coveLand: shape.coveLand,
@@ -1830,7 +1830,7 @@ index c41206e96..ff6f6146f 100644
      loftTiltX: shape.loftTiltX,
      loftTiltZ: shape.loftTiltZ,
      screwHoleShaft: shape.screwHoleShaft,
-@@ -1106,6 +1126,25 @@ export function shapeGeometrySignature(shape: WorkplaneShape): string {
+@@ -1101,6 +1121,25 @@ export function shapeGeometrySignature(shape: WorkplaneShape): string {
      slotEndRatio: shape.slotEndRatio,
      coveRadius: shape.coveRadius,
      coveLand: shape.coveLand,
@@ -1856,7 +1856,7 @@ index c41206e96..ff6f6146f 100644
      loftTiltX: shape.loftTiltX,
      loftTiltZ: shape.loftTiltZ,
      screwHoleShaft: shape.screwHoleShaft,
-@@ -2848,6 +2887,10 @@ export function createShapeObject(
+@@ -2840,6 +2879,10 @@ export function createShapeObject(
      case "cove":
        addMesh(group, sharedShapeGeometry(geometryCacheKey, () => createCoveGeometry(width, height, depth, shape.coveRadius, shape.coveLand)), material, shape);
        break;
@@ -1867,12 +1867,12 @@ index c41206e96..ff6f6146f 100644
      case "icosahedron":
        addMesh(group, sharedShapeGeometry(geometryCacheKey, () => new THREE.IcosahedronGeometry(size / 2, 1)), material, shape);
        break;
-@@ -3426,7 +3469,7 @@ export function addShapeEdgeDecorations(group: THREE.Group, mesh: THREE.Mesh, pr
+@@ -3418,7 +3461,7 @@ export function addShapeEdgeDecorations(group: THREE.Group, mesh: THREE.Mesh, pr
    const complexEdges =
      shape.kind === "mesh" ||
      Boolean(shape.importedMesh) ||
--    ["cone", "pyramid", "roof", "roundRoof", "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "ring", "star", "gear", "hirth", "pulley", "wedge", "cove", "polygon", "heart", "crescent", "sector", "slot", "dovetail", "boxGenerator", "skadis", "screwBoss", "snapFit", "latch", "rib", "hinge", "gridfinity", "knurl", "teardrop", "port", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "honeycomb", "patties", "loft"].includes(shape.kind);
-+    ["cone", "pyramid", "roof", "roundRoof", "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "ring", "star", "gear", "hirth", "pulley", "wedge", "cove", "archPart", "polygon", "heart", "crescent", "sector", "slot", "dovetail", "boxGenerator", "skadis", "screwBoss", "snapFit", "latch", "rib", "hinge", "gridfinity", "knurl", "teardrop", "port", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "honeycomb", "patties", "loft"].includes(shape.kind);
+-    ["cone", "pyramid", "roof", "roundRoof", "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "ring", "star", "gear", "hirth", "pulley", "wedge", "cove", "polygon", "heart", "crescent", "sector", "slot", "dovetail", "skadis", "screwBoss", "snapFit", "latch", "rib", "hinge", "gridfinity", "knurl", "teardrop", "port", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "honeycomb", "patties", "loft"].includes(shape.kind);
++    ["cone", "pyramid", "roof", "roundRoof", "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "ring", "star", "gear", "hirth", "pulley", "wedge", "cove", "archPart", "polygon", "heart", "crescent", "sector", "slot", "dovetail", "skadis", "screwBoss", "snapFit", "latch", "rib", "hinge", "gridfinity", "knurl", "teardrop", "port", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "honeycomb", "patties", "loft"].includes(shape.kind);
    const importedTriangleCount = shape.importedMesh?.triangleCount ?? 0;
    // A vase's relief has an edge at every rib: drawn like a heavy imported mesh, without the lines.
    const skipHeavyImportedEdges = (Boolean(shape.importedMesh) && importedTriangleCount > IMPORTED_SELECTED_EDGE_TRIANGLE_LIMIT)
@@ -7077,7 +7077,7 @@ index 000000000..7afedcba2
 +  return buf;
 +}
 diff --git a/apps/web/src/lib/commandKeywords.ts b/apps/web/src/lib/commandKeywords.ts
-index 837457756..baa784e94 100644
+index c6acc8077..2049d8ee0 100644
 --- a/apps/web/src/lib/commandKeywords.ts
 +++ b/apps/web/src/lib/commandKeywords.ts
 @@ -104,6 +104,16 @@ export const SHAPE_KEYWORDS: Readonly<Record<string, readonly string[]>> = {
@@ -7098,7 +7098,7 @@ index 837457756..baa784e94 100644
    skadis: ["skadis", "skådis", "ikea", "pegboard", "peg board", "lochwand", "lochplatte", "pegboard hook", "haken", "wandhalter", "wall mount", "hook"],
    // The bin, the cup and the board beside the hook.
 diff --git a/apps/web/src/lib/editorMeshCore.ts b/apps/web/src/lib/editorMeshCore.ts
-index 10afbae41..f833e8be5 100644
+index 98391cdc3..5cb5d88ce 100644
 --- a/apps/web/src/lib/editorMeshCore.ts
 +++ b/apps/web/src/lib/editorMeshCore.ts
 @@ -20,6 +20,7 @@ import { createHeartGeometry } from "@/lib/heartGeometry";
@@ -7108,8 +7108,8 @@ index 10afbae41..f833e8be5 100644
 +import { createArchPartGeometry } from "@/lib/archPartShape";
  import { createSlotGeometry } from "@/lib/slotGeometry";
  import { createDovetailGeometry } from "@/lib/dovetailGeometry";
- import { boxGeneratorFieldsOf, createBoxGeneratorGeometry } from "@/lib/boxGeneratorGeometry";
-@@ -56,7 +57,7 @@ import { roundSideCount } from "@/lib/roundSideCount";
+ import { createSkadisGeometry } from "@/lib/skadisGeometry";
+@@ -55,7 +56,7 @@ import { roundSideCount } from "@/lib/roundSideCount";
  import { createThreadGeometry } from "@/lib/threadGeometry";
  import { createSpringGeometry } from "@/lib/springGeometry";
  import { textDisplayGeometry } from "@/lib/textFill";
@@ -7118,7 +7118,7 @@ index 10afbae41..f833e8be5 100644
  import { meshForTwist, twistBandCount } from "@/lib/heightSlices";
  import { groupedContentScale, groupedPartSizeScale, scaleGroupedVertices } from "@/lib/groupScale";
  import { quaternionForShape } from "@/lib/geometryRotation";
-@@ -845,6 +846,10 @@ function geometryMeshForShape(shape: WorkplaneShape): MeshData | null {
+@@ -841,6 +842,10 @@ function geometryMeshForShape(shape: WorkplaneShape): MeshData | null {
      case "cove":
        geometry = createCoveGeometry(width, height, depth, shape.coveRadius, shape.coveLand);
        break;
@@ -7129,7 +7129,7 @@ index 10afbae41..f833e8be5 100644
      case "polygon":
        geometry = (shape.cornerFillet ?? 0) > 0
          ? createRoundedPolygonGeometry(width, height, depth, shape.sides ?? 6, shape.cornerFillet ?? 0, Boolean(shape.polygonFlat))
-@@ -1051,6 +1056,8 @@ function cachedUnplacedMesh(shape: WorkplaneShape) {
+@@ -1047,6 +1052,8 @@ function cachedUnplacedMesh(shape: WorkplaneShape) {
  }
  
  function rememberUnplacedMesh(shape: WorkplaneShape, mesh: MeshData) {
@@ -7139,19 +7139,19 @@ index 10afbae41..f833e8be5 100644
    unplacedMeshCache.push({ shape: { ...shape }, mesh: { name: mesh.name, vertices: mesh.vertices, faces: mesh.faces.map(([a, b, c]) => [a, b, c]) }, fontRevision: customFontRevision(shape.gridfinityLabelFont) });
    let vertexCount = unplacedMeshCache.reduce((sum, entry) => sum + entry.mesh.vertices.length, 0);
 diff --git a/apps/web/src/lib/lylProject.ts b/apps/web/src/lib/lylProject.ts
-index 08eb41301..2a8d8844b 100644
+index 353a41474..7781694b7 100644
 --- a/apps/web/src/lib/lylProject.ts
 +++ b/apps/web/src/lib/lylProject.ts
-@@ -101,7 +101,7 @@ export const LYL_LIMITS = {
+@@ -100,7 +100,7 @@ export const LYL_LIMITS = {
  
  const SHAPE_KINDS = new Set([
    "box", "roundedBox", "cylinder", "slot", "ellipse", "sphere", "sketch", "scribble", "cone", "pyramid", "roof", "text", "roundRoof",
--  "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "bentTube", "star", "heart", "crescent", "sector", "gear", "hirth", "pulley", "patties", "honeycomb", "hinge", "knurl", "dovetail", "boxGenerator", "skadis", "screwBoss", "snapFit", "latch", "rib", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "teardrop", "port", "loft", "vase", "thread", "spring", "gridfinity", "ring", "wedge", "cove", "polygon", "icosahedron", "ruler", "mesh",
-+  "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "bentTube", "star", "heart", "crescent", "sector", "gear", "hirth", "pulley", "patties", "honeycomb", "hinge", "knurl", "dovetail", "boxGenerator", "skadis", "screwBoss", "snapFit", "latch", "rib", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "teardrop", "port", "loft", "vase", "thread", "spring", "gridfinity", "ring", "wedge", "cove", "archPart", "polygon", "icosahedron", "ruler", "mesh",
+-  "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "bentTube", "star", "heart", "crescent", "sector", "gear", "hirth", "pulley", "patties", "honeycomb", "hinge", "knurl", "dovetail", "skadis", "screwBoss", "snapFit", "latch", "rib", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "teardrop", "port", "loft", "vase", "thread", "spring", "gridfinity", "ring", "wedge", "cove", "polygon", "icosahedron", "ruler", "mesh",
++  "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "bentTube", "star", "heart", "crescent", "sector", "gear", "hirth", "pulley", "patties", "honeycomb", "hinge", "knurl", "dovetail", "skadis", "screwBoss", "snapFit", "latch", "rib", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "teardrop", "port", "loft", "vase", "thread", "spring", "gridfinity", "ring", "wedge", "cove", "archPart", "polygon", "icosahedron", "ruler", "mesh",
  ]);
  
  const FEATURE_TYPES = new Set([
-@@ -2251,6 +2251,17 @@ function validateShapeDefinition(definition: Record<string, unknown>, label: str
+@@ -2250,6 +2250,17 @@ function validateShapeDefinition(definition: Record<string, unknown>, label: str
    if (kind === "cove" && definition.coveLand !== undefined && finiteNumber(definition.coveLand, `${label}.coveLand`) < 0) {
      throw new Error(`${label}.coveLand must not be below 0`);
    }
@@ -7170,10 +7170,10 @@ index 08eb41301..2a8d8844b 100644
      const ratio = finiteNumber(definition.slotEndRatio, `${label}.slotEndRatio`);
      if (ratio <= 0 || ratio > 1) throw new Error(`${label}.slotEndRatio is outside the supported range`);
 diff --git a/apps/web/src/lib/mcpShapeSettings.ts b/apps/web/src/lib/mcpShapeSettings.ts
-index ac3209bdf..b265b83e6 100644
+index cc41416be..7e0f70632 100644
 --- a/apps/web/src/lib/mcpShapeSettings.ts
 +++ b/apps/web/src/lib/mcpShapeSettings.ts
-@@ -58,6 +58,7 @@ export const MCP_SHAPE_SETTING_KEYS = [
+@@ -57,6 +57,7 @@ export const MCP_SHAPE_SETTING_KEYS = [
    "cornerFillet", "polygonFlat", "polygonRoof", "topBottomFillet", "bottomFillet", "roundedBoxQuality",
    "bentTubeProfile", "bentTubeInnerProfile", "bentTubeSize", "bentTubeWall", "bentTubeQuality", "bentTubeSegments",
    "vase",
@@ -7182,7 +7182,7 @@ index ac3209bdf..b265b83e6 100644
    "textCurved", "textRadius", "textSize", "textInward", "textFlipped",
  ] as const satisfies readonly (keyof WorkplaneShape)[];
 diff --git a/apps/web/src/lib/messages.ar.ts b/apps/web/src/lib/messages.ar.ts
-index ab1b01865..8764ea042 100644
+index d9156cfc3..1adf2c1e7 100644
 --- a/apps/web/src/lib/messages.ar.ts
 +++ b/apps/web/src/lib/messages.ar.ts
 @@ -3625,6 +3625,48 @@ export const MESSAGES_AR: Partial<Record<MessageKey, string>> = {
@@ -7235,7 +7235,7 @@ index ab1b01865..8764ea042 100644
    "shape.nameTag": "بطاقة اسم",
    "shape.roundRoof": "سقف مستدير",
 diff --git a/apps/web/src/lib/messages.cs.ts b/apps/web/src/lib/messages.cs.ts
-index 15f487b73..131b246ff 100644
+index af74e3c01..c12e7c6aa 100644
 --- a/apps/web/src/lib/messages.cs.ts
 +++ b/apps/web/src/lib/messages.cs.ts
 @@ -3640,6 +3640,48 @@ export const MESSAGES_CS: Record<MessageKey, string> = {
@@ -7288,7 +7288,7 @@ index 15f487b73..131b246ff 100644
    "shape.nameTag": "Jmenovka",
    "shape.roundRoof": "Oblá střecha",
 diff --git a/apps/web/src/lib/messages.da.ts b/apps/web/src/lib/messages.da.ts
-index 21a404718..1500e8a50 100644
+index 4cf2889da..5c33d1824 100644
 --- a/apps/web/src/lib/messages.da.ts
 +++ b/apps/web/src/lib/messages.da.ts
 @@ -3990,6 +3990,48 @@ export const MESSAGES_DA: Partial<Record<MessageKey, string>> = {
@@ -7341,7 +7341,7 @@ index 21a404718..1500e8a50 100644
    "shape.nameTag": "Navneskilt",
    "shape.roundRoof": "Rundt tag",
 diff --git a/apps/web/src/lib/messages.de.ts b/apps/web/src/lib/messages.de.ts
-index f05f5d555..10ec3eda2 100644
+index 420feba6e..4638eb43c 100644
 --- a/apps/web/src/lib/messages.de.ts
 +++ b/apps/web/src/lib/messages.de.ts
 @@ -3548,6 +3548,48 @@ export const MESSAGES_DE: Record<MessageKey, string> = {
@@ -7394,7 +7394,7 @@ index f05f5d555..10ec3eda2 100644
    "shape.nameTag": "Namensschild",
    "shape.roundRoof": "Rundes Dach",
 diff --git a/apps/web/src/lib/messages.en.ts b/apps/web/src/lib/messages.en.ts
-index 111bacfd2..f5a8d8f10 100644
+index a56d97cd1..ae25b03c4 100644
 --- a/apps/web/src/lib/messages.en.ts
 +++ b/apps/web/src/lib/messages.en.ts
 @@ -3549,6 +3549,48 @@ export const MESSAGES_EN = {
@@ -7447,7 +7447,7 @@ index 111bacfd2..f5a8d8f10 100644
    "shape.nameTag": "Name tag",
    "shape.roundRoof": "Round Roof",
 diff --git a/apps/web/src/lib/messages.es.ts b/apps/web/src/lib/messages.es.ts
-index bb9762b33..77b8afaf7 100644
+index 133c05019..15e2bbf64 100644
 --- a/apps/web/src/lib/messages.es.ts
 +++ b/apps/web/src/lib/messages.es.ts
 @@ -3618,6 +3618,48 @@ export const MESSAGES_ES: Partial<Record<MessageKey, string>> = {
@@ -7553,7 +7553,7 @@ index 6b2574446..90ff6f6fd 100644
    "shape.nameTag": "Nimikyltti",
    "shape.roundRoof": "Pyöreä katto",
 diff --git a/apps/web/src/lib/messages.fr.ts b/apps/web/src/lib/messages.fr.ts
-index 8ed9fadbf..4025388b4 100644
+index 1f411c2e3..243152e89 100644
 --- a/apps/web/src/lib/messages.fr.ts
 +++ b/apps/web/src/lib/messages.fr.ts
 @@ -3535,6 +3535,48 @@ export const MESSAGES_FR: Partial<Record<MessageKey, string>> = {
@@ -7712,7 +7712,7 @@ index cdc4f5521..21ea743d1 100644
    "shape.nameTag": "Névcímke",
    "shape.roundRoof": "Íves tető",
 diff --git a/apps/web/src/lib/messages.it.ts b/apps/web/src/lib/messages.it.ts
-index 8c821f763..cf1996dac 100644
+index 909d37b9c..86107c6bf 100644
 --- a/apps/web/src/lib/messages.it.ts
 +++ b/apps/web/src/lib/messages.it.ts
 @@ -3603,6 +3603,48 @@ export const MESSAGES_IT: Partial<Record<MessageKey, string>> = {
@@ -7977,7 +7977,7 @@ index 9e26d6570..41fe7d7cc 100644
    "shape.nameTag": "Navneskilt",
    "shape.roundRoof": "Rundt tak",
 diff --git a/apps/web/src/lib/messages.nl.ts b/apps/web/src/lib/messages.nl.ts
-index f9717dfb9..490e38191 100644
+index f48c6ec2a..605490409 100644
 --- a/apps/web/src/lib/messages.nl.ts
 +++ b/apps/web/src/lib/messages.nl.ts
 @@ -3549,6 +3549,48 @@ export const MESSAGES_NL: Record<MessageKey, string> = {
@@ -8030,7 +8030,7 @@ index f9717dfb9..490e38191 100644
    "shape.nameTag": "Naambordje",
    "shape.roundRoof": "Rond dak",
 diff --git a/apps/web/src/lib/messages.pl.ts b/apps/web/src/lib/messages.pl.ts
-index 7f1824a41..37444f4e0 100644
+index 407c150e8..b753e3419 100644
 --- a/apps/web/src/lib/messages.pl.ts
 +++ b/apps/web/src/lib/messages.pl.ts
 @@ -3504,6 +3504,48 @@ export const MESSAGES_PL: Partial<Record<MessageKey, string>> = {
@@ -8242,7 +8242,7 @@ index c37b73974..19915af99 100644
    "shape.nameTag": "Etichetă cu nume",
    "shape.roundRoof": "Acoperiș rotund",
 diff --git a/apps/web/src/lib/messages.ru.ts b/apps/web/src/lib/messages.ru.ts
-index 0aa474c55..1dcec86d3 100644
+index 819365f89..63258b7b3 100644
 --- a/apps/web/src/lib/messages.ru.ts
 +++ b/apps/web/src/lib/messages.ru.ts
 @@ -3542,6 +3542,48 @@ export const MESSAGES_RU: Partial<Record<MessageKey, string>> = {
@@ -8295,7 +8295,7 @@ index 0aa474c55..1dcec86d3 100644
    "shape.nameTag": "Бирка с именем",
    "shape.roundRoof": "Круглая крыша",
 diff --git a/apps/web/src/lib/messages.sl.ts b/apps/web/src/lib/messages.sl.ts
-index e9fbe6b07..997949180 100644
+index f3aaffa38..9b44564a7 100644
 --- a/apps/web/src/lib/messages.sl.ts
 +++ b/apps/web/src/lib/messages.sl.ts
 @@ -2544,6 +2544,48 @@ export const MESSAGES_SL: Partial<Record<MessageKey, string>> = {
@@ -8348,7 +8348,7 @@ index e9fbe6b07..997949180 100644
    "shape.roundRoof": "Okrogla streha",
    "shape.roof": "Streha",
 diff --git a/apps/web/src/lib/messages.sv.ts b/apps/web/src/lib/messages.sv.ts
-index d4366e24e..05fbcc433 100644
+index 24f5670d3..7499fc8e1 100644
 --- a/apps/web/src/lib/messages.sv.ts
 +++ b/apps/web/src/lib/messages.sv.ts
 @@ -3620,6 +3620,48 @@ export const MESSAGES_SV: Partial<Record<MessageKey, string>> = {
@@ -8507,7 +8507,7 @@ index b251d564a..9f18531f4 100644
    "shape.nameTag": "İsimlik",
    "shape.roundRoof": "Yuvarlak çatı",
 diff --git a/apps/web/src/lib/messages.zh-cn.ts b/apps/web/src/lib/messages.zh-cn.ts
-index 02f9648d9..e484d32e3 100644
+index 53ad4d827..7bb618783 100644
 --- a/apps/web/src/lib/messages.zh-cn.ts
 +++ b/apps/web/src/lib/messages.zh-cn.ts
 @@ -3490,6 +3490,48 @@ export const MESSAGES_ZH_CN: Partial<Record<MessageKey, string>> = {
@@ -8560,7 +8560,7 @@ index 02f9648d9..e484d32e3 100644
    "shape.nameTag": "名牌",
    "shape.roundRoof": "圆形屋顶",
 diff --git a/apps/web/src/lib/messages.zh-tw.ts b/apps/web/src/lib/messages.zh-tw.ts
-index 234e894c9..f2dc2010d 100644
+index aa725ee8c..6f663ad23 100644
 --- a/apps/web/src/lib/messages.zh-tw.ts
 +++ b/apps/web/src/lib/messages.zh-tw.ts
 @@ -3490,6 +3490,48 @@ export const MESSAGES_ZH_TW: Partial<Record<MessageKey, string>> = {
@@ -8613,10 +8613,10 @@ index 234e894c9..f2dc2010d 100644
    "shape.nameTag": "名牌",
    "shape.roundRoof": "圓形屋頂",
 diff --git a/apps/web/src/lib/shapeCatalog.ts b/apps/web/src/lib/shapeCatalog.ts
-index e9160fff8..94e06a661 100644
+index 66083a5a1..ca966302a 100644
 --- a/apps/web/src/lib/shapeCatalog.ts
 +++ b/apps/web/src/lib/shapeCatalog.ts
-@@ -234,7 +234,8 @@ import {
+@@ -226,7 +226,8 @@ import {
    DEFAULT_BENT_TUBE_WALL,
    normalizedBentTubeFields,
  } from "@/lib/bentTubeGeometry";
@@ -8626,7 +8626,7 @@ index e9160fff8..94e06a661 100644
  import { MAX_TORUS_ANGLE, normalizeTorusAngle, torusTubeRatio } from "@/lib/torusShape";
  import type { ShapeAsset, ShapeCustomization, ShapeKind, WorkplaneShape } from "@/types/layerling";
  import { DEFAULT_PATTIES, DEFAULT_PATTIES_DEPTH, DEFAULT_PATTIES_HEIGHT, DEFAULT_PATTIES_WIDTH, normalizePatties } from "@/lib/pattiesPattern";
-@@ -257,6 +258,16 @@ const SHAPE_LABEL_KEYS: Record<string, MessageKey> = {
+@@ -249,6 +250,16 @@ const SHAPE_LABEL_KEYS: Record<string, MessageKey> = {
    pyramid: "shape.pyramid",
    wedge: "shape.wedge",
    cove: "shape.cove",
@@ -8643,7 +8643,7 @@ index e9160fff8..94e06a661 100644
    text: "shape.text",
    nameTag: "shape.nameTag",
    iconTag: "shape.iconTag",
-@@ -341,6 +352,7 @@ export const toolbarShapeAssets: ToolbarShapeAsset[] = [
+@@ -332,6 +343,7 @@ export const toolbarShapeAssets: ToolbarShapeAsset[] = [
    { id: "spring", name: "Spring", src: "assets/editor/shape-icons-gray/spring.png", menuIcon: "assets/editor/shape-icons-gray/spring.png", kind: "spring", color: "#18b99a" },
    { id: "gridfinity", name: "Gridfinity", src: "assets/editor/shape-icons-gray/gridfinity.png", menuIcon: "assets/editor/shape-icons-gray/gridfinity.png", kind: "gridfinity", color: "#4f7fa8" },
    { id: "skadis", name: "Skådis hook", src: "assets/editor/shape-icons-gray/skadis.svg", menuIcon: "assets/editor/shape-icons-gray/skadis.svg", kind: "skadis", color: "#5f7f9a" },
@@ -8651,11 +8651,11 @@ index e9160fff8..94e06a661 100644
    { id: "gear", name: "Gear", src: "assets/editor/gear-types/spur.png", menuIcon: "assets/editor/gear-types/spur.png", kind: "gear", color: "#6f7f8d" },
    { id: "hirth", name: "Hirth Joint", src: "assets/editor/shape-icons-gray/hirth.png", menuIcon: "assets/editor/shape-icons-gray/hirth.png", kind: "hirth", color: "#7d8f9e" },
    { id: "pulley", name: "GT2 Pulley", src: "assets/editor/shape-icons-gray/pulley.png", menuIcon: "assets/editor/shape-icons-gray/pulley.png", kind: "pulley", color: "#8a96a3" },
-@@ -582,7 +594,20 @@ export const magnetPocketLibraryAsset: ToolbarShapeAsset = {
+@@ -566,7 +578,20 @@ export const magnetPocketLibraryAsset: ToolbarShapeAsset = {
    color: "#b04a4a",
  };
  
--export const libraryShapeAssets: ToolbarShapeAsset[] = [threadInsertLibraryAsset, magnetPocketLibraryAsset, ...toolbarShapeAssets.filter((asset) => !RETIRED_SHAPE_IDS.has(asset.id)).flatMap((asset) => (asset.id === "text" ? [asset, nameTagAsset, iconTagAsset, qrCodeAsset] : asset.id === "gridfinity" ? [asset, toolInsertAsset] : asset.id === "port" ? [asset, sbcBoardAsset, fanAsset] : asset.id === "hinge" ? [asset, foldingHandleAsset] : asset.id === "vase" ? [asset, planterAsset, lampshadeAsset] : asset.id === "skadis" ? [asset, skadisBinAsset, skadisCupAsset, skadisBoardAsset] : asset.id === "round-roof" ? [roofAsset, asset] :asset.id === "doubleCountersink" ? [] : [asset]))];
+-export const libraryShapeAssets: ToolbarShapeAsset[] = [threadInsertLibraryAsset, magnetPocketLibraryAsset, ...toolbarShapeAssets.flatMap((asset) => (asset.id === "text" ? [asset, nameTagAsset, iconTagAsset, qrCodeAsset] : asset.id === "gridfinity" ? [asset, toolInsertAsset] : asset.id === "port" ? [asset, sbcBoardAsset, fanAsset] : asset.id === "hinge" ? [asset, foldingHandleAsset] : asset.id === "vase" ? [asset, planterAsset, lampshadeAsset] : asset.id === "skadis" ? [asset, skadisBinAsset, skadisCupAsset, skadisBoardAsset] : asset.id === "round-roof" ? [roofAsset, asset] :asset.id === "doubleCountersink" ? [] : [asset]))];
 +/**
 + * The building parts (archPartShape.ts) in the library: an entry per style of the catalogue, each putting in a part of
 + * that style; the panel offers all of them. The classic one is the kind's own entry above.
@@ -8669,11 +8669,11 @@ index e9160fff8..94e06a661 100644
 +  color: entry.color,
 +}));
 +
-+export const libraryShapeAssets: ToolbarShapeAsset[] = [threadInsertLibraryAsset, magnetPocketLibraryAsset, ...toolbarShapeAssets.filter((asset) => !RETIRED_SHAPE_IDS.has(asset.id)).flatMap((asset) => (asset.id === "text" ? [asset, nameTagAsset, iconTagAsset, qrCodeAsset] : asset.id === "gridfinity" ? [asset, toolInsertAsset] : asset.id === "port" ? [asset, sbcBoardAsset, fanAsset] : asset.id === "hinge" ? [asset, foldingHandleAsset] : asset.id === "vase" ? [asset, planterAsset, lampshadeAsset] : asset.id === "skadis" ? [asset, skadisBinAsset, skadisCupAsset, skadisBoardAsset] : asset.id === "round-roof" ? [roofAsset, asset] : asset.id === "archPart" ? [asset, ...archPartLibraryAssets] :asset.id === "doubleCountersink" ? [] : [asset]))];
++export const libraryShapeAssets: ToolbarShapeAsset[] = [threadInsertLibraryAsset, magnetPocketLibraryAsset, ...toolbarShapeAssets.flatMap((asset) => (asset.id === "text" ? [asset, nameTagAsset, iconTagAsset, qrCodeAsset] : asset.id === "gridfinity" ? [asset, toolInsertAsset] : asset.id === "port" ? [asset, sbcBoardAsset, fanAsset] : asset.id === "hinge" ? [asset, foldingHandleAsset] : asset.id === "vase" ? [asset, planterAsset, lampshadeAsset] : asset.id === "skadis" ? [asset, skadisBinAsset, skadisCupAsset, skadisBoardAsset] : asset.id === "round-roof" ? [roofAsset, asset] : asset.id === "archPart" ? [asset, ...archPartLibraryAssets] :asset.id === "doubleCountersink" ? [] : [asset]))];
  
  /**
   * The colour a new shape of this asset starts with: the asset's own, unless the shape
-@@ -651,6 +676,10 @@ export function shapeAssetDefaultDimensions(kind: ShapeKind) {
+@@ -635,6 +660,10 @@ export function shapeAssetDefaultDimensions(kind: ShapeKind) {
    if (kind === "spring") {
      return { width: 20, depth: 20, height: 30 };
    }
@@ -8684,7 +8684,7 @@ index e9160fff8..94e06a661 100644
    if (kind === "cove") {
      // A strip for an inside corner: both sides 10 mm, so the hollow is a quarter circle, and 40 mm long.
      return { width: 10, depth: 40, height: 10 };
-@@ -1252,6 +1281,24 @@ export function sceneShape(shape: Partial<WorkplaneShape> & Pick<WorkplaneShape,
+@@ -1208,6 +1237,24 @@ export function sceneShape(shape: Partial<WorkplaneShape> & Pick<WorkplaneShape,
      slotEndRatio: shape.slotEndRatio,
      coveRadius: shape.coveRadius,
      coveLand: shape.coveLand,
@@ -8709,7 +8709,7 @@ index e9160fff8..94e06a661 100644
      torusTubeRatio: shape.torusTubeRatio,
      torusAngle: shape.torusAngle,
      torusRingAngle: shape.torusRingAngle,
-@@ -1365,6 +1412,8 @@ export function makeShapeFromAsset(
+@@ -1321,6 +1368,8 @@ export function makeShapeFromAsset(
          : skadisStart ? { width: skadisStart.width, height: skadisStart.height, depth: skadisPart === "board" ? skadisStart.holder : skadisDepthForHolder(skadisStart.holder, normalizeSkadisClearance(customization.skadisClearance)) }
          // A latch's box follows its width, grip and spacing: one saved as default starts in the box those give.
          : asset.kind === "latch" ? latchBox(customization)
@@ -8718,7 +8718,7 @@ index e9160fff8..94e06a661 100644
            : shapeAssetDefaultDimensions(asset.kind);
    // Ein Gewinde bekommt seinen Platzbedarf aus Durchmesser und Art. Eine
    // eingetragene Breite waere hier nicht nur ueberfluessig, sondern falsch:
-@@ -1572,6 +1621,7 @@ export function makeShapeFromAsset(
+@@ -1528,6 +1577,7 @@ export function makeShapeFromAsset(
      tubeBoreHole: (asset.kind === "tube" || asset.kind === "ring" || asset.kind === "bentTube") && customization.tubeBoreHole ? true : undefined,
      // Saved as default: a capsule's smaller end (two equal ends are no setting), a cove's edge thickness and radius.
      slotEndRatio: asset.kind === "slot" && customization.slotEndRatio !== undefined && normalizeSlotEndRatio(customization.slotEndRatio) < 1 ? normalizeSlotEndRatio(customization.slotEndRatio) : undefined,
@@ -8726,7 +8726,7 @@ index e9160fff8..94e06a661 100644
      coveLand: asset.kind === "cove" ? normalizeCoveLand(width, height, customization.coveLand) : undefined,
      coveRadius: asset.kind === "cove" ? normalizeCoveRadius(width, height, customization.coveRadius, normalizeCoveLand(width, height, customization.coveLand) ?? 0) : undefined,
      sides: asset.kind === "cylinder" || asset.kind === "ellipse" || asset.kind === "slot" || asset.kind === "cone" || asset.kind === "curvedCone" || asset.kind === "tube" || asset.kind === "ring" || asset.kind === "counterbore" || asset.kind === "countersink" || asset.kind === "doubleCountersink" || asset.kind === "finishingWasher" || asset.kind === "teardrop" || asset.kind === "torus" ? customization.sides : asset.kind === "roundRoof" ? customization.sides ?? 64 : asset.kind === "pyramid" ? customization.sides ?? 4 : asset.kind === "polygon" ? customization.sides ?? 6 : undefined,
-@@ -1876,10 +1926,12 @@ const GENERATED_NAME_KEYS: Record<string, MessageKey> = {
+@@ -1831,10 +1881,12 @@ const GENERATED_NAME_KEYS: Record<string, MessageKey> = {
   * "Sketch extrusion") is shown in the interface language. The stored name
   * does not change, so switching the language switches these names along.
   */
@@ -8805,23 +8805,23 @@ index 0a090945a..c1be649bb 100644
  
  export type SurfaceTextureSettings = {
 diff --git a/apps/web/src/lib/workplaneSettings.ts b/apps/web/src/lib/workplaneSettings.ts
-index 6e683e499..3da60eba7 100644
+index e45d65138..df2a7769b 100644
 --- a/apps/web/src/lib/workplaneSettings.ts
 +++ b/apps/web/src/lib/workplaneSettings.ts
-@@ -362,7 +362,7 @@ export function snapGridForUnits(units: string, snap: GridSize): GridSize {
+@@ -361,7 +361,7 @@ export function snapGridForUnits(units: string, snap: GridSize): GridSize {
  }
  const customizableShapeKinds: ShapeKind[] = [
    "box", "roundedBox", "cylinder", "slot", "ellipse", "sphere", "sketch", "scribble", "cone", "pyramid", "roof", "text", "roundRoof",
--  "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "bentTube", "star", "heart", "crescent", "sector", "gear", "hirth", "pulley", "patties", "honeycomb", "hinge", "knurl", "dovetail", "boxGenerator", "skadis", "screwBoss", "snapFit", "latch", "rib", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "teardrop", "port", "loft", "vase", "thread", "spring", "gridfinity", "ring", "wedge", "cove", "polygon", "icosahedron", "ruler", "mesh",
-+  "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "bentTube", "star", "heart", "crescent", "sector", "gear", "hirth", "pulley", "patties", "honeycomb", "hinge", "knurl", "dovetail", "boxGenerator", "skadis", "screwBoss", "snapFit", "latch", "rib", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "teardrop", "port", "loft", "vase", "thread", "spring", "gridfinity", "ring", "wedge", "cove", "archPart", "polygon", "icosahedron", "ruler", "mesh",
+-  "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "bentTube", "star", "heart", "crescent", "sector", "gear", "hirth", "pulley", "patties", "honeycomb", "hinge", "knurl", "dovetail", "skadis", "screwBoss", "snapFit", "latch", "rib", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "teardrop", "port", "loft", "vase", "thread", "spring", "gridfinity", "ring", "wedge", "cove", "polygon", "icosahedron", "ruler", "mesh",
++  "halfSphere", "paraboloid", "curvedCone", "torus", "tube", "bentTube", "star", "heart", "crescent", "sector", "gear", "hirth", "pulley", "patties", "honeycomb", "hinge", "knurl", "dovetail", "skadis", "screwBoss", "snapFit", "latch", "rib", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "teardrop", "port", "loft", "vase", "thread", "spring", "gridfinity", "ring", "wedge", "cove", "archPart", "polygon", "icosahedron", "ruler", "mesh",
  ];
  
  function numberOrDefault(value: unknown, fallback: number) {
 diff --git a/apps/web/src/lib/workplaneShapes.ts b/apps/web/src/lib/workplaneShapes.ts
-index 43a924639..720f1b1e1 100644
+index 47165b818..25b4c4402 100644
 --- a/apps/web/src/lib/workplaneShapes.ts
 +++ b/apps/web/src/lib/workplaneShapes.ts
-@@ -1065,6 +1065,24 @@ export function workplaneShapesEqual(a: WorkplaneShape, b: WorkplaneShape) {
+@@ -1037,6 +1037,24 @@ export function workplaneShapesEqual(a: WorkplaneShape, b: WorkplaneShape) {
      a.slotEndRatio === b.slotEndRatio &&
      a.coveRadius === b.coveRadius &&
      a.coveLand === b.coveLand &&
@@ -8847,10 +8847,10 @@ index 43a924639..720f1b1e1 100644
      a.torusAngle === b.torusAngle &&
      a.torusRingAngle === b.torusRingAngle &&
 diff --git a/apps/web/src/types/layerling.ts b/apps/web/src/types/layerling.ts
-index b85220bad..30b9adae2 100644
+index 49e98ab7e..51f59cc03 100644
 --- a/apps/web/src/types/layerling.ts
 +++ b/apps/web/src/types/layerling.ts
-@@ -53,6 +53,7 @@ export type ShapeKind =
+@@ -52,6 +52,7 @@ export type ShapeKind =
    | "polygon"
    | "icosahedron"
    | "ruler"
@@ -8858,7 +8858,7 @@ index b85220bad..30b9adae2 100644
    | "mesh";
  
  /** Outline of a port opening (portGeometry.ts): rounded corners, or the lower corners cut as on these sockets. */
-@@ -1779,6 +1780,49 @@ export type WorkplaneShape = {
+@@ -1680,6 +1681,49 @@ export type WorkplaneShape = {
    coveRadius?: number;
    /** Cove: how thick its two thin ends are cut square, in mm; missing or 0 lets the hollow run out to nothing (lib/coveGeometry). */
    coveLand?: number;
@@ -9746,7 +9746,7 @@ index 66c956db4..51702820b 100644
 +5. 選取牆，開啟 {{ui:inspector.surfaceTexture}}，選擇 {{ui:surfaceTexture.bricks}}。磚塊會在窗戶周圍停止，窗戶保留一塊平滑的底面以便黏貼。
 +6. 讓窗戶背面朝下列印，就像新部件躺著的樣子，然後把它黏到底面上。也可以讓牆背面朝下，把窗戶和牆一起列印：傾斜的窗台不需支撐。
 diff --git a/docs/skills/layerling-mcp-skill/SKILL.md b/docs/skills/layerling-mcp-skill/SKILL.md
-index 2278155eb..85bdd3c91 100644
+index e12bbb2a1..7698c06f4 100644
 --- a/docs/skills/layerling-mcp-skill/SKILL.md
 +++ b/docs/skills/layerling-mcp-skill/SKILL.md
 @@ -86,6 +86,7 @@ layerling_list_objects({ editorNumber })
@@ -9761,13 +9761,13 @@ index 2278155eb..85bdd3c91 100644
  
  Creating
  - `shape_settings` - the settings of a shape kind; ask before using any beyond the ones `create_shape` shows.
--- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), box generator (a box, its lid or a loose insert from settings: one shape per part), screw holes, ports, enclosure parts, loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
-+- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), box generator (a box, its lid or a loose insert from settings: one shape per part), screw holes, ports, enclosure parts, building parts for model houses (`archPart`), loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
+-- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), screw holes, ports, enclosure parts, loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
++- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), screw holes, ports, enclosure parts, building parts for model houses (`archPart`), loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
  - `text_block` (several lines), `layer_text` / `layer_icon` (layered multicolour text or SVG icon tag), `create_qr_code`, `create_sbc_board` (Raspberry Pi, ESP32, Arduino ... true to size), `create_fan`, `create_folding_handle` (a carry handle that folds flat, printed in place with its lugs and pins, on a face or in a tray of its own), `create_tool_insert` (a tray with pockets fitted to tools, from a photo of them on a sheet of paper or from an SVG; box insert or Gridfinity block), `reference_image`.
  - `sweep_sketch` (a section along a path), `loft_sketches` (between two sketch bodies), `sketch_from_section`, `sketch_from_face` (start a mating part from an outline), `sketch_from_outline` (whole objects seen onto the workplane).
  - `import_file` (STL, OBJ, 3MF, STEP, SVG, DXF, ZIP), `import_mesh` (raw triangles), `add_font` / `list_fonts`.
 diff --git a/scripts/layerling-mcp-shape-settings.mjs b/scripts/layerling-mcp-shape-settings.mjs
-index d9482b78e..180f35101 100644
+index 0d5960d63..8d8e45ace 100644
 --- a/scripts/layerling-mcp-shape-settings.mjs
 +++ b/scripts/layerling-mcp-shape-settings.mjs
 @@ -245,6 +245,24 @@ export const settingKinds = {
@@ -9796,7 +9796,7 @@ index d9482b78e..180f35101 100644
    torusTubeRatio: ["torus"],
    torusAngle: ["torus"],
 diff --git a/scripts/layerling-mcp-tools.mjs b/scripts/layerling-mcp-tools.mjs
-index dab953155..e0d81d69c 100644
+index c0d389ab5..6ae2038c5 100644
 --- a/scripts/layerling-mcp-tools.mjs
 +++ b/scripts/layerling-mcp-tools.mjs
 @@ -23,7 +23,7 @@ export const editorTargetSchema = {
@@ -9806,7 +9806,7 @@ index dab953155..e0d81d69c 100644
 -  "box", "roundedBox", "cube", "cylinder", "slot", "ellipse", "polygon", "roof", "sphere", "cone", "pyramid", "wedge", "cove",
 +  "box", "roundedBox", "cube", "cylinder", "slot", "ellipse", "polygon", "roof", "sphere", "cone", "pyramid", "wedge", "cove", "archPart",
    "roundRoof", "halfSphere", "paraboloid", "curvedCone", "torus", "loft", "vase", "tube", "bentTube", "star", "heart", "crescent", "sector", "text", "thread", "spring", "gridfinity", "gear", "hirth", "pulley", "patties",
-   "hinge", "knurl", "dovetail", "boxGenerator", "skadis", "screwBoss", "snapFit", "latch", "rib", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "teardrop", "port", "ruler", "sketch",
+   "hinge", "knurl", "dovetail", "skadis", "screwBoss", "snapFit", "latch", "rib", "counterbore", "countersink", "doubleCountersink", "finishingWasher", "teardrop", "port", "ruler", "sketch",
  ];
 @@ -398,6 +398,24 @@ export const shapeSettingSchema = {
    loftThrough: { type: "string", enum: ["smooth", "straight"], description: "Loft only, with loftSections: smooth (default) is one curved surface through every section, straight flat walls from section to section." },
@@ -9847,10 +9847,10 @@ index d4a342869..05913e1f9 100644
      expect(headings).toEqual(names.map((name, index) => `${name}${SHAPE_LIBRARY_SECTIONS[index].shapes.length}`));
      expect([...panel.querySelectorAll(".shape-library-toggle")].every((button) => button.getAttribute("aria-expanded") === "true")).toBe(true);
 diff --git a/tests/tools/renderShapeIcons.tool.ts b/tests/tools/renderShapeIcons.tool.ts
-index fcde5d8d0..b43370600 100644
+index e0e2d4c03..d7eb28c54 100644
 --- a/tests/tools/renderShapeIcons.tool.ts
 +++ b/tests/tools/renderShapeIcons.tool.ts
-@@ -35,6 +35,7 @@ import { createHirthGeometry } from "@/lib/hirthGeometry";
+@@ -34,6 +34,7 @@ import { createHirthGeometry } from "@/lib/hirthGeometry";
  import { createPulleyGeometry } from "@/lib/pulleyGeometry";
  import { createPattiesGeometry } from "@/lib/pattiesGeometry";
  import { createFinishingWasherGeometry } from "@/lib/finishingWasherGeometry";
@@ -9858,7 +9858,7 @@ index fcde5d8d0..b43370600 100644
  import manifoldModule from "manifold-3d";
  import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
  import { rememberManifoldRuntime } from "@/lib/manifoldHandle";
-@@ -890,3 +891,31 @@ describe("palette icon of the SBC board (#1098)", () => {
+@@ -880,3 +881,31 @@ describe("palette icon of the SBC board (#1098)", () => {
      });
    });
  });
@@ -10197,19 +10197,19 @@ index 000000000..8fa6fcc9b
 +  });
 +});
 diff --git a/tests/unit/nameTag.test.ts b/tests/unit/nameTag.test.ts
-index 6da0482bb..de2898796 100644
+index 65d4542ae..1e4adcc34 100644
 --- a/tests/unit/nameTag.test.ts
 +++ b/tests/unit/nameTag.test.ts
-@@ -263,7 +263,8 @@ describe("finding the name tag (#215)", () => {
+@@ -262,7 +262,8 @@ describe("finding the name tag (#215)", () => {
+     // the folding handle (Discussion #1897) and the plant pot and the lampshade after the vase and the Skådis bin, cup and
      // pegboard after the Skådis hook are the library's twelve entries beyond the kinds, plus the thread insert and magnet pocket tools and the roof (#1931). The double
      // countersink is not listed on its own (#621): one entry less.
-     // The box generator is a kind of its own but no longer offered (a box is made with Hollow): one entry less.
--    expect(libraryShapeAssets).toHaveLength(toolbarShapeAssets.length + 13);
+-    expect(libraryShapeAssets).toHaveLength(toolbarShapeAssets.length + 14);
 +    // The building parts add their eight further styles.
-+    expect(libraryShapeAssets).toHaveLength(toolbarShapeAssets.length + 21);
-     expect(libraryShapeAssets.some((asset) => asset.id === "boxGenerator")).toBe(false);
++    expect(libraryShapeAssets).toHaveLength(toolbarShapeAssets.length + 22);
      // The catalogue of kinds keeps one tile per kind.
      expect(toolbarShapeAssets.some((asset) => asset.id === "nameTag")).toBe(false);
+     expect(parseDroppedShapeAsset(JSON.stringify(nameTagAsset))).toMatchObject({ id: "nameTag", kind: "text" });
 -- 
 2.43.0
 
