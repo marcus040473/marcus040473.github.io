@@ -46,11 +46,15 @@ jobs:
       - name: Teständerungen dazunehmen
         run: |
           shopt -s nullglob
+          # Name und Adresse für alle git-Befehle hier, auch für "am --abort": ohne sie brach das
+          # Aufräumen nach einer unpassenden Datei ab, und jede Datei danach wurde mit übersprungen.
+          git config user.name "Layerling-Webseite"
+          git config user.email "actions@github.com"
           for patch in .seite/testaenderungen/*.patch; do
-            if git -c user.name="Layerling-Webseite" -c user.email="actions@github.com" am --3way "$patch"; then
+            if git am --3way "$patch"; then
               echo "Dazugenommen: $(basename "$patch")"
             else
-              git am --abort || true
+              git am --abort || rm -rf .git/rebase-apply
               echo "::warning::Teständerung passt nicht mehr und wurde übersprungen: $(basename "$patch")"
             fi
           done
