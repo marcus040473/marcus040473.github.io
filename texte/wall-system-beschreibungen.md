@@ -6,7 +6,7 @@
 
 ### What this does
 
-The pegboard parts get their own library section **Wall-System** and grow from a plain mounting plate into a small, practical pegboard toolkit. It answers the request in Discussion #1427 (round hooks) and includes the inner fillet from #2425.
+The pegboard parts get their own library section **Wall-System** and grow from a plain mounting plate into a small, practical pegboard toolkit. It answers the request in Discussion #1427 (round hooks) and builds on the inner fillet from #2425.
 
 **1. Neutral names (no trademark in the UI)**
 - New library section **Wall-System** with **Nordic Hook**, **Nordic Box**, **Nordic Cup** and **Nordic Board**. The names are the same in all 27 languages.
@@ -14,7 +14,7 @@ The pegboard parts get their own library section **Wall-System** and grow from a
 - Internal ids (`skadis`, `skadisPart`, …) are unchanged, so existing designs and MCP clients keep working. "skadis" is still a hidden search keyword.
 
 **2. Rounding**
-- **Inner corners** (from #2425): the corner above each hook and peg is filleted, so hooks break less easily. New parts get 1 mm, saved designs stay sharp. It now also applies to the Box and Cup.
+- **Inner corners** (#2425): now also on the Box and Cup, not just the hook.
 - **Round edges** (new, default 0): rounds the convex edges of the mounting hooks, lips and pegs and of the hook arms. The plate and the box or cup body stay sharp.
   - The radius is limited to `min(lip, tab, slot − 2·clearance) / 2` = 1.5 mm.
   - Rounding only removes material, so the hooks still pass through the slot and catch.
@@ -60,8 +60,7 @@ All styles use the same mounting hooks on the board side.
   - the label fits its pocket with play;
   - no face below 45° in front of the wall.
 - `npm run typecheck` is clean, and `npm run export` builds.
-
-Supersedes #2425.
+- The only failing test is `graphiteTheme.test.ts`, which fails on main too.
 
 Live preview: https://marcus040473.github.io
 
