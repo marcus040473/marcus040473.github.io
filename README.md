@@ -11,12 +11,21 @@ Rändel, Waben und Noppen auf jedem Körper, mit Masken und nachträglich
 - **Entwürfe** werden im eigenen Browser gespeichert, nicht auf dieser Seite.
   Zum Sichern im Export-Fenster als `.lyl`-Entwurf speichern (danach Strg+S).
 
+## Rahmen-Generator
+
+Unter **https://marcus040473.github.io/rahmen-generator/** liegt außerdem ein
+Generator für Bilderrahmen: Profil, Kante und Oberfläche wählen, Drucker
+aussuchen, fertige Druckplatten (3MF/STL) herunterladen – große Rahmen werden
+in Leisten zerlegt, die aufs Bett passen. Quellcode und Beschreibung im Ordner
+[`rahmen-generator/`](rahmen-generator/).
+
 ## Wie die Seite entsteht
 
 Dieses Repo enthält nur den Bauauftrag
 [`.github/workflows/layerling.yml`](.github/workflows/layerling.yml): Er holt
-den Zweig `marcus`, baut die statische Fassung (`npm run export`) und stellt
-sie auf GitHub Pages. Er läuft bei jeder Änderung hier, einmal in der Nacht
+den Zweig `marcus`, baut die statische Fassung (`npm run export`), legt den fertigen
+Rahmen-Generator (`rahmen-generator/app/index.html`) dazu und stellt alles auf
+GitHub Pages. Er läuft bei jeder Änderung hier, einmal in der Nacht
 und von Hand unter **Actions → Layerling-Webseite → Run workflow**.
 
 ## Teständerungen

@@ -5,6 +5,8 @@ name: Layerling-Webseite
 # Fassung und stellt sie unter https://marcus040473.github.io bereit.
 # Läuft von Hand (Actions -> Layerling-Webseite -> Run workflow), bei jeder
 # Änderung in diesem Repo und einmal in der Nacht.
+# Der Rahmen-Generator (rahmen-generator/ in diesem Repo) kommt als fertige
+# Einzeldatei mit und liegt unter https://marcus040473.github.io/rahmen-generator/.
 
 on:
   workflow_dispatch:
@@ -58,6 +60,9 @@ jobs:
               echo "::warning::Teständerung passt nicht mehr und wurde übersprungen: $(basename "$patch")"
             fi
           done
+          # Den Rahmen-Generator beiseitelegen, bevor .seite wegkommt.
+          mkdir -p "$RUNNER_TEMP/rahmen-generator"
+          cp .seite/rahmen-generator/app/index.html "$RUNNER_TEMP/rahmen-generator/index.html"
           rm -rf .seite
 
       - name: Node einrichten
@@ -76,6 +81,11 @@ jobs:
           # dieser Fassung (AGPL-3.0: wer eine veränderte Fassung im Netz
           # betreibt, bietet ihren Quellcode an).
           NEXT_PUBLIC_SOURCE_CODE_URL: https://github.com/marcus040473/layerling/tree/marcus
+
+      - name: Rahmen-Generator dazulegen
+        run: |
+          mkdir -p apps/web/.next-export/rahmen-generator
+          cp "$RUNNER_TEMP/rahmen-generator/index.html" apps/web/.next-export/rahmen-generator/index.html
 
       - name: Pages vorbereiten
         uses: actions/configure-pages@v6

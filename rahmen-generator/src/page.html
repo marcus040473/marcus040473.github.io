@@ -1,0 +1,139 @@
+<title>Rahmen-Generator</title>
+<style>
+/* Eine Werkbank: links der Rahmen in seinem Licht, rechts die Einstellungen als Schubladen. Auf dem Telefon bleibt
+   die Ansicht oben stehen, die Schubladen laufen darunter durch. Farben wie in einer Rahmenwerkstatt: Papier,
+   Holz, ein dunkles Nussbraun als Akzent. */
+:root {
+  --bg: #f1ede6;
+  --surface: #fffdf9;
+  --stage-a: #faf7f2;
+  --stage-b: #e4ddd2;
+  --fg: #231b14;
+  --muted: #6b5f53;
+  --line: #ddd4c7;
+  --accent: #8a4b1f;
+  --accent-fg: #ffffff;
+  --accent-soft: #f3e4d6;
+  --warn: #8a5a00;
+  --warn-bg: #fbefd2;
+  --critical: #b3261e;
+  --critical-bg: #fbe3e0;
+  --info-bg: #ebe5dc;
+  --text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15120f; --surface: #1f1a16; --stage-a: #2b241e; --stage-b: #17130f; --fg: #efe8df; --muted: #a99b8c; --line: #3a3129;
+    --accent: #e0a46f; --accent-fg: #1a120b; --accent-soft: #3a2a1d; --warn: #f0c56a; --warn-bg: #3a2f14; --critical: #ff8a80; --critical-bg: #3d1d1a; --info-bg: #29221c;
+    color-scheme: dark;
+  }
+}
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 14px; line-height: 1.45; }
+* { box-sizing: border-box; }
+.app {
+  height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto minmax(0, 1fr); gap: 12px;
+  padding-block: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.bar h1 { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: 0; }
+.bar-sub { color: var(--muted); font-size: 13px; }
+.bar-left { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.stage { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.view-box { position: relative; flex: 1; min-height: 0; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 90% at 50% 25%, var(--stage-a), var(--stage-b)); border: 1px solid var(--line); }
+#view { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#view:active { cursor: grabbing; }
+.view-tools { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; pointer-events: none; }
+.view-tools > * { pointer-events: auto; }
+.segmented { display: inline-flex; background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; backdrop-filter: blur(6px); }
+.segmented button { border: 0; background: transparent; padding: 5px 10px; border-radius: 7px; font-size: 13px; }
+.segmented button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.busy { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: var(--muted); background: color-mix(in srgb, var(--surface) 85%, transparent); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
+.hint-view { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: var(--muted); }
+#no-webgl { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
+.readout { display: flex; flex-wrap: wrap; gap: 6px 20px; font-variant-numeric: tabular-nums; }
+.figure { display: flex; flex-direction: column; min-width: 0; }
+.figure-label { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.figure-value { font-size: 15px; font-weight: 600; }
+.notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 28%; overflow-y: auto; }
+.note { padding: 7px 10px; border-radius: 8px; background: var(--info-bg); font-size: 13px; }
+.note-warn { background: var(--warn-bg); color: var(--warn); }
+.note-error { background: var(--critical-bg); color: var(--critical); font-weight: 500; }
+.panel { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 2px; overscroll-behavior: contain; }
+.group { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.group > summary { list-style: none; cursor: pointer; padding: 11px 12px; display: flex; align-items: center; font-family: var(--display); font-size: 16px; font-weight: 600; border-radius: 12px; }
+.group > summary::-webkit-details-marker { display: none; }
+.group > summary::after { content: "+"; color: var(--muted); font-family: var(--text); font-weight: 500; margin-left: auto; padding-left: 10px; }
+.group[open] > summary::after { content: "–"; }
+.group-body { padding: 2px 12px 12px; display: flex; flex-direction: column; gap: 9px; }
+.row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 92px; align-items: center; gap: 8px; }
+.row > label, .row > .label { color: var(--muted); font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
+.row-select { grid-template-columns: 112px minmax(0, 1fr); }
+.row-toggle { grid-template-columns: auto minmax(0, 1fr); }
+.row-toggle > label { color: var(--fg); }
+.number-box { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.unit { color: var(--muted); font-size: 12px; flex: none; }
+input, select, textarea, button { font: inherit; color: inherit; }
+input[type="range"] { width: 100%; min-width: 0; accent-color: var(--accent); }
+input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+.number, select, input[type="text"] { width: 100%; min-width: 0; padding: 5px 7px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); font-variant-numeric: tabular-nums; }
+.number { text-align: right; }
+.file { min-width: 0; max-width: 100%; font-size: 12px; }
+button { cursor: pointer; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+button:hover { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+button.small { padding: 3px 9px; font-size: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.button-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hint { margin: 0; color: var(--muted); font-size: 12px; }
+.profile { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: var(--bg); }
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.swatch { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid var(--line); }
+.swatch[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.plates { display: flex; flex-direction: column; gap: 6px; }
+.plate-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: var(--bg); font-size: 13px; }
+.plate-row small { color: var(--muted); display: block; }
+footer.about { color: var(--muted); font-size: 12px; padding: 4px 2px 12px; }
+footer.about a { color: inherit; }
+@media (max-width: 860px) {
+  html, body { height: auto; }
+  .app { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .stage { display: contents; }
+  .view-box { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 2; flex: none; height: 42vh; min-height: 240px; box-shadow: 0 -20px 0 12px var(--bg); }
+  .notes { max-height: none; }
+  .panel { overflow: visible; }
+}
+</style>
+<div class="app">
+  <header class="bar">
+    <div class="bar-left">
+      <h1>Rahmen-Generator</h1>
+      <span class="bar-sub">Bilderrahmen für jeden 3D-Drucker – in Teilen, die aufs Bett passen</span>
+    </div>
+    <div class="button-row">
+      <button type="button" id="reset" class="small">Auf Anfang</button>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="view-box">
+      <canvas id="view" aria-label="3D-Ansicht des Rahmens"></canvas>
+      <div class="view-tools">
+        <div class="segmented" role="group" aria-label="Ansicht">
+          <button type="button" data-view="rahmen" aria-pressed="true">Rahmen</button>
+          <button type="button" data-view="explode" aria-pressed="false">Auseinander</button>
+          <button type="button" data-view="platten" aria-pressed="false">Druckplatten</button>
+        </div>
+        <div class="segmented"><button type="button" id="refit">Einpassen</button></div>
+      </div>
+      <div class="hint-view">Ziehen dreht · Umschalt/rechts verschiebt · Rad zoomt</div>
+      <div class="busy" id="busy" hidden>rechnet …</div>
+      <div id="no-webgl" hidden>Dieser Browser zeigt kein WebGL 2. Die Dateien lassen sich trotzdem erzeugen.</div>
+    </div>
+    <div class="readout" id="readout" aria-live="polite"></div>
+    <ul class="notes" id="notes"></ul>
+  </main>
+  <aside class="panel" id="panel"></aside>
+</div>
+<script>/*APP*/</script>

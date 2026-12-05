@@ -1,0 +1,16 @@
+{
+  "name": "rahmen-generator",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bilderrahmen für jeden 3D-Drucker, im Browser",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "manifold-3d": "3.5.5"
+  }
+}
