@@ -168,3 +168,67 @@ test('Dateien: 3MF und ZIP sind gültige ZIP-Archive', async () => {
   assert.ok(out.result.bytes.length > 1000)
   assert.equal(out.result.fileName, 'T.zip')
 })
+
+test('Standfüße bleiben auch bei steiler Neigung ein Stück', () => {
+  for (const feetAngle of [5, 15, 25]) {
+    const r = buildFrame(wasm, { feet: true, feetAngle, texture: 'keine' }, { quality: 'vorschau' })
+    const feet = r.parts.filter((x) => x.kind === 'foot')
+    assert.equal(feet.length, 2)
+    for (const foot of feet) {
+      const m = solid(foot)
+      assert.equal(m.status(), 'NoError')
+      const pieces = m.decompose()
+      assert.equal(pieces.length, 1, `${feetAngle}°: ${foot.name} zerfällt in ${pieces.length} Teile`)
+      for (const x of pieces) x.delete()
+      m.delete()
+    }
+    assertOnBed(r)
+  }
+})
+
+test('Aufsteller: Halter auf der Rückwand, Stütze steckt darin, alles druckbar gelegt', () => {
+  for (const standAngle of [10, 20]) {
+    const r = buildFrame(wasm, { stand: true, standAngle, texture: 'keine', artW: 180, artH: 240 }, { quality: 'vorschau' })
+    assert.equal(r.error, null)
+    const leg = r.parts.find((x) => x.kind === 'stand')
+    const backer = r.parts.find((x) => x.kind === 'backer')
+    assert.ok(leg && backer, 'Stütze oder Rückwand fehlt')
+    assert.ok(backer.pose, 'Rückwand wird nicht umgedreht')
+    const a = solid(leg), b = solid(backer)
+    assert.equal(a.status(), 'NoError'); assert.equal(b.status(), 'NoError')
+    const both = a.intersect(b)
+    assert.ok(both.volume() < 0.5, `Stütze und Halter durchdringen sich (${both.volume().toFixed(2)} mm³)`)
+    // Die Zunge steckt wirklich in der Tasche: knapp verschoben stößt sie an.
+    const moved = a.translate([0, 0, 1.5])
+    const hit = moved.intersect(b)
+    assert.ok(hit.volume() > 5, 'Die Zunge sitzt nicht in der Tasche')
+    for (const m of [a, b, both, moved, hit]) m.delete()
+    for (const frame of r.parts.filter((x) => x.kind === 'frame')) {
+      const f = solid(frame), x = solid(leg), i = f.intersect(x)
+      assert.ok(i.volume() < 0.5, 'Stütze stößt in den Rahmen')
+      for (const m of [f, x, i]) m.delete()
+    }
+    assertOnBed(r)
+  }
+  const without = buildFrame(wasm, { stand: true, backerPrint: false, texture: 'keine' }, { quality: 'vorschau' })
+  assert.ok(!without.parts.some((x) => x.kind === 'stand'))
+  assert.ok(without.notes.some((n) => n.text.includes('Rückwand mitdrucken')))
+})
+
+test('Zapfenhöhe lässt sich einstellen und wird auf die Leiste begrenzt', () => {
+  const base = { artW: 400, artH: 500, bedW: 220, bedD: 220, texture: 'keine' }
+  const low = buildFrame(wasm, { ...base, tenonHeight: 5 }, { quality: 'vorschau' })
+  const high = buildFrame(wasm, { ...base, tenonHeight: 40 }, { quality: 'vorschau' })
+  assert.ok(high.notes.some((n) => n.text.includes('so hoch, wie die Leiste')))
+  const sum = (r) => r.parts.filter((x) => x.kind === 'frame').reduce((a, x) => a + x.volume, 0)
+  assert.notEqual(Math.round(sum(low)), Math.round(sum(high)))
+  for (const r of [low, high]) {
+    const frames = r.parts.filter((x) => x.kind === 'frame').map(solid)
+    for (let i = 0; i < frames.length; i++) {
+      const both = frames[i].intersect(frames[(i + 1) % frames.length])
+      assert.ok(both.volume() < 0.5, `Teil ${i + 1}: ${both.volume()}`)
+      both.delete()
+    }
+    for (const f of frames) f.delete()
+  }
+})

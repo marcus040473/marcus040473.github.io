@@ -117,6 +117,8 @@ export const LIMITS = {
   bedMargin: [0, 20, 1],
   play: [0, 0.6, 0.05],
   feetAngle: [5, 25, 1],
+  tenonHeight: [0, 40, 0.5],
+  standAngle: [8, 30, 1],
   hangers: [0, 2, 1],
 }
 
@@ -170,11 +172,16 @@ export const DEFAULTS = {
   play: 0.15,
   diagonal: true,
   connector: 'schwalbe',
+  tenonHeight: 0, // 0 = so hoch, wie die Leiste es erlaubt
+  tenonTaper: true, // Zapfen und Nut leicht konisch: unten am Rücken ohne Spiel, klemmt beim Eindrücken
   // Zubehör
   clips: true,
+  clipWedge: true, // Riegel steigen zur Spitze hin an und drücken die Rückwand an
   hangers: 1,
   feet: false,
   feetAngle: 15,
+  stand: false, // Aufsteller: Halter auf der Rückwand und eine eingesteckte Stütze
+  standAngle: 15,
   // Ausgabe
   quality: 'standard',
 }

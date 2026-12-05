@@ -143,7 +143,14 @@ export function buildFrame(wasm, input, { quality = 'standard' } = {}) {
       } else {
         const len = clamp(wt * 0.9, 6, 14)
         const wn = Math.max(wt * 0.55, wt - 2 * len * Math.tan((12 * Math.PI) / 180))
-        tenon = { wt, wn, len, h: roofZ, uc: (u0 + u1) / 2 }
+        let h = roofZ
+        if (p.tenonHeight > 0) {
+          h = clamp(p.tenonHeight, 3, roofZ)
+          if (p.tenonHeight > roofZ + 0.01) note('info', `Der Zapfen ist so hoch, wie die Leiste es erlaubt: ${h.toFixed(1).replace('.', ',')} mm.`)
+        }
+        // Konisch: je Seite 1,5° schmaler zur Sichtseite hin. Die Nut hat am Rücken kein Spiel und oben das volle,
+        // so findet der Zapfen leicht hinein und sitzt am Ende stramm.
+        tenon = { wt, wn, len, h, uc: (u0 + u1) / 2, taper: p.tenonTaper ? Math.tan((1.5 * Math.PI) / 180) : 0 }
       }
     }
     let pins = null
@@ -272,18 +279,32 @@ export function buildFrame(wasm, input, { quality = 'standard' } = {}) {
           const mat = frameAt(outline, end.s)
           if (tenon) {
             const y = -tenon.uc
+            const ht = tenon.h - 0.25
+            // Breite des Zapfens in Höhe z (vom Rücken aus), bezogen auf die Breite am Rücken.
+            const k = tenon.taper
+            const tenonW = (w0, z) => w0 - 2 * k * z
+            const dove = (wn, wt, len, x0) => [[x0, -wn / 2], [0, -wn / 2], [len, -wt / 2], [len, wt / 2], [0, wn / 2], [x0, wn / 2]]
+            const taperExtrude = (poly, height, scaleTop, zFrom, grow = 0) => {
+              const cs = own(new CrossSection([poly], 'NonZero'))
+              return own(own(own(cs.extrude(height, 0, 0, [1, scaleTop])).translate([0, y, zFrom])).transform(mat))
+            }
             if (end.at === 'end') {
               // Bis zur Schnittfläche gerade, erst dahinter die Schwalbe: genau die Form der Nut.
-              const poly = [[-0.6, y - tenon.wn / 2], [0, y - tenon.wn / 2], [tenon.len, y - tenon.wt / 2], [tenon.len, y + tenon.wt / 2], [0, y + tenon.wn / 2], [-0.6, y + tenon.wn / 2]]
-              adds.push(extrude(poly, tenon.h - 0.25, mat))
+              const scale = tenonW(tenon.wt, ht) / tenon.wt
+              adds.push(taperExtrude(dove(tenon.wn, tenon.wt, tenon.len, -0.6), ht, scale, 0))
             } else {
               const c = play
-              const wn = tenon.wn + 2 * c, wt = tenon.wt + 2 * c, len = tenon.len + c
-              const poly = [[-1, y - wn / 2], [0, y - wn / 2], [len, y - wt / 2], [len, y + wt / 2], [0, y + wn / 2], [-1, y + wn / 2]]
-              cutters.push(extrude(poly, tenon.h - z0, mat, z0))
+              // Spiel je Seite in Höhe z: konisch von 0 am Rücken bis c oben, sonst überall c.
+              const gap = (z) => (k ? c * Math.max(0, z) / ht : c)
+              const nut = (w0, z) => tenonW(w0, z) + 2 * gap(z)
+              const zb = z0, zt = tenon.h
+              const scale = nut(tenon.wt, zt) / nut(tenon.wt, zb)
+              const len = tenon.len + c
+              cutters.push(taperExtrude(dove(nut(tenon.wn, zb), nut(tenon.wt, zb), len, -1), zt - zb, scale, zb))
               // Eine kleine Fase am Eingang, damit der Zapfen leicht hineinfindet.
-              const lead = [[-1, y - wn / 2 - 0.6], [len + 0.6, y - wt / 2 - 0.6], [len + 0.6, y + wt / 2 + 0.6], [-1, y + wn / 2 + 0.6]]
-              cutters.push(extrude(lead, 0.6 - z0, mat, z0))
+              const wn = nut(tenon.wn, 0) + 1.2, wt = nut(tenon.wt, 0) + 1.2
+              const lead = [[-1, -wn / 2], [len + 0.6, -wt / 2], [len + 0.6, wt / 2], [-1, wn / 2]]
+              cutters.push(taperExtrude(lead, 0.6 - z0, 1, z0))
             }
           }
           if (pins) {
@@ -361,9 +382,19 @@ export function buildFrame(wasm, input, { quality = 'standard' } = {}) {
       const cs = own(new CrossSection([shape], 'NonZero'))
       // Griffmulde: eine flache Rille quer über das Blatt, auf der Seite, die man von hinten sieht.
       const groove = own(new CrossSection([rectPoly(-w / 2 - 1, yOut - 3.2, w / 2 + 1, yOut - 2.2)]))
+      // Keil: Vor der Falzwand steigt das Blatt zur Spitze hin um 0,5 mm an. Beim Hineinschieben läuft es unter die
+      // Rückwand und drückt sie gegen Bild und Glas; die Zunge in der Tasche bleibt gleich dick.
+      let wedge = null
+      if (p.clipWedge) {
+        const zTop = BUILD.clipFloor + 0.1 + t, rise = 0.5, yA = -(dims.lipU - 1) + 0.3, W = w / 2 + 1
+        const ramp = own(Manifold.hull([[-W, yA, zTop - 0.2], [W, yA, zTop - 0.2], [-W, yOut, zTop - 0.2], [W, yOut, zTop - 0.2], [-W, yA, zTop], [W, yA, zTop], [-W, yOut, zTop + rise], [W, yOut, zTop + rise]]))
+        const outline2d = own(own(cs.extrude(t + rise + 1)).translate([0, 0, BUILD.clipFloor]))
+        wedge = own(ramp.intersect(outline2d))
+      }
       clipSites.forEach((s, i) => {
         const mat = frameAt(outline, s)
-        const solid = own(own(cs.extrude(t)).translate([0, 0, BUILD.clipFloor + 0.1]))
+        let solid = own(own(cs.extrude(t)).translate([0, 0, BUILD.clipFloor + 0.1]))
+        if (wedge) solid = own(solid.add(wedge))
         const cutGroove = own(own(groove.extrude(1)).translate([0, 0, BUILD.clipFloor + 0.1 - 1 + 0.4]))
         const clip = own(own(solid.subtract(cutGroove)).transform(mat))
         parts.push({ kind: 'clip', name: `Riegel ${i + 1}`, ...meshArrays(clip), volume: clip.volume(), explode: [0, 0] })
@@ -372,7 +403,7 @@ export function buildFrame(wasm, input, { quality = 'standard' } = {}) {
 
     // Rückwand und Passepartout, falls nötig in Kacheln.
     const backerOutline = offsetOutline(outline, dims.lipU - 0.3 - play)
-    const tiles = (cs, thickness, zBase, kind, label) => {
+    const tiles = (cs, thickness, zBase, kind, label, extra = null, pose = null) => {
       const box = own(cs.extrude(thickness)).boundingBox()
       const w = box.max[0] - box.min[0], d = box.max[1] - box.min[1]
       const fitsWhole = fitAngles(convexHull(backerOutline), bed, p.diagonal).length > 0
@@ -386,24 +417,82 @@ export function buildFrame(wasm, input, { quality = 'standard' } = {}) {
         if (alt[0] * alt[1] < nx * ny) [nx, ny] = alt
       }
       const out = []
-      const solid = own(own(cs.extrude(thickness)).translate([0, 0, zBase]))
+      let solid = own(own(cs.extrude(thickness)).translate([0, 0, zBase]))
+      if (extra) solid = own(own(solid.add(extra.add)).subtract(extra.cut))
       for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
         let piece = solid
         if (nx * ny > 1) {
           const x0 = box.min[0] + (w * i) / nx, x1 = box.min[0] + (w * (i + 1)) / nx
           const y0 = box.min[1] + (d * j) / ny, y1 = box.min[1] + (d * (j + 1)) / ny
-          const cell = own(own(Manifold.cube([x1 - x0, y1 - y0, thickness + 2])).translate([x0, y0, zBase - 1]))
+          const cell = own(own(Manifold.cube([x1 - x0, y1 - y0, thickness + 400])).translate([x0, y0, zBase - 200]))
           piece = own(solid.intersect(cell))
+          if (extra) {
+            const [ex0, ey0, ex1, ey1] = extra.box
+            const inside = ex0 >= x0 && ex1 <= x1 && ey0 >= y0 && ey1 <= y1
+            const touches = ex1 > x0 && ex0 < x1 && ey1 > y0 && ey0 < y1
+            if (touches && !inside) extra.split = true
+          }
         }
         if (piece.isEmpty?.()) continue
-        out.push({ kind, name: nx * ny > 1 ? `${label} ${out.length + 1}` : label, ...meshArrays(piece), volume: piece.volume(), explode: [0, 0] })
+        out.push({ kind, name: nx * ny > 1 ? `${label} ${out.length + 1}` : label, ...meshArrays(piece), volume: piece.volume(), explode: [0, 0], ...(pose ? { pose } : {}) })
       }
       return { list: out, split: nx * ny > 1 }
     }
     const backerZ = dims.backerZ
+    // Aufsteller: ein Halter auf der Rückseite der Rückwand mit einer Tasche, die nach hinten offen ist, und eine
+    // Stütze, deren Zunge in die Tasche gesteckt wird. Die Stütze ist so lang, dass der Rahmen um die eingestellte
+    // Neigung nach hinten geneigt steht. Die Rückwand wird dafür umgedreht gedruckt (Halter oben, ohne Stützen),
+    // die Stütze liegt flach auf der Seite.
+    let socket = null
+    if (p.stand && !p.backerPrint) note('warn', 'Der Aufsteller sitzt auf der Rückwand: Dafür „Rückwand mitdrucken“ einschalten.')
+    if (p.stand && p.backerPrint) {
+      const a = (p.standAngle * Math.PI) / 180
+      const beta = (Math.min(60, 2 * p.standAngle + 5) * Math.PI) / 180
+      const wl = 16, tt = 4, hb = 12, pocket = 10, tl = 5
+      const zTop = backerZ - hb // Oberkante des Halters, hinter der Rückseite des Rahmens
+      const uTop = -zTop // dieselbe Stelle als Abstand nach hinten
+      const yB = -dims.outerH / 2
+      const yS = yB + dims.outerH * 0.42
+      const bw = wl + 10, bd = tt + 10
+      const block = own(own(Manifold.cube([bw, bd, hb + 0.5])).translate([-bw / 2, yS - bd / 2, zTop]))
+      const hole = own(own(Manifold.cube([wl + 2 * play, tt + 2 * play, pocket + 1])).translate([-(wl / 2 + play), yS - tt / 2 - play, zTop - 1]))
+      socket = { add: block, cut: hole, box: [-bw / 2, yS - bd / 2, bw / 2, yS + bd / 2], split: false }
+      // Die Stütze in ihrer Seitenansicht: u nach hinten (weg von der Rückwand), v am Rahmen nach oben.
+      const sinB = Math.sin(beta), cosB = Math.cos(beta)
+      const len = (yS - yB - uTop * Math.tan(a)) / (cosB + sinB * Math.tan(a))
+      const P0 = [uTop, yS], P1 = [uTop + len * sinB, yS - len * cosB]
+      const n = [cosB, sinB]
+      const ccw = (poly) => {
+        let area = 0
+        for (let i = 0; i < poly.length; i++) { const [x0, y0] = poly[i], [x1, y1] = poly[(i + 1) % poly.length]; area += x0 * y1 - x1 * y0 }
+        return area >= 0 ? poly : poly.slice().reverse()
+      }
+      const tab = rectPoly(uTop - pocket + 0.4, yS - tt / 2, uTop + 3, yS + tt / 2)
+      const strip = [[P0[0] - n[0] * tl / 2, P0[1] - n[1] * tl / 2], [P1[0] - n[0] * tl / 2, P1[1] - n[1] * tl / 2], [P1[0] + n[0] * tl / 2, P1[1] + n[1] * tl / 2], [P0[0] + n[0] * tl / 2, P0[1] + n[1] * tl / 2]]
+      const e = [Math.cos(a), Math.sin(a)], up = [-Math.sin(a), Math.cos(a)]
+      const at = (base, s1, s2) => [base[0] + e[0] * s1 + up[0] * s2, base[1] + e[1] * s1 + up[1] * s2]
+      const pad = [at(P1, -8, 0), at(P1, 8, 0), at(P1, 8, 3), at(P1, -8, 3)]
+      const elbow = circlePoly(uTop + 3, yS, 4.5, 24)
+      // Nur die Zunge reicht in den Halter; alles andere bleibt 0,3 mm dahinter.
+      const behind = own(new CrossSection([ccw(rectPoly(uTop + 0.3, -5000, uTop + 5000, 5000))], 'NonZero'))
+      const body = own(own(new CrossSection([strip, pad, elbow].map(ccw), 'NonZero')).intersect(behind))
+      const shape = own(body.add(own(new CrossSection([ccw(tab)], 'NonZero'))))
+      // Was unter den Tisch ragen würde, fällt weg: die Stütze steht flach auf.
+      const B = [0, yB]
+      const above = own(new CrossSection([ccw([at(B, -2000, 0), at(B, 2000, 0), at(B, 2000, 2000), at(B, -2000, 2000)])], 'NonZero'))
+      const legShape = own(shape.intersect(above))
+      // (u, v, w) -> Rahmen: x = w - wl/2, y = v, z = -u
+      const toFrame = [0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 0, -wl / 2, 0, 0, 1]
+      const leg = own(own(legShape.extrude(wl)).transform(toFrame))
+      const legPose = [0, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, wl / 2, 1]
+      parts.push({ kind: 'stand', name: 'Aufsteller', ...meshArrays(leg), volume: leg.volume(), explode: [0, 0], pose: legPose })
+      note('info', `Aufsteller: Die Stütze steckt hinten in den Halter auf der Rückwand; der Rahmen steht dann um ${p.standAngle}° nach hinten geneigt. Die Rückwand wird umgedreht gedruckt, mit dem Halter nach oben.`)
+    }
     if (p.backerPrint) {
       const cs = own(new CrossSection([backerOutline], 'NonZero'))
-      const r = tiles(cs, p.backerThickness, backerZ, 'backer', 'Rückwand')
+      const flip = socket ? [1, 0, 0, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1] : null
+      const r = tiles(cs, p.backerThickness, backerZ, 'backer', 'Rückwand', socket, flip)
+      if (socket?.split) note('warn', 'Der Halter des Aufstellers liegt auf einer Fuge der Rückwand. Besser eine Rückwand im Ganzen (größerer Drucker) oder den Halter auf eine feste Pappe kleben.')
       parts.push(...r.list)
       if (r.split) note('info', `Die Rückwand ist in ${r.list.length} Kacheln geteilt; sie liegen im Falz nebeneinander und werden von den Riegeln gehalten. Bei großen Bildern ist feste Pappe oft die bessere Rückwand.`)
     }
@@ -433,14 +522,16 @@ export function buildFrame(wasm, input, { quality = 'standard' } = {}) {
     // Standfüße
     if (p.feet) {
       const T = dims.height + (tex ? p.texDepth : 0) + (text && text.raised ? text.depth : 0) + 2 * play + 0.4
-      const Lf = Math.max(50, T + 34), wf = 18, hf = 16, slotDepth = 10
+      // Seitenansicht des Fußes (x nach hinten, z nach oben), quer dazu 18 mm breit. Der Schlitz ist um die Neigung
+      // nach hinten gekippt; unter ihm bleibt ein fester Boden, so hält der Fuß auch bei 25° als ein Stück zusammen.
+      const wf = 18, hf = 16, floor = 4, slotX = 6
       const a = (p.feetAngle * Math.PI) / 180
-      const block = own(Manifold.cube([Lf, wf, hf]))
-      // Hinten flach auslaufend.
-      const ramp = own(own(own(Manifold.cube([Lf, wf + 2, hf * 2])).rotate([0, Math.atan2(hf - 4, Lf - (T + 14)) * 180 / Math.PI, 0])).translate([T + 14, -1, hf]))
-      const slotX = 6
-      const slot = own(own(own(Manifold.cube([T, wf + 2, 40])).rotate([0, (a * 180) / Math.PI, 0])).translate([slotX, -1, hf - slotDepth]))
-      let foot = own(own(block.subtract(ramp)).subtract(slot))
+      const lean = (hf - floor) * Math.tan(a), wide = T / Math.cos(a)
+      const xFB = slotX, xFT = slotX + lean, xBB = slotX + wide, xBT = xFT + wide
+      const tail = xBT + 5, Lf = Math.max(50, tail + 30)
+      const sideView = [[0, 0], [Lf, 0], [Lf, 3], [tail, hf], [xBT, hf], [xBB, floor], [xFB, floor], [xFT, hf], [0, hf]]
+      const cs = own(new CrossSection([sideView], 'NonZero'))
+      const foot = own(own(own(cs.extrude(wf)).rotate([90, 0, 0])).translate([0, wf, 0]))
       const outerH = dims.outerH
       for (const side of [-1, 1]) {
         const placed = own(foot.translate([side * Math.min(dims.outerW / 4, 60) - Lf / 2, -outerH / 2 - 50, 0]))
@@ -510,7 +601,10 @@ export function layout(parts, bed, margin, diagonal, notes) {
     const P = part.positions
     const pts = []
     let zMin = Infinity
-    for (let i = 0; i < P.length; i += 3) { pts.push([P[i], P[i + 1]]); if (P[i + 2] < zMin) zMin = P[i + 2] }
+    for (let i = 0; i < P.length; i += 3) {
+      const [x, y, z] = applyPose(part.pose, P[i], P[i + 1], P[i + 2])
+      pts.push([x, y]); if (z < zMin) zMin = z
+    }
     const hull = convexHull(pts)
     let fit = fitAngles(hull, bed, diagonal)[0]
     if (!fit) {
@@ -550,13 +644,23 @@ export function layout(parts, bed, margin, diagonal, notes) {
     return false
   }
   function set(item, k, x, y) {
-    item.part.place = { plate: k, angle: item.angle, x: margin + x - item.x0, y: margin + y - item.y0, z: -item.zMin }
+    item.part.place = { plate: k, angle: item.angle, x: margin + x - item.x0, y: margin + y - item.y0, z: -item.zMin, ...(item.part.pose ? { pose: item.part.pose } : {}) }
   }
   return plates.length
 }
 
+/**
+ * Lage zum Drucken: Manche Teile werden anders gedruckt, als sie im Rahmen sitzen (die Rückwand mit Aufsteller-Halter
+ * umgedreht, die Stütze flach auf der Seite). part.pose ist dann eine Drehung (4 × 4, spaltenweise) vor dem Auflegen.
+ */
+export function applyPose(m, x, y, z) {
+  if (!m) return [x, y, z]
+  return [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]]
+}
+
 /** Punkt eines Teils auf seiner Platte (Bettkoordinaten). */
-export function placePoint(place, x, y, z) {
+export function placePoint(place, x0, y0, z0) {
+  const [x, y, z] = applyPose(place.pose, x0, y0, z0)
   const c = Math.cos(place.angle), s = Math.sin(place.angle)
   return [x * c - y * s + place.x, x * s + y * c + place.y, z + place.z]
 }

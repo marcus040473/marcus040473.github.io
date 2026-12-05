@@ -333,6 +333,9 @@ let profileCanvas
   numberRow(body, 'bedMargin', 'Rand frei', 'mm')
   toggleRow(body, 'diagonal', 'Teile auch schräg aufs Bett legen (weniger Teile)')
   selectRow(body, 'connector', 'Verbinder', CONNECTORS)
+  numberRow(body, 'tenonHeight', 'Zapfenhöhe', 'mm', { when: (p) => p.connector === 'schwalbe', soft: [0, 20] })
+  hintRow(body, 'Zapfenhöhe 0 = so hoch, wie die Leiste es erlaubt.', { when: (p) => p.connector === 'schwalbe' })
+  toggleRow(body, 'tenonTaper', 'Zapfen leicht konisch: klemmt beim Eindrücken', { when: (p) => p.connector === 'schwalbe' })
   numberRow(body, 'play', 'Spiel', 'mm')
   hintRow(body, 'Spiel je Seite für Zapfen, Stifte und Riegel. 0,1–0,2 mm passt für die meisten Drucker.')
 }
@@ -341,9 +344,13 @@ let profileCanvas
 {
   const body = section('Halter, Aufhänger, Füße')
   toggleRow(body, 'clips', 'Schieberiegel halten die Rückwand')
+  toggleRow(body, 'clipWedge', 'Riegel als Keil: drücken die Rückwand an', { when: (p) => p.clips })
   selectRow(body, 'hangers', 'Schlüssellöcher', [[0, 'Keins'], [1, 'Eins oben'], [2, 'Zwei oben']].map(([a, b]) => [String(a), b]), { onPick: (v) => set('hangers', Number(v)) })
   toggleRow(body, 'feet', 'Zwei Standfüße zum Aufstellen')
   numberRow(body, 'feetAngle', 'Neigung', '°', { when: (p) => p.feet })
+  toggleRow(body, 'stand', 'Aufsteller hinten an der Rückwand')
+  numberRow(body, 'standAngle', 'Neigung', '°', { when: (p) => p.stand })
+  hintRow(body, 'Ein Halter auf der Rückwand und eine Stütze zum Einstecken. Braucht „Rückwand mitdrucken“.', { when: (p) => p.stand })
 }
 
 // Farben und Dateien
@@ -503,6 +510,14 @@ let renderer = null
 try { renderer = createRenderer(canvas) } catch { renderer = null }
 if (!renderer) $('#no-webgl').hidden = false
 
+/** Lage auf der Platte nach der Drucklage (pose) des Teils: beide Matrizen spaltenweise, erst pose, dann m. */
+function withPose(m, pose) {
+  if (!pose) return m
+  const out = new Float32Array(16)
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) out[c * 4 + r] = m[r] * pose[c * 4] + m[4 + r] * pose[c * 4 + 1] + m[8 + r] * pose[c * 4 + 2] + m[12 + r] * pose[c * 4 + 3]
+  return out
+}
+
 function viewItems() {
   const r = state.result
   if (!r) return { items: [], plates: [], box: [-100, -100, 100, 100, 10] }
@@ -518,7 +533,7 @@ function viewItems() {
     const offset = (k) => [(k % cols) * (r.bed.w + gap), -Math.floor(k / cols) * (r.bed.d + gap)]
     r.parts.forEach((part, i) => {
       const [dx, dy] = offset(part.place.plate)
-      items.push({ mesh: i, color: colorOf(part.kind), matrix: placeMatrix(part.place.angle, part.place.x + dx, part.place.y + dy, part.place.z) })
+      items.push({ mesh: i, color: colorOf(part.kind), matrix: withPose(placeMatrix(part.place.angle, part.place.x + dx, part.place.y + dy, part.place.z), part.place.pose) })
     })
     for (let k = 0; k < r.plates; k++) { const [dx, dy] = offset(k); plates.push({ x: dx, y: dy, w: r.bed.w, d: r.bed.d, fill: true, spacing: 10 }) }
     const rows = Math.ceil(r.plates / cols)
@@ -531,7 +546,7 @@ function viewItems() {
       // Von hinten nach vorn übereinander: Riegel, Rückwand, Bild, Passepartout, Rahmen ganz oben.
       const out = part.kind === 'frame' ? 18 : part.kind === 'clip' ? 14 : 0
       const lift = Math.max(14, r.dims.height)
-      const dz = { backer: lift * 0.8, art: lift * 1.6, mat: lift * 2.4, matView: lift * 2.4, frame: lift * 3.4 }[part.kind] ?? 0
+      const dz = { stand: -lift * 0.6, backer: lift * 0.8, art: lift * 1.6, mat: lift * 2.4, matView: lift * 2.4, frame: lift * 3.4 }[part.kind] ?? 0
       m = placeMatrix(0, part.explode[0] * out, part.explode[1] * out, dz)
     }
     items.push({ mesh: i, color: colorOf(part.kind), matrix: m })

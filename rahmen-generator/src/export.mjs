@@ -166,7 +166,7 @@ export function instructions(result, colors) {
   const frames = result.parts.filter((x) => x.kind === 'frame').length
   if (frames > 1) {
     lines.push(`  1. Die ${frames} Leisten nach den Nummern auf der Rückseite hinlegen (1, 2, 3 …), Sichtseite nach unten.`)
-    if (s.connector === 'schwalbe') lines.push('  2. Jeden Zapfen von hinten in die Nut des nächsten Teils drücken. Für dauerhaft einen Tropfen Sekundenkleber.')
+    if (s.connector === 'schwalbe') lines.push(`  2. Jeden Zapfen von hinten in die Nut des nächsten Teils drücken${p.tenonTaper ? ', bis er bündig sitzt; er ist leicht konisch und klemmt zum Schluss' : ''}. Für dauerhaft einen Tropfen Sekundenkleber.`)
     else if (s.connector === 'stifte') lines.push('  2. Filament-Stücke (1,75 mm) in die Löcher stecken und die Teile zusammenschieben; etwas Kleber hält sie fest.')
     else lines.push('  2. Die Schnittflächen verkleben (Sekundenkleber oder 2K-Kleber), dabei flach auf einer Platte ausrichten.')
   } else lines.push('  1. Der Rahmen ist ein Stück.')
@@ -174,6 +174,7 @@ export function instructions(result, colors) {
   if (p.clips) lines.push(`  ${frames > 1 ? 4 : 3}. Die Riegel seitlich in die Taschen der Falzwand schieben; sie halten die Rückwand.`)
   if (p.hangers) lines.push('  Aufhängen: Schlüsselloch über einen Schraubenkopf (bis 8 mm) setzen und den Rahmen nach unten ziehen.')
   if (p.feet) lines.push('  Aufstellen: Den unteren Rand in die Schlitze der beiden Standfüße stellen.')
+  if (p.stand && p.backerPrint) lines.push('  Aufsteller: Die Zunge der Stütze bis zum Anschlag in die Tasche des Halters auf der Rückwand stecken. Der Fuß der Stütze zeigt nach unten.')
   lines.push('', 'HINWEISE')
   for (const n of result.notes) lines.push(`  - ${n.text}`)
   lines.push('', 'Erstellt mit dem Rahmen-Generator (AGPL-3.0).')
