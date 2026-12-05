@@ -1,4 +1,4 @@
-From 0add8779a4b3acf5314bafc2ef6f6f6a01579a93 Mon Sep 17 00:00:00 2001
+From 62849e0151aaee22b1716bca198dfe82bbb99e73 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 4 Dec 2026 20:04:18 +0000
 Subject: [PATCH] Building parts for model houses: doors, windows, dormers,
@@ -128,7 +128,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
  create mode 100644 tests/unit/archPart.test.ts
 
 diff --git a/.agents/skills/layerling-mcp-skill/SKILL.md b/.agents/skills/layerling-mcp-skill/SKILL.md
-index e12bbb2a1..7698c06f4 100644
+index b774f20db..ae53e67fc 100644
 --- a/.agents/skills/layerling-mcp-skill/SKILL.md
 +++ b/.agents/skills/layerling-mcp-skill/SKILL.md
 @@ -86,6 +86,7 @@ layerling_list_objects({ editorNumber })
@@ -143,13 +143,13 @@ index e12bbb2a1..7698c06f4 100644
  
  Creating
  - `shape_settings` - the settings of a shape kind; ask before using any beyond the ones `create_shape` shows.
--- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), screw holes, ports, enclosure parts, loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
-+- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), screw holes, ports, enclosure parts, building parts for model houses (`archPart`), loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
+-- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, Wall-System parts (`skadis` with `skadisPart`): Nordic Hook, Nordic Box, Nordic Cup and Nordic Board for pegboards with 5 × 15 mm slots on the common 40 mm grid, screw holes, ports, enclosure parts, loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
++- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, Wall-System parts (`skadis` with `skadisPart`): Nordic Hook, Nordic Box, Nordic Cup and Nordic Board for pegboards with 5 × 15 mm slots on the common 40 mm grid, screw holes, ports, enclosure parts, building parts for model houses (`archPart`), loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
  - `text_block` (several lines), `layer_text` / `layer_icon` (layered multicolour text or SVG icon tag), `create_qr_code`, `create_sbc_board` (Raspberry Pi, ESP32, Arduino ... true to size), `create_fan`, `create_folding_handle` (a carry handle that folds flat, printed in place with its lugs and pins, on a face or in a tray of its own), `create_tool_insert` (a tray with pockets fitted to tools, from a photo of them on a sheet of paper or from an SVG; box insert or Gridfinity block), `reference_image`.
  - `sweep_sketch` (a section along a path), `loft_sketches` (between two sketch bodies), `sketch_from_section`, `sketch_from_face` (start a mating part from an outline), `sketch_from_outline` (whole objects seen onto the workplane).
  - `import_file` (STL, OBJ, 3MF, STEP, SVG, DXF, ZIP), `import_mesh` (raw triangles), `add_font` / `list_fonts`.
 diff --git a/.claude/skills/layerling-mcp-skill/SKILL.md b/.claude/skills/layerling-mcp-skill/SKILL.md
-index e12bbb2a1..7698c06f4 100644
+index b774f20db..ae53e67fc 100644
 --- a/.claude/skills/layerling-mcp-skill/SKILL.md
 +++ b/.claude/skills/layerling-mcp-skill/SKILL.md
 @@ -86,6 +86,7 @@ layerling_list_objects({ editorNumber })
@@ -164,8 +164,8 @@ index e12bbb2a1..7698c06f4 100644
  
  Creating
  - `shape_settings` - the settings of a shape kind; ask before using any beyond the ones `create_shape` shows.
--- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), screw holes, ports, enclosure parts, loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
-+- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), screw holes, ports, enclosure parts, building parts for model houses (`archPart`), loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
+-- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, Wall-System parts (`skadis` with `skadisPart`): Nordic Hook, Nordic Box, Nordic Cup and Nordic Board for pegboards with 5 × 15 mm slots on the common 40 mm grid, screw holes, ports, enclosure parts, loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
++- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, Wall-System parts (`skadis` with `skadisPart`): Nordic Hook, Nordic Box, Nordic Cup and Nordic Board for pegboards with 5 × 15 mm slots on the common 40 mm grid, screw holes, ports, enclosure parts, building parts for model houses (`archPart`), loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
  - `text_block` (several lines), `layer_text` / `layer_icon` (layered multicolour text or SVG icon tag), `create_qr_code`, `create_sbc_board` (Raspberry Pi, ESP32, Arduino ... true to size), `create_fan`, `create_folding_handle` (a carry handle that folds flat, printed in place with its lugs and pins, on a face or in a tray of its own), `create_tool_insert` (a tray with pockets fitted to tools, from a photo of them on a sheet of paper or from an SVG; box insert or Gridfinity block), `reference_image`.
  - `sweep_sketch` (a section along a path), `loft_sketches` (between two sketch bodies), `sketch_from_section`, `sketch_from_face` (start a mating part from an outline), `sketch_from_outline` (whole objects seen onto the workplane).
  - `import_file` (STL, OBJ, 3MF, STEP, SVG, DXF, ZIP), `import_mesh` (raw triangles), `add_font` / `list_fonts`.
@@ -1568,7 +1568,7 @@ index 6a56d56aa..fa5978f5f 100644
    };
    const addSketchShapeFromMenu = (primitive: SketchPrimitive) => {
 diff --git a/apps/web/src/components/workplane/ShapeInspector.tsx b/apps/web/src/components/workplane/ShapeInspector.tsx
-index b83ecedb9..c4cbbaa0a 100644
+index 9197b0a54..83ae0a361 100644
 --- a/apps/web/src/components/workplane/ShapeInspector.tsx
 +++ b/apps/web/src/components/workplane/ShapeInspector.tsx
 @@ -191,7 +191,7 @@ import {
@@ -1589,16 +1589,16 @@ index b83ecedb9..c4cbbaa0a 100644
  import { MAX_WEDGE_ANGLE, MIN_WEDGE_ANGLE, wedgeAngle, wedgeHeightForAngle } from "@/lib/wedgeAngle";
  import { MAX_PORT_CLEARANCE, maxPortCorner, normalizePortClearance, normalizePortCorner, PORT_PRESET_ORDER, PORT_PRESETS, portPresetFor, portPresetSize, type PortPreset } from "@/lib/portGeometry";
  import {
-@@ -887,7 +889,7 @@ function scrollingAncestor(element: HTMLElement): HTMLElement | null {
+@@ -909,7 +911,7 @@ function scrollingAncestor(element: HTMLElement): HTMLElement | null {
  export function propertyUsesLengthUnit(rowKey: string) {
    // A plant pot's and a lampshade's own blocks hold the same rows as the bottom's and the accessories' cards.
    const key = rowKey.replace(/^(vaseSaucer|vaseInner|vaseWall)\./, "vaseParts.").replace(/^vaseUse\./, "vaseFloor.");
--  return ["pattiesGap", "pattiesFrame", "pattiesChamfer", "pattiesBase", "pattiesFanTop", "pattiesFanBottom", "pattiesFanSide", "textLineWidth", "textBlockGap", "textEdgeSize", "letterSize", "flushDepth", "iconWidth", "keyringDiameter", "keyringAlong", "positionX", "positionY", "positionZ", "pivotX", "pivotY", "pivotZ", "radius", "length", "width", "height", "bevel", "topRadius", "baseRadius", "curvedConeTop", "thickness", "outerDiameter", "innerDiameter", "textRadius", "extrudeTopOffsetX", "extrudeTopOffsetZ", "toothSize", "toothWidth", "gearBacklash", "centerHole", "slotSmallEnd", "slotCentreDistance", "torusTube", "sketchLineWidth", "sketchCuttingEdge", "topLength", "topWidth", "bottomLength", "bottomWidth", "diameter", "pitch", "clearance", "axialClearance", "boltClearance", "threadDepth", "threadCoreDiameter", "threadLength", "headHeight", "headDiameter", "collarHeight", "collarDiameter", "driveSize", "driveDepth", "chamfer", "chamferBottom", "headChamfer", "wire", "starOuterSize", "starInnerSize", "starOuterFillet", "starInnerFillet", "heartTipFillet", "crescentThickness", "crescentTipFillet", "sectorEndRadius", "honeycombCellSize", "honeycombWallThickness", "honeycombFrameWidth", "cornerFillet", "topBottomFillet", "bentTubeSize", "bentTubeInner", "bentTubeWall", "bentTubeSegmentLength", "bentTubeBendRadius", "dovetailNeckWidth", "dovetailClearance", "skadisPlate", "skadisClearance", "skadisDiameter", "skadisHolder", "skadisWall", "skadisFloor", "skadisCornerRadius", "skadisBoard", "skadisSpacer", "screwBossHole", "screwBossHoleDepth", "screwBossDiameter", "screwBossGussetHeight", "screwBossGussetThickness", "screwBossReach", "snapFitThickness", "snapFitUndercut", "snapFitClearance", "snapFitFoot", "ribLength", "ribThickness", "ribFootThickness", "portClearance", "hingePinDiameter", "hingeLeafThickness", "hingeClearance", "hingeCornerRadius", "hingeScrewDiameter", "hingeScrewSpacing", "hingeScrewAcross", "hingeNutWidth", "hingeSnapGrip", "screwHoleShaft", "screwHoleHeadDepth", "screwHoleSlotLength", "screwHoleRecess", "screwHoleChamfer", "screwHoleLengthBelowHead", "knurlDepth", "knurlChamfer", "loftBottomWidth", "loftBottomDepth", "loftTopWidth", "loftTopDepth", "loftBottomCorner", "loftTopCorner", "loftOffsetX", "loftOffsetZ", "loftWall", "loftTopWall", "loftSectionHeight", "loftSectionWidth", "loftSectionDepth", "loftSectionCorner", "loftSectionOffsetX", "loftSectionOffsetZ", "gridfinityLabelBackLength", "gridfinityLabelBackOffset", "gridfinityLabelBackWidth", "gridfinityLabelCornerSize", "gridfinityLabelTextSize", "gridfinityLabelFrontLength", "gridfinityLabelFrontOffset", "gridfinityLabelFrontWidth", "gridfinityLabelLeftLength", "gridfinityLabelLeftOffset", "gridfinityLabelLeftWidth", "gridfinityLabelRightLength", "gridfinityLabelRightOffset", "gridfinityLabelRightWidth", "gridfinityScoopRadius", "gridfinityFloorHeight", "gridfinityLipChamfer", "gridfinityWallThickness", "gridfinityDrawerWidth", "gridfinityDrawerDepth", "gridfinityPaddingBack", "gridfinityPaddingFront", "gridfinityPaddingLeft", "gridfinityPaddingRight", "gridfinityOverhangBack", "gridfinityOverhangFront", "gridfinityOverhangLeft", "gridfinityOverhangRight", "gridfinityOverhangChamfer", "gridfinityCornerRadius", "gridfinityBinCornerRadius", "gridfinitySwallowtailClearance", "gridfinityDividerThickness", "gridfinityDividerHeight", "gridfinityDividerPositionX", "gridfinityDividerPositionZ", "gridfinityCompartmentLabelWidth", "gridfinityOpeningCornerSize", "gridfinityOpeningDepthBack", "gridfinityOpeningDepthFront", "gridfinityOpeningDepthLeft", "gridfinityOpeningDepthRight", "gridfinityOpeningWidthBack", "gridfinityOpeningWidthFront", "gridfinityOpeningWidthLeft", "gridfinityOpeningWidthRight", "gridfinityOpeningDistanceBack", "gridfinityOpeningDistanceFront", "gridfinityOpeningDistanceLeft", "gridfinityOpeningDistanceRight", "surfaceSpacing", "surfaceDepth", "surfaceFade", "surfaceMargin", "surfaceCrackWidth", "surfaceCrackRecess", "surfaceTextSize", "surfaceCarbonCross", "surfaceBrickHeight", "surfaceBrickJoint", "surfaceTimberHeight", "surfaceTimberBeam", "surfaceStoneJoint", "surfaceTileGap", "surfaceRingWidth", "surfaceTileHeight", "vasePrint.wall", "vasePrint.bottom", "vasePrint.rimEdgeSize", "vasePrint.baseEdgeSize", "vasePattern.ribDepth", "vasePattern.stripeDepth", "vasePattern.voronoiCell", "vasePattern.voronoiGap", "vasePattern.voronoiDepth", "vasePattern.waveAmplitude", "vasePattern.reliefDepth", "vasePatternMore.zoneFade", "vase.wall", "vase.bottom", "vase.ribDepth", "vase.stripeDepth", "vase.voronoiCell", "vase.voronoiGap", "vase.voronoiDepth", "vase.waveAmplitude", "vaseFloor.drainDiameter", "vaseFloor.floorSlope", "vaseFloor.footHeight", "vaseFloor.rubberFootDiameter", "vaseFloor.rubberFootDepth", "vaseFloor.cutoutSize", "vaseFloor.cutoutWeb", "vaseFloor.lampHole", "vaseFloor.puckDiameter", "vaseFloor.lampNotch", "vaseFloor.lampNotchHeight", "vaseFloor.reinforceDepth", "vaseFloor.slitWidth", "vaseFloor.lineWidth", "vasePrint.lineWidth", "vaseParts.legHeight", "vaseParts.legDiameter", "vaseParts.saucerHeight", "vaseParts.saucerGap", "vaseParts.saucerWall", "vaseParts.saucerRise", "vaseParts.magnetDiameter", "vaseParts.magnetHeight", "vaseParts.lampWallScrew", "vaseFloor.lampWallScrew", "vaseParts.insertWall", "vaseParts.insertStandoff", "vaseParts.reservoirHeight", "vaseParts.frogHole", "vaseParts.tubeDiameter", "vaseParts.lidClearance", "vaseParts.lidThickness", "vaseParts.lidDepth", "vaseParts.lidHeight", "vaseParts.lidJoint", "vaseParts.threadPitch", "vaseParts.fitClearance", "torusWall", "boxFrameX", "boxFrameY", "boxFrameZ", "vase.rimEdgeSize", "vase.baseEdgeSize"].includes(key);
-+  return ["pattiesGap", "pattiesFrame", "pattiesChamfer", "pattiesBase", "pattiesFanTop", "pattiesFanBottom", "pattiesFanSide", "textLineWidth", "textBlockGap", "textEdgeSize", "letterSize", "flushDepth", "iconWidth", "keyringDiameter", "keyringAlong", "positionX", "positionY", "positionZ", "pivotX", "pivotY", "pivotZ", "radius", "length", "width", "height", "bevel", "topRadius", "baseRadius", "curvedConeTop", "thickness", "outerDiameter", "innerDiameter", "textRadius", "extrudeTopOffsetX", "extrudeTopOffsetZ", "toothSize", "toothWidth", "gearBacklash", "centerHole", "slotSmallEnd", "slotCentreDistance", "torusTube", "sketchLineWidth", "sketchCuttingEdge", "topLength", "topWidth", "bottomLength", "bottomWidth", "diameter", "pitch", "clearance", "axialClearance", "boltClearance", "threadDepth", "threadCoreDiameter", "threadLength", "headHeight", "headDiameter", "collarHeight", "collarDiameter", "driveSize", "driveDepth", "chamfer", "chamferBottom", "headChamfer", "wire", "starOuterSize", "starInnerSize", "starOuterFillet", "starInnerFillet", "heartTipFillet", "crescentThickness", "crescentTipFillet", "sectorEndRadius", "honeycombCellSize", "honeycombWallThickness", "honeycombFrameWidth", "cornerFillet", "topBottomFillet", "bentTubeSize", "bentTubeInner", "bentTubeWall", "bentTubeSegmentLength", "bentTubeBendRadius", "dovetailNeckWidth", "dovetailClearance", "skadisPlate", "skadisClearance", "skadisDiameter", "skadisHolder", "skadisWall", "skadisFloor", "skadisCornerRadius", "skadisBoard", "skadisSpacer", "screwBossHole", "screwBossHoleDepth", "screwBossDiameter", "screwBossGussetHeight", "screwBossGussetThickness", "screwBossReach", "snapFitThickness", "snapFitUndercut", "snapFitClearance", "snapFitFoot", "ribLength", "ribThickness", "ribFootThickness", "portClearance", "hingePinDiameter", "hingeLeafThickness", "hingeClearance", "hingeCornerRadius", "hingeScrewDiameter", "hingeScrewSpacing", "hingeScrewAcross", "hingeNutWidth", "hingeSnapGrip", "screwHoleShaft", "screwHoleHeadDepth", "screwHoleSlotLength", "screwHoleRecess", "screwHoleChamfer", "screwHoleLengthBelowHead", "knurlDepth", "knurlChamfer", "loftBottomWidth", "loftBottomDepth", "loftTopWidth", "loftTopDepth", "loftBottomCorner", "loftTopCorner", "loftOffsetX", "loftOffsetZ", "loftWall", "loftTopWall", "loftSectionHeight", "loftSectionWidth", "loftSectionDepth", "loftSectionCorner", "loftSectionOffsetX", "loftSectionOffsetZ", "gridfinityLabelBackLength", "gridfinityLabelBackOffset", "gridfinityLabelBackWidth", "gridfinityLabelCornerSize", "gridfinityLabelTextSize", "gridfinityLabelFrontLength", "gridfinityLabelFrontOffset", "gridfinityLabelFrontWidth", "gridfinityLabelLeftLength", "gridfinityLabelLeftOffset", "gridfinityLabelLeftWidth", "gridfinityLabelRightLength", "gridfinityLabelRightOffset", "gridfinityLabelRightWidth", "gridfinityScoopRadius", "gridfinityFloorHeight", "gridfinityLipChamfer", "gridfinityWallThickness", "gridfinityDrawerWidth", "gridfinityDrawerDepth", "gridfinityPaddingBack", "gridfinityPaddingFront", "gridfinityPaddingLeft", "gridfinityPaddingRight", "gridfinityOverhangBack", "gridfinityOverhangFront", "gridfinityOverhangLeft", "gridfinityOverhangRight", "gridfinityOverhangChamfer", "gridfinityCornerRadius", "gridfinityBinCornerRadius", "gridfinitySwallowtailClearance", "gridfinityDividerThickness", "gridfinityDividerHeight", "gridfinityDividerPositionX", "gridfinityDividerPositionZ", "gridfinityCompartmentLabelWidth", "gridfinityOpeningCornerSize", "gridfinityOpeningDepthBack", "gridfinityOpeningDepthFront", "gridfinityOpeningDepthLeft", "gridfinityOpeningDepthRight", "gridfinityOpeningWidthBack", "gridfinityOpeningWidthFront", "gridfinityOpeningWidthLeft", "gridfinityOpeningWidthRight", "gridfinityOpeningDistanceBack", "gridfinityOpeningDistanceFront", "gridfinityOpeningDistanceLeft", "gridfinityOpeningDistanceRight", "surfaceSpacing", "surfaceDepth", "surfaceFade", "surfaceMargin", "surfaceCrackWidth", "surfaceCrackRecess", "surfaceTextSize", "surfaceCarbonCross", "surfaceBrickHeight", "surfaceBrickJoint", "surfaceTimberHeight", "surfaceTimberBeam", "surfaceStoneJoint", "surfaceTileGap", "surfaceRingWidth", "surfaceTileHeight", "vasePrint.wall", "vasePrint.bottom", "vasePrint.rimEdgeSize", "vasePrint.baseEdgeSize", "vasePattern.ribDepth", "vasePattern.stripeDepth", "vasePattern.voronoiCell", "vasePattern.voronoiGap", "vasePattern.voronoiDepth", "vasePattern.waveAmplitude", "vasePattern.reliefDepth", "vasePatternMore.zoneFade", "vase.wall", "vase.bottom", "vase.ribDepth", "vase.stripeDepth", "vase.voronoiCell", "vase.voronoiGap", "vase.voronoiDepth", "vase.waveAmplitude", "vaseFloor.drainDiameter", "vaseFloor.floorSlope", "vaseFloor.footHeight", "vaseFloor.rubberFootDiameter", "vaseFloor.rubberFootDepth", "vaseFloor.cutoutSize", "vaseFloor.cutoutWeb", "vaseFloor.lampHole", "vaseFloor.puckDiameter", "vaseFloor.lampNotch", "vaseFloor.lampNotchHeight", "vaseFloor.reinforceDepth", "vaseFloor.slitWidth", "vaseFloor.lineWidth", "vasePrint.lineWidth", "vaseParts.legHeight", "vaseParts.legDiameter", "vaseParts.saucerHeight", "vaseParts.saucerGap", "vaseParts.saucerWall", "vaseParts.saucerRise", "vaseParts.magnetDiameter", "vaseParts.magnetHeight", "vaseParts.lampWallScrew", "vaseFloor.lampWallScrew", "vaseParts.insertWall", "vaseParts.insertStandoff", "vaseParts.reservoirHeight", "vaseParts.frogHole", "vaseParts.tubeDiameter", "vaseParts.lidClearance", "vaseParts.lidThickness", "vaseParts.lidDepth", "vaseParts.lidHeight", "vaseParts.lidJoint", "vaseParts.threadPitch", "vaseParts.fitClearance", "torusWall", "boxFrameX", "boxFrameY", "boxFrameZ", "vase.rimEdgeSize", "vase.baseEdgeSize", "archPartWidth", "archPartHeight", "archPartRelief", "archPartSmokeDia", "archPartWall", "archPartClearance"].includes(key);
+-  return ["pattiesGap", "pattiesFrame", "pattiesChamfer", "pattiesBase", "pattiesFanTop", "pattiesFanBottom", "pattiesFanSide", "textLineWidth", "textBlockGap", "textEdgeSize", "letterSize", "flushDepth", "iconWidth", "keyringDiameter", "keyringAlong", "positionX", "positionY", "positionZ", "pivotX", "pivotY", "pivotZ", "radius", "length", "width", "height", "bevel", "topRadius", "baseRadius", "curvedConeTop", "thickness", "outerDiameter", "innerDiameter", "textRadius", "extrudeTopOffsetX", "extrudeTopOffsetZ", "toothSize", "toothWidth", "gearBacklash", "centerHole", "slotSmallEnd", "slotCentreDistance", "torusTube", "sketchLineWidth", "sketchCuttingEdge", "topLength", "topWidth", "bottomLength", "bottomWidth", "diameter", "pitch", "clearance", "axialClearance", "boltClearance", "threadDepth", "threadCoreDiameter", "threadLength", "headHeight", "headDiameter", "collarHeight", "collarDiameter", "driveSize", "driveDepth", "chamfer", "chamferBottom", "headChamfer", "wire", "starOuterSize", "starInnerSize", "starOuterFillet", "starInnerFillet", "heartTipFillet", "crescentThickness", "crescentTipFillet", "sectorEndRadius", "honeycombCellSize", "honeycombWallThickness", "honeycombFrameWidth", "cornerFillet", "topBottomFillet", "bentTubeSize", "bentTubeInner", "bentTubeWall", "bentTubeSegmentLength", "bentTubeBendRadius", "dovetailNeckWidth", "dovetailClearance", "skadisPlate", "skadisClearance", "skadisFillet", "skadisRound", "skadisArm", "skadisArmThickness", "skadisTip", "skadisOpening", "skadisForkGap", "skadisDiameter", "skadisHolder", "skadisWall", "skadisFloor", "skadisCornerRadius", "skadisBoard", "skadisSpacer", "screwBossHole", "screwBossHoleDepth", "screwBossDiameter", "screwBossGussetHeight", "screwBossGussetThickness", "screwBossReach", "snapFitThickness", "snapFitUndercut", "snapFitClearance", "snapFitFoot", "ribLength", "ribThickness", "ribFootThickness", "portClearance", "hingePinDiameter", "hingeLeafThickness", "hingeClearance", "hingeCornerRadius", "hingeScrewDiameter", "hingeScrewSpacing", "hingeScrewAcross", "hingeNutWidth", "hingeSnapGrip", "screwHoleShaft", "screwHoleHeadDepth", "screwHoleSlotLength", "screwHoleRecess", "screwHoleChamfer", "screwHoleLengthBelowHead", "knurlDepth", "knurlChamfer", "loftBottomWidth", "loftBottomDepth", "loftTopWidth", "loftTopDepth", "loftBottomCorner", "loftTopCorner", "loftOffsetX", "loftOffsetZ", "loftWall", "loftTopWall", "loftSectionHeight", "loftSectionWidth", "loftSectionDepth", "loftSectionCorner", "loftSectionOffsetX", "loftSectionOffsetZ", "gridfinityLabelBackLength", "gridfinityLabelBackOffset", "gridfinityLabelBackWidth", "gridfinityLabelCornerSize", "gridfinityLabelTextSize", "gridfinityLabelFrontLength", "gridfinityLabelFrontOffset", "gridfinityLabelFrontWidth", "gridfinityLabelLeftLength", "gridfinityLabelLeftOffset", "gridfinityLabelLeftWidth", "gridfinityLabelRightLength", "gridfinityLabelRightOffset", "gridfinityLabelRightWidth", "gridfinityScoopRadius", "gridfinityFloorHeight", "gridfinityLipChamfer", "gridfinityWallThickness", "gridfinityDrawerWidth", "gridfinityDrawerDepth", "gridfinityPaddingBack", "gridfinityPaddingFront", "gridfinityPaddingLeft", "gridfinityPaddingRight", "gridfinityOverhangBack", "gridfinityOverhangFront", "gridfinityOverhangLeft", "gridfinityOverhangRight", "gridfinityOverhangChamfer", "gridfinityCornerRadius", "gridfinityBinCornerRadius", "gridfinitySwallowtailClearance", "gridfinityDividerThickness", "gridfinityDividerHeight", "gridfinityDividerPositionX", "gridfinityDividerPositionZ", "gridfinityCompartmentLabelWidth", "gridfinityOpeningCornerSize", "gridfinityOpeningDepthBack", "gridfinityOpeningDepthFront", "gridfinityOpeningDepthLeft", "gridfinityOpeningDepthRight", "gridfinityOpeningWidthBack", "gridfinityOpeningWidthFront", "gridfinityOpeningWidthLeft", "gridfinityOpeningWidthRight", "gridfinityOpeningDistanceBack", "gridfinityOpeningDistanceFront", "gridfinityOpeningDistanceLeft", "gridfinityOpeningDistanceRight", "surfaceSpacing", "surfaceDepth", "surfaceFade", "surfaceMargin", "surfaceCrackWidth", "surfaceCrackRecess", "surfaceTextSize", "surfaceCarbonCross", "surfaceBrickHeight", "surfaceBrickJoint", "surfaceTimberHeight", "surfaceTimberBeam", "surfaceStoneJoint", "surfaceTileGap", "surfaceRingWidth", "surfaceTileHeight", "vasePrint.wall", "vasePrint.bottom", "vasePrint.rimEdgeSize", "vasePrint.baseEdgeSize", "vasePattern.ribDepth", "vasePattern.stripeDepth", "vasePattern.voronoiCell", "vasePattern.voronoiGap", "vasePattern.voronoiDepth", "vasePattern.waveAmplitude", "vasePattern.reliefDepth", "vasePatternMore.zoneFade", "vase.wall", "vase.bottom", "vase.ribDepth", "vase.stripeDepth", "vase.voronoiCell", "vase.voronoiGap", "vase.voronoiDepth", "vase.waveAmplitude", "vaseFloor.drainDiameter", "vaseFloor.floorSlope", "vaseFloor.footHeight", "vaseFloor.rubberFootDiameter", "vaseFloor.rubberFootDepth", "vaseFloor.cutoutSize", "vaseFloor.cutoutWeb", "vaseFloor.lampHole", "vaseFloor.puckDiameter", "vaseFloor.lampNotch", "vaseFloor.lampNotchHeight", "vaseFloor.reinforceDepth", "vaseFloor.slitWidth", "vaseFloor.lineWidth", "vasePrint.lineWidth", "vaseParts.legHeight", "vaseParts.legDiameter", "vaseParts.saucerHeight", "vaseParts.saucerGap", "vaseParts.saucerWall", "vaseParts.saucerRise", "vaseParts.magnetDiameter", "vaseParts.magnetHeight", "vaseParts.lampWallScrew", "vaseFloor.lampWallScrew", "vaseParts.insertWall", "vaseParts.insertStandoff", "vaseParts.reservoirHeight", "vaseParts.frogHole", "vaseParts.tubeDiameter", "vaseParts.lidClearance", "vaseParts.lidThickness", "vaseParts.lidDepth", "vaseParts.lidHeight", "vaseParts.lidJoint", "vaseParts.threadPitch", "vaseParts.fitClearance", "torusWall", "boxFrameX", "boxFrameY", "boxFrameZ", "vase.rimEdgeSize", "vase.baseEdgeSize"].includes(key);
++  return ["pattiesGap", "pattiesFrame", "pattiesChamfer", "pattiesBase", "pattiesFanTop", "pattiesFanBottom", "pattiesFanSide", "textLineWidth", "textBlockGap", "textEdgeSize", "letterSize", "flushDepth", "iconWidth", "keyringDiameter", "keyringAlong", "positionX", "positionY", "positionZ", "pivotX", "pivotY", "pivotZ", "radius", "length", "width", "height", "bevel", "topRadius", "baseRadius", "curvedConeTop", "thickness", "outerDiameter", "innerDiameter", "textRadius", "extrudeTopOffsetX", "extrudeTopOffsetZ", "toothSize", "toothWidth", "gearBacklash", "centerHole", "slotSmallEnd", "slotCentreDistance", "torusTube", "sketchLineWidth", "sketchCuttingEdge", "topLength", "topWidth", "bottomLength", "bottomWidth", "diameter", "pitch", "clearance", "axialClearance", "boltClearance", "threadDepth", "threadCoreDiameter", "threadLength", "headHeight", "headDiameter", "collarHeight", "collarDiameter", "driveSize", "driveDepth", "chamfer", "chamferBottom", "headChamfer", "wire", "starOuterSize", "starInnerSize", "starOuterFillet", "starInnerFillet", "heartTipFillet", "crescentThickness", "crescentTipFillet", "sectorEndRadius", "honeycombCellSize", "honeycombWallThickness", "honeycombFrameWidth", "cornerFillet", "topBottomFillet", "bentTubeSize", "bentTubeInner", "bentTubeWall", "bentTubeSegmentLength", "bentTubeBendRadius", "dovetailNeckWidth", "dovetailClearance", "skadisPlate", "skadisClearance", "skadisFillet", "skadisRound", "skadisArm", "skadisArmThickness", "skadisTip", "skadisOpening", "skadisForkGap", "skadisDiameter", "skadisHolder", "skadisWall", "skadisFloor", "skadisCornerRadius", "skadisBoard", "skadisSpacer", "screwBossHole", "screwBossHoleDepth", "screwBossDiameter", "screwBossGussetHeight", "screwBossGussetThickness", "screwBossReach", "snapFitThickness", "snapFitUndercut", "snapFitClearance", "snapFitFoot", "ribLength", "ribThickness", "ribFootThickness", "portClearance", "hingePinDiameter", "hingeLeafThickness", "hingeClearance", "hingeCornerRadius", "hingeScrewDiameter", "hingeScrewSpacing", "hingeScrewAcross", "hingeNutWidth", "hingeSnapGrip", "screwHoleShaft", "screwHoleHeadDepth", "screwHoleSlotLength", "screwHoleRecess", "screwHoleChamfer", "screwHoleLengthBelowHead", "knurlDepth", "knurlChamfer", "loftBottomWidth", "loftBottomDepth", "loftTopWidth", "loftTopDepth", "loftBottomCorner", "loftTopCorner", "loftOffsetX", "loftOffsetZ", "loftWall", "loftTopWall", "loftSectionHeight", "loftSectionWidth", "loftSectionDepth", "loftSectionCorner", "loftSectionOffsetX", "loftSectionOffsetZ", "gridfinityLabelBackLength", "gridfinityLabelBackOffset", "gridfinityLabelBackWidth", "gridfinityLabelCornerSize", "gridfinityLabelTextSize", "gridfinityLabelFrontLength", "gridfinityLabelFrontOffset", "gridfinityLabelFrontWidth", "gridfinityLabelLeftLength", "gridfinityLabelLeftOffset", "gridfinityLabelLeftWidth", "gridfinityLabelRightLength", "gridfinityLabelRightOffset", "gridfinityLabelRightWidth", "gridfinityScoopRadius", "gridfinityFloorHeight", "gridfinityLipChamfer", "gridfinityWallThickness", "gridfinityDrawerWidth", "gridfinityDrawerDepth", "gridfinityPaddingBack", "gridfinityPaddingFront", "gridfinityPaddingLeft", "gridfinityPaddingRight", "gridfinityOverhangBack", "gridfinityOverhangFront", "gridfinityOverhangLeft", "gridfinityOverhangRight", "gridfinityOverhangChamfer", "gridfinityCornerRadius", "gridfinityBinCornerRadius", "gridfinitySwallowtailClearance", "gridfinityDividerThickness", "gridfinityDividerHeight", "gridfinityDividerPositionX", "gridfinityDividerPositionZ", "gridfinityCompartmentLabelWidth", "gridfinityOpeningCornerSize", "gridfinityOpeningDepthBack", "gridfinityOpeningDepthFront", "gridfinityOpeningDepthLeft", "gridfinityOpeningDepthRight", "gridfinityOpeningWidthBack", "gridfinityOpeningWidthFront", "gridfinityOpeningWidthLeft", "gridfinityOpeningWidthRight", "gridfinityOpeningDistanceBack", "gridfinityOpeningDistanceFront", "gridfinityOpeningDistanceLeft", "gridfinityOpeningDistanceRight", "surfaceSpacing", "surfaceDepth", "surfaceFade", "surfaceMargin", "surfaceCrackWidth", "surfaceCrackRecess", "surfaceTextSize", "surfaceCarbonCross", "surfaceBrickHeight", "surfaceBrickJoint", "surfaceTimberHeight", "surfaceTimberBeam", "surfaceStoneJoint", "surfaceTileGap", "surfaceRingWidth", "surfaceTileHeight", "vasePrint.wall", "vasePrint.bottom", "vasePrint.rimEdgeSize", "vasePrint.baseEdgeSize", "vasePattern.ribDepth", "vasePattern.stripeDepth", "vasePattern.voronoiCell", "vasePattern.voronoiGap", "vasePattern.voronoiDepth", "vasePattern.waveAmplitude", "vasePattern.reliefDepth", "vasePatternMore.zoneFade", "vase.wall", "vase.bottom", "vase.ribDepth", "vase.stripeDepth", "vase.voronoiCell", "vase.voronoiGap", "vase.voronoiDepth", "vase.waveAmplitude", "vaseFloor.drainDiameter", "vaseFloor.floorSlope", "vaseFloor.footHeight", "vaseFloor.rubberFootDiameter", "vaseFloor.rubberFootDepth", "vaseFloor.cutoutSize", "vaseFloor.cutoutWeb", "vaseFloor.lampHole", "vaseFloor.puckDiameter", "vaseFloor.lampNotch", "vaseFloor.lampNotchHeight", "vaseFloor.reinforceDepth", "vaseFloor.slitWidth", "vaseFloor.lineWidth", "vasePrint.lineWidth", "vaseParts.legHeight", "vaseParts.legDiameter", "vaseParts.saucerHeight", "vaseParts.saucerGap", "vaseParts.saucerWall", "vaseParts.saucerRise", "vaseParts.magnetDiameter", "vaseParts.magnetHeight", "vaseParts.lampWallScrew", "vaseFloor.lampWallScrew", "vaseParts.insertWall", "vaseParts.insertStandoff", "vaseParts.reservoirHeight", "vaseParts.frogHole", "vaseParts.tubeDiameter", "vaseParts.lidClearance", "vaseParts.lidThickness", "vaseParts.lidDepth", "vaseParts.lidHeight", "vaseParts.lidJoint", "vaseParts.threadPitch", "vaseParts.fitClearance", "torusWall", "boxFrameX", "boxFrameY", "boxFrameZ", "vase.rimEdgeSize", "vase.baseEdgeSize", "archPartWidth", "archPartHeight", "archPartRelief", "archPartSmokeDia", "archPartWall", "archPartClearance"].includes(key);
  }
  
  /**
-@@ -1087,6 +1089,151 @@ type ShapePropertyView = {
+@@ -1109,6 +1111,151 @@ type ShapePropertyView = {
  };
  const NO_PROPERTY_VIEW: ShapePropertyView = { loftSection: 0, setLoftSection: () => undefined };
  
@@ -1750,7 +1750,7 @@ index b83ecedb9..c4cbbaa0a 100644
  /** How a ready figure of Patties stands in the one list of patterns and figures: this, then the figure's name. */
  const MOTIF_CHOICE = "motif:";
  
-@@ -3772,6 +3919,16 @@ function getShapePropertiesWithAppLimits(shape: WorkplaneShape, onUpdate: ShapeI
+@@ -3917,6 +4064,16 @@ function getShapePropertiesWithAppLimits(shape: WorkplaneShape, onUpdate: ShapeI
      ];
    }
  
@@ -1767,7 +1767,7 @@ index b83ecedb9..c4cbbaa0a 100644
    if (shape.kind === "cove") {
      // The hollow's radius beside the sizes: the smallest the sides allow unless one is set, and never below it.
      const land = coveLand(width, shape.height, shape.coveLand);
-@@ -5825,6 +5982,7 @@ export function ShapeInspector({
+@@ -5970,6 +6127,7 @@ export function ShapeInspector({
    fan,
    foldingHandle,
    referenceImage,
@@ -1775,7 +1775,7 @@ index b83ecedb9..c4cbbaa0a 100644
    onInteractionActiveChange,
    onSnapGridAwayChange,
    proportionLock = false,
-@@ -5923,6 +6081,8 @@ export function ShapeInspector({
+@@ -6068,6 +6226,8 @@ export function ShapeInspector({
    foldingHandle?: FoldingHandleControls | null;
    /** The reference image card's wiring (#680), for a reference image; null for anything else. */
    referenceImage?: ReferenceImageControls | null;
@@ -1784,7 +1784,7 @@ index b83ecedb9..c4cbbaa0a 100644
    onInteractionActiveChange?: (active: boolean) => void;
    /** The snap control lives in the expanded panel; collapsed, the workplane shows its own. */
    /** Called with true while the inspector does not carry the snap grid control (collapsed, or floating), so the workplane shows it. */
-@@ -6491,6 +6651,7 @@ export function ShapeInspector({
+@@ -6636,6 +6796,7 @@ export function ShapeInspector({
        {shape.kind === "text" && onLayerText ? <MakeLayersButton disabled={frozen} onLayerText={onLayerText} /> : null}
        {qrCode ? <QrCodeCard key={`qr-code-${shape.id}`} shapeId={shape.id} controls={qrCode} disabled={frozen} /> : null}
        {foldingHandle ? <FoldingHandleCard key={`folding-handle-${shape.id}`} shapeId={shape.id} controls={foldingHandle} workspace={workspace} disabled={frozen} onInteractionActiveChange={onInteractionActiveChange} /> : null}
@@ -1793,7 +1793,7 @@ index b83ecedb9..c4cbbaa0a 100644
        {sbcBoard ? <SbcBoardCard key={`sbc-board-${shape.id}`} shapeId={shape.id} controls={sbcBoard} workspace={workspace} disabled={frozen} onInteractionActiveChange={onInteractionActiveChange} /> : null}
        {referenceImage ? <ReferenceImageCard key={`reference-image-${shape.id}`} shapeId={shape.id} controls={referenceImage} workspace={workspace} locked={frozen} onInteractionActiveChange={onInteractionActiveChange} /> : null}
 diff --git a/apps/web/src/components/workplane/viewportShapeObjects.ts b/apps/web/src/components/workplane/viewportShapeObjects.ts
-index 566c09d84..7bed7a149 100644
+index e77dbef7d..a6708e003 100644
 --- a/apps/web/src/components/workplane/viewportShapeObjects.ts
 +++ b/apps/web/src/components/workplane/viewportShapeObjects.ts
 @@ -50,6 +50,7 @@ import { createThreadGeometry } from "@/lib/threadGeometry";
@@ -1804,7 +1804,7 @@ index 566c09d84..7bed7a149 100644
  import { buildGroupDisplayMesh } from "@/lib/editorBooleans";
  import { boundsForShapesOfVertices } from "@/lib/editorMeshCore";
  import { customFontRevision } from "@/lib/textFonts";
-@@ -594,6 +595,25 @@ export function tapeShapeTopologyKey(shape: WorkplaneShape): string {
+@@ -602,6 +603,25 @@ export function tapeShapeTopologyKey(shape: WorkplaneShape): string {
      slotEndRatio: shape.slotEndRatio,
      coveRadius: shape.coveRadius,
      coveLand: shape.coveLand,
@@ -1830,7 +1830,7 @@ index 566c09d84..7bed7a149 100644
      loftTiltX: shape.loftTiltX,
      loftTiltZ: shape.loftTiltZ,
      screwHoleShaft: shape.screwHoleShaft,
-@@ -1101,6 +1121,25 @@ export function shapeGeometrySignature(shape: WorkplaneShape): string {
+@@ -1117,6 +1137,25 @@ export function shapeGeometrySignature(shape: WorkplaneShape): string {
      slotEndRatio: shape.slotEndRatio,
      coveRadius: shape.coveRadius,
      coveLand: shape.coveLand,
@@ -1856,7 +1856,7 @@ index 566c09d84..7bed7a149 100644
      loftTiltX: shape.loftTiltX,
      loftTiltZ: shape.loftTiltZ,
      screwHoleShaft: shape.screwHoleShaft,
-@@ -2840,6 +2879,10 @@ export function createShapeObject(
+@@ -2856,6 +2895,10 @@ export function createShapeObject(
      case "cove":
        addMesh(group, sharedShapeGeometry(geometryCacheKey, () => createCoveGeometry(width, height, depth, shape.coveRadius, shape.coveLand)), material, shape);
        break;
@@ -1867,7 +1867,7 @@ index 566c09d84..7bed7a149 100644
      case "icosahedron":
        addMesh(group, sharedShapeGeometry(geometryCacheKey, () => new THREE.IcosahedronGeometry(size / 2, 1)), material, shape);
        break;
-@@ -3418,7 +3461,7 @@ export function addShapeEdgeDecorations(group: THREE.Group, mesh: THREE.Mesh, pr
+@@ -3434,7 +3477,7 @@ export function addShapeEdgeDecorations(group: THREE.Group, mesh: THREE.Mesh, pr
    const complexEdges =
      shape.kind === "mesh" ||
      Boolean(shape.importedMesh) ||
@@ -7077,7 +7077,7 @@ index 000000000..7afedcba2
 +  return buf;
 +}
 diff --git a/apps/web/src/lib/commandKeywords.ts b/apps/web/src/lib/commandKeywords.ts
-index c6acc8077..2049d8ee0 100644
+index a9349369c..16cb91dff 100644
 --- a/apps/web/src/lib/commandKeywords.ts
 +++ b/apps/web/src/lib/commandKeywords.ts
 @@ -104,6 +104,16 @@ export const SHAPE_KEYWORDS: Readonly<Record<string, readonly string[]>> = {
@@ -7095,10 +7095,10 @@ index c6acc8077..2049d8ee0 100644
 +  "archPart-signs": ["sign", "hanging sign", "tavern", "inn", "shop sign", "coat of arms", "schild", "aushängeschild", "nasenschild", "gasthaus", "wirtshaus", "wappen", "ladenschild"],
 +  "archPart-roof": ["dormer", "chimney", "roof window", "smoke", "gaube", "dachgaube", "kamin", "schornstein", "dachfenster", "rauch", "lucarne", "cheminée"],
    // The French names have left the carpenter's and the machinist's words behind; the old ones still find the shape.
-   skadis: ["skadis", "skådis", "ikea", "pegboard", "peg board", "lochwand", "lochplatte", "pegboard hook", "haken", "wandhalter", "wall mount", "hook"],
+   skadis: ["skadis", "skådis", "nordic", "wall-system", "wall system", "pegboard", "peg board", "lochwand", "lochplatte", "pegboard hook", "haken", "wandhalter", "wall mount", "hook"],
    // The bin, the cup and the board beside the hook.
 diff --git a/apps/web/src/lib/editorMeshCore.ts b/apps/web/src/lib/editorMeshCore.ts
-index 98391cdc3..5cb5d88ce 100644
+index 386238a52..ec3a31c52 100644
 --- a/apps/web/src/lib/editorMeshCore.ts
 +++ b/apps/web/src/lib/editorMeshCore.ts
 @@ -20,6 +20,7 @@ import { createHeartGeometry } from "@/lib/heartGeometry";
@@ -7118,7 +7118,7 @@ index 98391cdc3..5cb5d88ce 100644
  import { meshForTwist, twistBandCount } from "@/lib/heightSlices";
  import { groupedContentScale, groupedPartSizeScale, scaleGroupedVertices } from "@/lib/groupScale";
  import { quaternionForShape } from "@/lib/geometryRotation";
-@@ -841,6 +842,10 @@ function geometryMeshForShape(shape: WorkplaneShape): MeshData | null {
+@@ -849,6 +850,10 @@ function geometryMeshForShape(shape: WorkplaneShape): MeshData | null {
      case "cove":
        geometry = createCoveGeometry(width, height, depth, shape.coveRadius, shape.coveLand);
        break;
@@ -7129,7 +7129,7 @@ index 98391cdc3..5cb5d88ce 100644
      case "polygon":
        geometry = (shape.cornerFillet ?? 0) > 0
          ? createRoundedPolygonGeometry(width, height, depth, shape.sides ?? 6, shape.cornerFillet ?? 0, Boolean(shape.polygonFlat))
-@@ -1047,6 +1052,8 @@ function cachedUnplacedMesh(shape: WorkplaneShape) {
+@@ -1055,6 +1060,8 @@ function cachedUnplacedMesh(shape: WorkplaneShape) {
  }
  
  function rememberUnplacedMesh(shape: WorkplaneShape, mesh: MeshData) {
@@ -7139,7 +7139,7 @@ index 98391cdc3..5cb5d88ce 100644
    unplacedMeshCache.push({ shape: { ...shape }, mesh: { name: mesh.name, vertices: mesh.vertices, faces: mesh.faces.map(([a, b, c]) => [a, b, c]) }, fontRevision: customFontRevision(shape.gridfinityLabelFont) });
    let vertexCount = unplacedMeshCache.reduce((sum, entry) => sum + entry.mesh.vertices.length, 0);
 diff --git a/apps/web/src/lib/lylProject.ts b/apps/web/src/lib/lylProject.ts
-index 353a41474..7781694b7 100644
+index 7c813783c..18f85debf 100644
 --- a/apps/web/src/lib/lylProject.ts
 +++ b/apps/web/src/lib/lylProject.ts
 @@ -100,7 +100,7 @@ export const LYL_LIMITS = {
@@ -7170,7 +7170,7 @@ index 353a41474..7781694b7 100644
      const ratio = finiteNumber(definition.slotEndRatio, `${label}.slotEndRatio`);
      if (ratio <= 0 || ratio > 1) throw new Error(`${label}.slotEndRatio is outside the supported range`);
 diff --git a/apps/web/src/lib/mcpShapeSettings.ts b/apps/web/src/lib/mcpShapeSettings.ts
-index cc41416be..7e0f70632 100644
+index be63dcc5e..0f4f27bb4 100644
 --- a/apps/web/src/lib/mcpShapeSettings.ts
 +++ b/apps/web/src/lib/mcpShapeSettings.ts
 @@ -57,6 +57,7 @@ export const MCP_SHAPE_SETTING_KEYS = [
@@ -7182,7 +7182,7 @@ index cc41416be..7e0f70632 100644
    "textCurved", "textRadius", "textSize", "textInward", "textFlipped",
  ] as const satisfies readonly (keyof WorkplaneShape)[];
 diff --git a/apps/web/src/lib/messages.ar.ts b/apps/web/src/lib/messages.ar.ts
-index d9156cfc3..1adf2c1e7 100644
+index 23ba98e81..e38947a39 100644
 --- a/apps/web/src/lib/messages.ar.ts
 +++ b/apps/web/src/lib/messages.ar.ts
 @@ -3625,6 +3625,48 @@ export const MESSAGES_AR: Partial<Record<MessageKey, string>> = {
@@ -7235,7 +7235,7 @@ index d9156cfc3..1adf2c1e7 100644
    "shape.nameTag": "بطاقة اسم",
    "shape.roundRoof": "سقف مستدير",
 diff --git a/apps/web/src/lib/messages.cs.ts b/apps/web/src/lib/messages.cs.ts
-index af74e3c01..c12e7c6aa 100644
+index 768982090..7008b91c8 100644
 --- a/apps/web/src/lib/messages.cs.ts
 +++ b/apps/web/src/lib/messages.cs.ts
 @@ -3640,6 +3640,48 @@ export const MESSAGES_CS: Record<MessageKey, string> = {
@@ -7288,7 +7288,7 @@ index af74e3c01..c12e7c6aa 100644
    "shape.nameTag": "Jmenovka",
    "shape.roundRoof": "Oblá střecha",
 diff --git a/apps/web/src/lib/messages.da.ts b/apps/web/src/lib/messages.da.ts
-index 4cf2889da..5c33d1824 100644
+index 6e39479e4..baa432356 100644
 --- a/apps/web/src/lib/messages.da.ts
 +++ b/apps/web/src/lib/messages.da.ts
 @@ -3990,6 +3990,48 @@ export const MESSAGES_DA: Partial<Record<MessageKey, string>> = {
@@ -7341,7 +7341,7 @@ index 4cf2889da..5c33d1824 100644
    "shape.nameTag": "Navneskilt",
    "shape.roundRoof": "Rundt tag",
 diff --git a/apps/web/src/lib/messages.de.ts b/apps/web/src/lib/messages.de.ts
-index 420feba6e..4638eb43c 100644
+index ef5ff387b..4fac7a8f0 100644
 --- a/apps/web/src/lib/messages.de.ts
 +++ b/apps/web/src/lib/messages.de.ts
 @@ -3548,6 +3548,48 @@ export const MESSAGES_DE: Record<MessageKey, string> = {
@@ -7394,7 +7394,7 @@ index 420feba6e..4638eb43c 100644
    "shape.nameTag": "Namensschild",
    "shape.roundRoof": "Rundes Dach",
 diff --git a/apps/web/src/lib/messages.en.ts b/apps/web/src/lib/messages.en.ts
-index a56d97cd1..ae25b03c4 100644
+index 20621ac7c..7662692ef 100644
 --- a/apps/web/src/lib/messages.en.ts
 +++ b/apps/web/src/lib/messages.en.ts
 @@ -3549,6 +3549,48 @@ export const MESSAGES_EN = {
@@ -7447,7 +7447,7 @@ index a56d97cd1..ae25b03c4 100644
    "shape.nameTag": "Name tag",
    "shape.roundRoof": "Round Roof",
 diff --git a/apps/web/src/lib/messages.es.ts b/apps/web/src/lib/messages.es.ts
-index 133c05019..15e2bbf64 100644
+index 938f9e4a3..68bd6224d 100644
 --- a/apps/web/src/lib/messages.es.ts
 +++ b/apps/web/src/lib/messages.es.ts
 @@ -3618,6 +3618,48 @@ export const MESSAGES_ES: Partial<Record<MessageKey, string>> = {
@@ -7500,7 +7500,7 @@ index 133c05019..15e2bbf64 100644
    "shape.nameTag": "Placa con nombre",
    "shape.roundRoof": "Tejado redondo",
 diff --git a/apps/web/src/lib/messages.fi.ts b/apps/web/src/lib/messages.fi.ts
-index 6b2574446..90ff6f6fd 100644
+index 92cf94453..2f1344a9b 100644
 --- a/apps/web/src/lib/messages.fi.ts
 +++ b/apps/web/src/lib/messages.fi.ts
 @@ -3522,6 +3522,48 @@ export const MESSAGES_FI: Partial<Record<MessageKey, string>> = {
@@ -7553,7 +7553,7 @@ index 6b2574446..90ff6f6fd 100644
    "shape.nameTag": "Nimikyltti",
    "shape.roundRoof": "Pyöreä katto",
 diff --git a/apps/web/src/lib/messages.fr.ts b/apps/web/src/lib/messages.fr.ts
-index 1f411c2e3..243152e89 100644
+index 89234dfb8..8d15e0a73 100644
 --- a/apps/web/src/lib/messages.fr.ts
 +++ b/apps/web/src/lib/messages.fr.ts
 @@ -3535,6 +3535,48 @@ export const MESSAGES_FR: Partial<Record<MessageKey, string>> = {
@@ -7606,7 +7606,7 @@ index 1f411c2e3..243152e89 100644
    "shape.nameTag": "Badge nominatif",
    "shape.roundRoof": "Demi-cylindre",
 diff --git a/apps/web/src/lib/messages.he.ts b/apps/web/src/lib/messages.he.ts
-index beeed3ef4..c66729de9 100644
+index 5ae4f9cb3..8c45bcf9c 100644
 --- a/apps/web/src/lib/messages.he.ts
 +++ b/apps/web/src/lib/messages.he.ts
 @@ -3538,6 +3538,48 @@ export const MESSAGES_HE: Partial<Record<MessageKey, string>> = {
@@ -7659,7 +7659,7 @@ index beeed3ef4..c66729de9 100644
    "shape.nameTag": "תג שם",
    "shape.roundRoof": "גג מעוגל",
 diff --git a/apps/web/src/lib/messages.hu.ts b/apps/web/src/lib/messages.hu.ts
-index cdc4f5521..21ea743d1 100644
+index e13e5f25b..7b3372acb 100644
 --- a/apps/web/src/lib/messages.hu.ts
 +++ b/apps/web/src/lib/messages.hu.ts
 @@ -3578,6 +3578,48 @@ export const MESSAGES_HU: Partial<Record<MessageKey, string>> = {
@@ -7712,7 +7712,7 @@ index cdc4f5521..21ea743d1 100644
    "shape.nameTag": "Névcímke",
    "shape.roundRoof": "Íves tető",
 diff --git a/apps/web/src/lib/messages.it.ts b/apps/web/src/lib/messages.it.ts
-index 909d37b9c..86107c6bf 100644
+index 2cdd92e03..51f68eb9b 100644
 --- a/apps/web/src/lib/messages.it.ts
 +++ b/apps/web/src/lib/messages.it.ts
 @@ -3603,6 +3603,48 @@ export const MESSAGES_IT: Partial<Record<MessageKey, string>> = {
@@ -7765,7 +7765,7 @@ index 909d37b9c..86107c6bf 100644
    "shape.nameTag": "Targhetta identificativa",
    "shape.roundRoof": "Tetto arrotondato",
 diff --git a/apps/web/src/lib/messages.ja.ts b/apps/web/src/lib/messages.ja.ts
-index 5c4e4fe04..e4788cc2e 100644
+index 288316162..3518c5585 100644
 --- a/apps/web/src/lib/messages.ja.ts
 +++ b/apps/web/src/lib/messages.ja.ts
 @@ -3530,6 +3530,48 @@ export const MESSAGES_JA: Partial<Record<MessageKey, string>> = {
@@ -7818,7 +7818,7 @@ index 5c4e4fe04..e4788cc2e 100644
    "shape.nameTag": "ネームタグ",
    "shape.roundRoof": "かまぼこ",
 diff --git a/apps/web/src/lib/messages.ko.ts b/apps/web/src/lib/messages.ko.ts
-index 8e699d808..399709752 100644
+index 96cd98ce2..19e5e02c4 100644
 --- a/apps/web/src/lib/messages.ko.ts
 +++ b/apps/web/src/lib/messages.ko.ts
 @@ -3522,6 +3522,48 @@ export const MESSAGES_KO: Partial<Record<MessageKey, string>> = {
@@ -7871,7 +7871,7 @@ index 8e699d808..399709752 100644
    "shape.nameTag": "네임택",
    "shape.roundRoof": "둥근 지붕",
 diff --git a/apps/web/src/lib/messages.ms.ts b/apps/web/src/lib/messages.ms.ts
-index dc9cd7ee8..acd6d936c 100644
+index 7c9252536..83caa18bf 100644
 --- a/apps/web/src/lib/messages.ms.ts
 +++ b/apps/web/src/lib/messages.ms.ts
 @@ -3522,6 +3522,48 @@ export const MESSAGES_MS: Partial<Record<MessageKey, string>> = {
@@ -7924,7 +7924,7 @@ index dc9cd7ee8..acd6d936c 100644
    "shape.nameTag": "Tag nama",
    "shape.roundRoof": "Bumbung bulat",
 diff --git a/apps/web/src/lib/messages.nb.ts b/apps/web/src/lib/messages.nb.ts
-index 9e26d6570..41fe7d7cc 100644
+index ca7c98c86..5b47da626 100644
 --- a/apps/web/src/lib/messages.nb.ts
 +++ b/apps/web/src/lib/messages.nb.ts
 @@ -3522,6 +3522,48 @@ export const MESSAGES_NB: Partial<Record<MessageKey, string>> = {
@@ -7977,7 +7977,7 @@ index 9e26d6570..41fe7d7cc 100644
    "shape.nameTag": "Navneskilt",
    "shape.roundRoof": "Rundt tak",
 diff --git a/apps/web/src/lib/messages.nl.ts b/apps/web/src/lib/messages.nl.ts
-index f48c6ec2a..605490409 100644
+index 49cebdc01..fde921bd0 100644
 --- a/apps/web/src/lib/messages.nl.ts
 +++ b/apps/web/src/lib/messages.nl.ts
 @@ -3549,6 +3549,48 @@ export const MESSAGES_NL: Record<MessageKey, string> = {
@@ -8030,7 +8030,7 @@ index f48c6ec2a..605490409 100644
    "shape.nameTag": "Naambordje",
    "shape.roundRoof": "Rond dak",
 diff --git a/apps/web/src/lib/messages.pl.ts b/apps/web/src/lib/messages.pl.ts
-index 407c150e8..b753e3419 100644
+index 84cab430f..6213b0817 100644
 --- a/apps/web/src/lib/messages.pl.ts
 +++ b/apps/web/src/lib/messages.pl.ts
 @@ -3504,6 +3504,48 @@ export const MESSAGES_PL: Partial<Record<MessageKey, string>> = {
@@ -8083,7 +8083,7 @@ index 407c150e8..b753e3419 100644
    "shape.nameTag": "Plakietka z imieniem",
    "shape.roundRoof": "Okrągły dach",
 diff --git a/apps/web/src/lib/messages.pt-br.ts b/apps/web/src/lib/messages.pt-br.ts
-index 65d484d20..83667bd82 100644
+index bc77334d7..e78963455 100644
 --- a/apps/web/src/lib/messages.pt-br.ts
 +++ b/apps/web/src/lib/messages.pt-br.ts
 @@ -3528,6 +3528,48 @@ export const MESSAGES_PT_BR: Partial<Record<MessageKey, string>> = {
@@ -8136,7 +8136,7 @@ index 65d484d20..83667bd82 100644
    "shape.nameTag": "Etiqueta de nome",
    "shape.roundRoof": "Telhado arredondado",
 diff --git a/apps/web/src/lib/messages.pt-pt.ts b/apps/web/src/lib/messages.pt-pt.ts
-index 88b469f82..8a1a855c8 100644
+index fb2b0d4c9..892181797 100644
 --- a/apps/web/src/lib/messages.pt-pt.ts
 +++ b/apps/web/src/lib/messages.pt-pt.ts
 @@ -3522,6 +3522,48 @@ export const MESSAGES_PT_PT: Partial<Record<MessageKey, string>> = {
@@ -8189,7 +8189,7 @@ index 88b469f82..8a1a855c8 100644
    "shape.nameTag": "Placa de identificação",
    "shape.roundRoof": "Telhado arredondado",
 diff --git a/apps/web/src/lib/messages.ro.ts b/apps/web/src/lib/messages.ro.ts
-index c37b73974..19915af99 100644
+index a794252bb..70a476f95 100644
 --- a/apps/web/src/lib/messages.ro.ts
 +++ b/apps/web/src/lib/messages.ro.ts
 @@ -3522,6 +3522,48 @@ export const MESSAGES_RO: Partial<Record<MessageKey, string>> = {
@@ -8242,7 +8242,7 @@ index c37b73974..19915af99 100644
    "shape.nameTag": "Etichetă cu nume",
    "shape.roundRoof": "Acoperiș rotund",
 diff --git a/apps/web/src/lib/messages.ru.ts b/apps/web/src/lib/messages.ru.ts
-index 819365f89..63258b7b3 100644
+index 221567258..05ae2f592 100644
 --- a/apps/web/src/lib/messages.ru.ts
 +++ b/apps/web/src/lib/messages.ru.ts
 @@ -3542,6 +3542,48 @@ export const MESSAGES_RU: Partial<Record<MessageKey, string>> = {
@@ -8295,7 +8295,7 @@ index 819365f89..63258b7b3 100644
    "shape.nameTag": "Бирка с именем",
    "shape.roundRoof": "Круглая крыша",
 diff --git a/apps/web/src/lib/messages.sl.ts b/apps/web/src/lib/messages.sl.ts
-index f3aaffa38..9b44564a7 100644
+index 090024c67..3d7ee7ed6 100644
 --- a/apps/web/src/lib/messages.sl.ts
 +++ b/apps/web/src/lib/messages.sl.ts
 @@ -2544,6 +2544,48 @@ export const MESSAGES_SL: Partial<Record<MessageKey, string>> = {
@@ -8348,7 +8348,7 @@ index f3aaffa38..9b44564a7 100644
    "shape.roundRoof": "Okrogla streha",
    "shape.roof": "Streha",
 diff --git a/apps/web/src/lib/messages.sv.ts b/apps/web/src/lib/messages.sv.ts
-index 24f5670d3..7499fc8e1 100644
+index 0ab7d02f6..c9fd3ac19 100644
 --- a/apps/web/src/lib/messages.sv.ts
 +++ b/apps/web/src/lib/messages.sv.ts
 @@ -3620,6 +3620,48 @@ export const MESSAGES_SV: Partial<Record<MessageKey, string>> = {
@@ -8401,7 +8401,7 @@ index 24f5670d3..7499fc8e1 100644
    "shape.nameTag": "Namnskylt",
    "shape.roundRoof": "Rundat tak",
 diff --git a/apps/web/src/lib/messages.th.ts b/apps/web/src/lib/messages.th.ts
-index b5910b1fb..4fce97c4b 100644
+index 818e235f8..3028c8957 100644
 --- a/apps/web/src/lib/messages.th.ts
 +++ b/apps/web/src/lib/messages.th.ts
 @@ -3522,6 +3522,48 @@ export const MESSAGES_TH: Partial<Record<MessageKey, string>> = {
@@ -8454,7 +8454,7 @@ index b5910b1fb..4fce97c4b 100644
    "shape.nameTag": "ป้ายชื่อ",
    "shape.roundRoof": "หลังคาโค้ง",
 diff --git a/apps/web/src/lib/messages.tr.ts b/apps/web/src/lib/messages.tr.ts
-index b251d564a..9f18531f4 100644
+index 6a9a1aab8..69863158f 100644
 --- a/apps/web/src/lib/messages.tr.ts
 +++ b/apps/web/src/lib/messages.tr.ts
 @@ -3522,6 +3522,48 @@ export const MESSAGES_TR: Partial<Record<MessageKey, string>> = {
@@ -8507,7 +8507,7 @@ index b251d564a..9f18531f4 100644
    "shape.nameTag": "İsimlik",
    "shape.roundRoof": "Yuvarlak çatı",
 diff --git a/apps/web/src/lib/messages.zh-cn.ts b/apps/web/src/lib/messages.zh-cn.ts
-index 53ad4d827..7bb618783 100644
+index 5df5765b7..1c4c24db0 100644
 --- a/apps/web/src/lib/messages.zh-cn.ts
 +++ b/apps/web/src/lib/messages.zh-cn.ts
 @@ -3490,6 +3490,48 @@ export const MESSAGES_ZH_CN: Partial<Record<MessageKey, string>> = {
@@ -8560,7 +8560,7 @@ index 53ad4d827..7bb618783 100644
    "shape.nameTag": "名牌",
    "shape.roundRoof": "圆形屋顶",
 diff --git a/apps/web/src/lib/messages.zh-tw.ts b/apps/web/src/lib/messages.zh-tw.ts
-index aa725ee8c..6f663ad23 100644
+index f99e91b53..3e242af93 100644
 --- a/apps/web/src/lib/messages.zh-tw.ts
 +++ b/apps/web/src/lib/messages.zh-tw.ts
 @@ -3490,6 +3490,48 @@ export const MESSAGES_ZH_TW: Partial<Record<MessageKey, string>> = {
@@ -8613,7 +8613,7 @@ index aa725ee8c..6f663ad23 100644
    "shape.nameTag": "名牌",
    "shape.roundRoof": "圓形屋頂",
 diff --git a/apps/web/src/lib/shapeCatalog.ts b/apps/web/src/lib/shapeCatalog.ts
-index 66083a5a1..ca966302a 100644
+index 792728585..3d216dce5 100644
 --- a/apps/web/src/lib/shapeCatalog.ts
 +++ b/apps/web/src/lib/shapeCatalog.ts
 @@ -226,7 +226,8 @@ import {
@@ -8646,7 +8646,7 @@ index 66083a5a1..ca966302a 100644
 @@ -332,6 +343,7 @@ export const toolbarShapeAssets: ToolbarShapeAsset[] = [
    { id: "spring", name: "Spring", src: "assets/editor/shape-icons-gray/spring.png", menuIcon: "assets/editor/shape-icons-gray/spring.png", kind: "spring", color: "#18b99a" },
    { id: "gridfinity", name: "Gridfinity", src: "assets/editor/shape-icons-gray/gridfinity.png", menuIcon: "assets/editor/shape-icons-gray/gridfinity.png", kind: "gridfinity", color: "#4f7fa8" },
-   { id: "skadis", name: "Skådis hook", src: "assets/editor/shape-icons-gray/skadis.svg", menuIcon: "assets/editor/shape-icons-gray/skadis.svg", kind: "skadis", color: "#5f7f9a" },
+   { id: "skadis", name: "Nordic Hook", src: "assets/editor/shape-icons-gray/skadis.png", menuIcon: "assets/editor/shape-icons-gray/skadis.png", kind: "skadis", color: "#5f7f9a" },
 +  { id: "archPart", name: "Building part", src: "assets/editor/shape-icons-gray/archPart.png", menuIcon: "assets/editor/shape-icons-gray/archPart.png", kind: "archPart", color: "#c8b8a0" },
    { id: "gear", name: "Gear", src: "assets/editor/gear-types/spur.png", menuIcon: "assets/editor/gear-types/spur.png", kind: "gear", color: "#6f7f8d" },
    { id: "hirth", name: "Hirth Joint", src: "assets/editor/shape-icons-gray/hirth.png", menuIcon: "assets/editor/shape-icons-gray/hirth.png", kind: "hirth", color: "#7d8f9e" },
@@ -8684,7 +8684,7 @@ index 66083a5a1..ca966302a 100644
    if (kind === "cove") {
      // A strip for an inside corner: both sides 10 mm, so the hollow is a quarter circle, and 40 mm long.
      return { width: 10, depth: 40, height: 10 };
-@@ -1208,6 +1237,24 @@ export function sceneShape(shape: Partial<WorkplaneShape> & Pick<WorkplaneShape,
+@@ -1216,6 +1245,24 @@ export function sceneShape(shape: Partial<WorkplaneShape> & Pick<WorkplaneShape,
      slotEndRatio: shape.slotEndRatio,
      coveRadius: shape.coveRadius,
      coveLand: shape.coveLand,
@@ -8709,7 +8709,7 @@ index 66083a5a1..ca966302a 100644
      torusTubeRatio: shape.torusTubeRatio,
      torusAngle: shape.torusAngle,
      torusRingAngle: shape.torusRingAngle,
-@@ -1321,6 +1368,8 @@ export function makeShapeFromAsset(
+@@ -1329,6 +1376,8 @@ export function makeShapeFromAsset(
          : skadisStart ? { width: skadisStart.width, height: skadisStart.height, depth: skadisPart === "board" ? skadisStart.holder : skadisDepthForHolder(skadisStart.holder, normalizeSkadisClearance(customization.skadisClearance)) }
          // A latch's box follows its width, grip and spacing: one saved as default starts in the box those give.
          : asset.kind === "latch" ? latchBox(customization)
@@ -8718,7 +8718,7 @@ index 66083a5a1..ca966302a 100644
            : shapeAssetDefaultDimensions(asset.kind);
    // Ein Gewinde bekommt seinen Platzbedarf aus Durchmesser und Art. Eine
    // eingetragene Breite waere hier nicht nur ueberfluessig, sondern falsch:
-@@ -1528,6 +1577,7 @@ export function makeShapeFromAsset(
+@@ -1536,6 +1585,7 @@ export function makeShapeFromAsset(
      tubeBoreHole: (asset.kind === "tube" || asset.kind === "ring" || asset.kind === "bentTube") && customization.tubeBoreHole ? true : undefined,
      // Saved as default: a capsule's smaller end (two equal ends are no setting), a cove's edge thickness and radius.
      slotEndRatio: asset.kind === "slot" && customization.slotEndRatio !== undefined && normalizeSlotEndRatio(customization.slotEndRatio) < 1 ? normalizeSlotEndRatio(customization.slotEndRatio) : undefined,
@@ -8726,7 +8726,7 @@ index 66083a5a1..ca966302a 100644
      coveLand: asset.kind === "cove" ? normalizeCoveLand(width, height, customization.coveLand) : undefined,
      coveRadius: asset.kind === "cove" ? normalizeCoveRadius(width, height, customization.coveRadius, normalizeCoveLand(width, height, customization.coveLand) ?? 0) : undefined,
      sides: asset.kind === "cylinder" || asset.kind === "ellipse" || asset.kind === "slot" || asset.kind === "cone" || asset.kind === "curvedCone" || asset.kind === "tube" || asset.kind === "ring" || asset.kind === "counterbore" || asset.kind === "countersink" || asset.kind === "doubleCountersink" || asset.kind === "finishingWasher" || asset.kind === "teardrop" || asset.kind === "torus" ? customization.sides : asset.kind === "roundRoof" ? customization.sides ?? 64 : asset.kind === "pyramid" ? customization.sides ?? 4 : asset.kind === "polygon" ? customization.sides ?? 6 : undefined,
-@@ -1831,10 +1881,12 @@ const GENERATED_NAME_KEYS: Record<string, MessageKey> = {
+@@ -1847,10 +1897,12 @@ const GENERATED_NAME_KEYS: Record<string, MessageKey> = {
   * "Sketch extrusion") is shown in the interface language. The stored name
   * does not change, so switching the language switches these names along.
   */
@@ -8741,7 +8741,7 @@ index 66083a5a1..ca966302a 100644
    const asset = toolbarShapeAssets.find((entry) => entry.kind === shape.kind && entry.name === name) ?? libraryShapeAssets.find((entry) => entry.kind === shape.kind && entry.name === name);
    if (asset) return shapeAssetLabel(asset);
 diff --git a/apps/web/src/lib/shapeDefaults.ts b/apps/web/src/lib/shapeDefaults.ts
-index 7fe1f1586..85bd64ab8 100644
+index d8adf4761..5fae82dbd 100644
 --- a/apps/web/src/lib/shapeDefaults.ts
 +++ b/apps/web/src/lib/shapeDefaults.ts
 @@ -37,6 +37,8 @@ function sameValue(a: unknown, b: unknown) {
@@ -8754,10 +8754,10 @@ index 7fe1f1586..85bd64ab8 100644
  }
  
 diff --git a/apps/web/src/lib/shapeLibrarySections.ts b/apps/web/src/lib/shapeLibrarySections.ts
-index 228443343..a588aad55 100644
+index dfc523ac8..bdd44ae63 100644
 --- a/apps/web/src/lib/shapeLibrarySections.ts
 +++ b/apps/web/src/lib/shapeLibrarySections.ts
-@@ -18,6 +18,7 @@ export type ShapeLibrarySectionId =
+@@ -19,6 +19,7 @@ export type ShapeLibrarySectionId =
    | "lettering"
    | "decorative"
    | "helpers"
@@ -8765,7 +8765,7 @@ index 228443343..a588aad55 100644
    | "other";
  
  /**
-@@ -36,6 +37,7 @@ export const SHAPE_LIBRARY_SECTIONS: readonly { id: Exclude<ShapeLibrarySectionI
+@@ -39,6 +40,7 @@ export const SHAPE_LIBRARY_SECTIONS: readonly { id: Exclude<ShapeLibrarySectionI
    { id: "lettering", shapes: ["text", "nameTag", "iconTag", "qrCode"] },
    { id: "decorative", shapes: ["star", "heart", "crescent", "knurl", "patties"] },
    { id: "helpers", shapes: ["ruler"] },
@@ -8773,7 +8773,7 @@ index 228443343..a588aad55 100644
  ];
  
  export const SHAPE_LIBRARY_SECTION_LABELS: Record<ShapeLibrarySectionId, MessageKey> = {
-@@ -49,6 +51,7 @@ export const SHAPE_LIBRARY_SECTION_LABELS: Record<ShapeLibrarySectionId, Message
+@@ -53,6 +55,7 @@ export const SHAPE_LIBRARY_SECTION_LABELS: Record<ShapeLibrarySectionId, Message
    lettering: "library.section.lettering",
    decorative: "library.section.decorative",
    helpers: "library.section.helpers",
@@ -8805,10 +8805,10 @@ index 0a090945a..c1be649bb 100644
  
  export type SurfaceTextureSettings = {
 diff --git a/apps/web/src/lib/workplaneSettings.ts b/apps/web/src/lib/workplaneSettings.ts
-index e45d65138..df2a7769b 100644
+index 7f4c69c7f..36af7f927 100644
 --- a/apps/web/src/lib/workplaneSettings.ts
 +++ b/apps/web/src/lib/workplaneSettings.ts
-@@ -361,7 +361,7 @@ export function snapGridForUnits(units: string, snap: GridSize): GridSize {
+@@ -362,7 +362,7 @@ export function snapGridForUnits(units: string, snap: GridSize): GridSize {
  }
  const customizableShapeKinds: ShapeKind[] = [
    "box", "roundedBox", "cylinder", "slot", "ellipse", "sphere", "sketch", "scribble", "cone", "pyramid", "roof", "text", "roundRoof",
@@ -8818,10 +8818,10 @@ index e45d65138..df2a7769b 100644
  
  function numberOrDefault(value: unknown, fallback: number) {
 diff --git a/apps/web/src/lib/workplaneShapes.ts b/apps/web/src/lib/workplaneShapes.ts
-index 47165b818..25b4c4402 100644
+index 64e33ccbb..e3155d6a7 100644
 --- a/apps/web/src/lib/workplaneShapes.ts
 +++ b/apps/web/src/lib/workplaneShapes.ts
-@@ -1037,6 +1037,24 @@ export function workplaneShapesEqual(a: WorkplaneShape, b: WorkplaneShape) {
+@@ -1045,6 +1045,24 @@ export function workplaneShapesEqual(a: WorkplaneShape, b: WorkplaneShape) {
      a.slotEndRatio === b.slotEndRatio &&
      a.coveRadius === b.coveRadius &&
      a.coveLand === b.coveLand &&
@@ -8847,7 +8847,7 @@ index 47165b818..25b4c4402 100644
      a.torusAngle === b.torusAngle &&
      a.torusRingAngle === b.torusRingAngle &&
 diff --git a/apps/web/src/types/layerling.ts b/apps/web/src/types/layerling.ts
-index 49e98ab7e..51f59cc03 100644
+index 45c9febdd..f9b99a648 100644
 --- a/apps/web/src/types/layerling.ts
 +++ b/apps/web/src/types/layerling.ts
 @@ -52,6 +52,7 @@ export type ShapeKind =
@@ -8858,7 +8858,7 @@ index 49e98ab7e..51f59cc03 100644
    | "mesh";
  
  /** Outline of a port opening (portGeometry.ts): rounded corners, or the lower corners cut as on these sockets. */
-@@ -1680,6 +1681,49 @@ export type WorkplaneShape = {
+@@ -1718,6 +1719,49 @@ export type WorkplaneShape = {
    coveRadius?: number;
    /** Cove: how thick its two thin ends are cut square, in mm; missing or 0 lets the hollow run out to nothing (lib/coveGeometry). */
    coveLand?: number;
@@ -8909,10 +8909,10 @@ index 49e98ab7e..51f59cc03 100644
    torusTubeRatio?: number;
    /** Torus: how far the tube's cut runs round its own middle, centred on its bottom, the gap opening at the top, in degrees (1 to 360; 180 is the lower half with a flat top). */
 diff --git a/docs/guide/ar/03-shapes.md b/docs/guide/ar/03-shapes.md
-index 95d23efe4..e0a60e240 100644
+index 6c2550f21..d48e2ccff 100644
 --- a/docs/guide/ar/03-shapes.md
 +++ b/docs/guide/ar/03-shapes.md
-@@ -321,3 +321,26 @@ summary: مكتبة الأشكال، الأبعاد بالأرقام وبالم
+@@ -322,3 +322,26 @@ summary: مكتبة الأشكال، الأبعاد بالأرقام وبالم
  {{ui:inspector.pattiesSvg}}، تحت الإعدادات، يحفظ حافة اللوح وكل شكل كرسم بالمليمتر، لقاطعة ليزر أو راسمة قصّ.
  
  لوح النقش شبكة مثل نموذج مستورد: يمكن تجميعه وقصّه وتصديره بصيغة STL أو 3MF، أما تصدير STEP فيتركه.
@@ -8940,10 +8940,10 @@ index 95d23efe4..e0a60e240 100644
 +5. حدّد الجدار، وافتح {{ui:inspector.surfaceTexture}} واختر {{ui:surfaceTexture.bricks}}. يتوقف الطوب حول النافذة، وتبقى لها قاعدة ملساء تُلصق عليها.
 +6. اطبع النافذة على ظهرها، كما يستلقي الجزء الجديد، ثم ألصقها على قاعدتها. أو اطبعها مع الجدار، والجدار مستلقٍ على ظهره: حواف النوافذ المائلة لا تحتاج إلى دعامات.
 diff --git a/docs/guide/cs/03-shapes.md b/docs/guide/cs/03-shapes.md
-index 6f0d437e0..38297709f 100644
+index 833432db4..f6475bf9c 100644
 --- a/docs/guide/cs/03-shapes.md
 +++ b/docs/guide/cs/03-shapes.md
-@@ -317,3 +317,26 @@ U vzoru {{ui:patties.group.figures}} se opakuje jeden tvar: srdce, kapka, měsí
+@@ -318,3 +318,26 @@ U vzoru {{ui:patties.group.figures}} se opakuje jeden tvar: srdce, kapka, měsí
  {{ui:inspector.pattiesSvg}} pod nastavením uloží okraj desky a každý tvar jako výkres v milimetrech pro laserovou řezačku nebo řezací plotr.
  
  Deska se vzorem je síť jako importovaný model: dá se seskupit, řezat a exportovat jako STL nebo 3MF; export do STEP ji vynechá.
@@ -8971,10 +8971,10 @@ index 6f0d437e0..38297709f 100644
 +5. Vyber stěnu, otevři {{ui:inspector.surfaceTexture}} a zvol {{ui:surfaceTexture.bricks}}. Cihly končí kolem okna a okno si ponechá hladké lůžko k přilepení.
 +6. Vytiskni okno na zádech, tak jak leží nový díl, a přilep ho na jeho lůžko. Nebo ho vytiskni se stěnou, která přitom leží na zádech: šikmé parapety nepotřebují podpory.
 diff --git a/docs/guide/da/03-shapes.md b/docs/guide/da/03-shapes.md
-index c6a3cc10a..848cbd877 100644
+index 51fb0b1b6..a106afda7 100644
 --- a/docs/guide/da/03-shapes.md
 +++ b/docs/guide/da/03-shapes.md
-@@ -326,3 +326,26 @@ Med {{ui:patties.group.figures}} gentages én figur: et hjerte, en dråbe, en m
+@@ -327,3 +327,26 @@ Med {{ui:patties.group.figures}} gentages én figur: et hjerte, en dråbe, en m
  {{ui:inspector.pattiesSvg}}, under indstillingerne, gemmer pladens kant og hver figur som en tegning i millimeter, til en laserskærer eller en skæreplotter.
  
  En mønsterplade er et mesh ligesom en importeret model: den kan grupperes, skæres og eksporteres som STL eller 3MF; en STEP-eksport springer den over.
@@ -9002,10 +9002,10 @@ index c6a3cc10a..848cbd877 100644
 +5. Vælg væggen, åbn {{ui:inspector.surfaceTexture}}, og vælg {{ui:surfaceTexture.bricks}}. Murstenene stopper rundt om vinduet, og det beholder et glat leje at blive limet på.
 +6. Print vinduet på ryggen, sådan som en ny del ligger, og lim det på dets leje. Eller print det sammen med væggen, mens væggen ligger på ryggen: de skrå vindueskarme behøver ingen støtte.
 diff --git a/docs/guide/de/03-formen.md b/docs/guide/de/03-formen.md
-index 5419141ed..a2b74033b 100644
+index 3d01deced..5edfb9f2b 100644
 --- a/docs/guide/de/03-formen.md
 +++ b/docs/guide/de/03-formen.md
-@@ -322,3 +322,26 @@ Unter {{ui:patties.group.figures}} wird eine Figur wiederholt – eine der ferti
+@@ -323,3 +323,26 @@ Unter {{ui:patties.group.figures}} wird eine Figur wiederholt – eine der ferti
  {{ui:inspector.pattiesSvg}}, unter den Einstellungen, speichert den Rand der Platte und jede Figur als Zeichnung in Millimetern, für Laser oder Schneidplotter.
  
  Eine Musterplatte ist ein Netz wie ein importiertes Modell: Sie lässt sich gruppieren, schneiden und als STL oder 3MF exportieren; ein STEP-Export lässt sie aus.
@@ -9033,10 +9033,10 @@ index 5419141ed..a2b74033b 100644
 +5. Wähl die Wand aus, öffne {{ui:inspector.surfaceTexture}} und nimm {{ui:surfaceTexture.bricks}}. Die Ziegel hören um das Fenster herum auf, und es behält ein glattes Bett zum Ankleben.
 +6. Druck das Fenster auf dem Rücken, so wie ein neues Teil liegt, und kleb es auf sein Bett. Oder druck es mit der Wand, die dabei auf dem Rücken liegt: Die schrägen Fensterbänke brauchen keine Stützen.
 diff --git a/docs/guide/en/03-shapes.md b/docs/guide/en/03-shapes.md
-index 51bf07fe5..ee9dfbcb2 100644
+index c4060d7f0..2e12323ca 100644
 --- a/docs/guide/en/03-shapes.md
 +++ b/docs/guide/en/03-shapes.md
-@@ -321,3 +321,26 @@ Under {{ui:patties.group.figures}} one figure is repeated - one of the ready one
+@@ -322,3 +322,26 @@ Under {{ui:patties.group.figures}} one figure is repeated - one of the ready one
  {{ui:inspector.pattiesSvg}}, below the settings, saves the plate's edge and every figure as a drawing in millimetres, for a laser cutter or a cutting plotter.
  
  A pattern plate is a mesh, like an imported model: it can be grouped, cut and exported as STL or 3MF, and a STEP export leaves it out.
@@ -9064,10 +9064,10 @@ index 51bf07fe5..ee9dfbcb2 100644
 +5. Select the wall, open {{ui:inspector.surfaceTexture}} and choose {{ui:surfaceTexture.bricks}}. The bricks stop round the window, and it keeps a smooth bed to be glued on.
 +6. Print the window on its back, as a new part lies, and glue it onto its bed. Or print it on the wall, with the wall lying on its back: the sloped sills need no supports.
 diff --git a/docs/guide/es/03-shapes.md b/docs/guide/es/03-shapes.md
-index d5c1a93f4..2bd38406f 100644
+index ff2298ad9..c6d3af7ba 100644
 --- a/docs/guide/es/03-shapes.md
 +++ b/docs/guide/es/03-shapes.md
-@@ -321,3 +321,26 @@ Con {{ui:patties.group.figures}} se repite una sola figura: un corazón, una got
+@@ -322,3 +322,26 @@ Con {{ui:patties.group.figures}} se repite una sola figura: un corazón, una got
  {{ui:inspector.pattiesSvg}}, debajo de los ajustes, guarda el borde de la placa y cada figura como dibujo en milímetros, para una cortadora láser o un plóter de corte.
  
  Una placa con patrón es una malla, como un modelo importado: se puede agrupar, cortar y exportar como STL o 3MF; una exportación STEP la deja fuera.
@@ -9095,10 +9095,10 @@ index d5c1a93f4..2bd38406f 100644
 +5. Selecciona la pared, abre {{ui:inspector.surfaceTexture}} y elige {{ui:surfaceTexture.bricks}}. Los ladrillos se detienen alrededor de la ventana, y esta conserva un lecho liso donde pegarla.
 +6. Imprime la ventana tumbada de espaldas, como queda una pieza nueva, y pégala sobre su lecho. O imprímela junto con la pared, con la pared tumbada de espaldas: los alféizares inclinados no necesitan soportes.
 diff --git a/docs/guide/fi/03-shapes.md b/docs/guide/fi/03-shapes.md
-index a7bdcd880..c6f7bb387 100644
+index 31f42d32c..25136aebe 100644
 --- a/docs/guide/fi/03-shapes.md
 +++ b/docs/guide/fi/03-shapes.md
-@@ -312,3 +312,26 @@ Vaihtoehto {{ui:patties.outline.fan}} kohdassa {{ui:prop.pattiesOutline}} tekee
+@@ -313,3 +313,26 @@ Vaihtoehto {{ui:patties.outline.fan}} kohdassa {{ui:prop.pattiesOutline}} tekee
  Asetusten alapuolella oleva {{ui:inspector.pattiesSvg}} tallentaa levyn reunan ja jokaisen hahmon piirroksena millimetreinä laserleikkuria tai leikkuupiirturia varten.
  
  Kuviolevy on kolmioverkko kuten tuotu malli: sen voi ryhmitellä, leikata ja viedä STL- tai 3MF-tiedostona, ja STEP-vienti jättää sen pois.
@@ -9126,10 +9126,10 @@ index a7bdcd880..c6f7bb387 100644
 +5. Valitse seinä, avaa {{ui:inspector.surfaceTexture}} ja valitse {{ui:surfaceTexture.bricks}}. Tiilet päättyvät ikkunan ympärille, ja ikkunalle jää sileä alusta, johon se liimataan.
 +6. Tulosta ikkuna selällään, niin kuin uusi osa makaa, ja liimaa se alustalleen. Tai tulosta se seinän kanssa niin, että seinä makaa selällään: viistot ikkunalaudat eivät tarvitse tukia.
 diff --git a/docs/guide/fr/03-shapes.md b/docs/guide/fr/03-shapes.md
-index e5f60297e..03f3e9263 100644
+index f0f5e9e0a..8088a7234 100644
 --- a/docs/guide/fr/03-shapes.md
 +++ b/docs/guide/fr/03-shapes.md
-@@ -321,3 +321,26 @@ Avec {{ui:patties.group.figures}}, une seule figure est répétée : un cœur, u
+@@ -322,3 +322,26 @@ Avec {{ui:patties.group.figures}}, une seule figure est répétée : un cœur, u
  {{ui:inspector.pattiesSvg}}, sous les réglages, enregistre le bord de la plaque et chaque figure sous forme de dessin en millimètres, pour une découpeuse laser ou un plotter de découpe.
  
  Une plaque à motif est un maillage, comme un modèle importé : elle se groupe, se coupe et s'exporte en STL ou 3MF ; un export STEP la laisse de côté.
@@ -9157,10 +9157,10 @@ index e5f60297e..03f3e9263 100644
 +5. Sélectionne le mur, ouvre {{ui:inspector.surfaceTexture}} et choisis {{ui:surfaceTexture.bricks}}. Les briques s'arrêtent autour de la fenêtre, qui garde un lit lisse où la coller.
 +6. Imprime la fenêtre couchée sur le dos, comme est couché un nouvel élément, et colle-la sur son lit. Ou imprime-la avec le mur, couché sur le dos : les appuis inclinés n'ont pas besoin de supports.
 diff --git a/docs/guide/he/03-shapes.md b/docs/guide/he/03-shapes.md
-index 2728002fc..175cfef01 100644
+index 1703caddd..50f2cbd77 100644
 --- a/docs/guide/he/03-shapes.md
 +++ b/docs/guide/he/03-shapes.md
-@@ -312,3 +312,26 @@ summary: ספריית הצורות, מידות במספרים ובידיות, צ
+@@ -313,3 +313,26 @@ summary: ספריית הצורות, מידות במספרים ובידיות, צ
  {{ui:inspector.pattiesSvg}}, מתחת להגדרות, שומר את קצה הלוח ואת כל דמות כציור במילימטרים, למכונת חיתוך בלייזר או לפלוטר חיתוך.
  
  לוח דגם הוא רשת משולשים, כמו דגם מיובא: אפשר לקבץ אותו, לחתוך אותו ולייצא אותו כ-STL או 3MF, וייצוא STEP משמיט אותו.
@@ -9188,10 +9188,10 @@ index 2728002fc..175cfef01 100644
 +5. בחרו את הקיר, פתחו את {{ui:inspector.surfaceTexture}} ובחרו {{ui:surfaceTexture.bricks}}. הלבנים נעצרות סביב החלון, ונשאר לו מצע חלק להדבקה.
 +6. הדפיסו את החלון על הגב, כמו שרכיב חדש שוכב, והדביקו אותו על המצע שלו. או הדפיסו אותו יחד עם הקיר, כשהקיר שוכב על הגב: אדני החלונות המשופעים לא צריכים תמיכות.
 diff --git a/docs/guide/hu/03-shapes.md b/docs/guide/hu/03-shapes.md
-index ffa54f40e..044a0327f 100644
+index f60a4833e..8701d8cf3 100644
 --- a/docs/guide/hu/03-shapes.md
 +++ b/docs/guide/hu/03-shapes.md
-@@ -321,3 +321,26 @@ A {{ui:patties.outline.fan}} a {{ui:prop.pattiesOutline}} alatt sablont készít
+@@ -322,3 +322,26 @@ A {{ui:patties.outline.fan}} a {{ui:prop.pattiesOutline}} alatt sablont készít
  A beállítások alatti {{ui:inspector.pattiesSvg}} a lap szélét és minden alakzatot milliméteres rajzként menti, lézervágóhoz vagy vágóplotterhez.
  
  A mintás lap háló, akár egy importált modell: csoportosítható, vágható, és STL- vagy 3MF-fájlként exportálható; a STEP-export kihagyja.
@@ -9219,10 +9219,10 @@ index ffa54f40e..044a0327f 100644
 +5. Jelöld ki a falat, nyisd meg a {{ui:inspector.surfaceTexture}} kártyát, és válaszd a {{ui:surfaceTexture.bricks}} mintát. A téglák az ablak körül véget érnek, és az ablak megtart egy sima ágyat, amelyre felragaszthatod.
 +6. Nyomtasd ki az ablakot a hátán fekve, ahogy egy új elem fekszik, és ragaszd fel az ágyára. Vagy nyomtasd ki a fallal együtt, a falat a hátára fektetve: a ferde ablakpárkányokhoz nem kell támasz.
 diff --git a/docs/guide/it/03-shapes.md b/docs/guide/it/03-shapes.md
-index 76d2d9468..4fe91a00a 100644
+index ab0206a68..00aea20fc 100644
 --- a/docs/guide/it/03-shapes.md
 +++ b/docs/guide/it/03-shapes.md
-@@ -317,3 +317,26 @@ Con {{ui:patties.group.figures}} viene ripetuta una sola figura: un cuore, una g
+@@ -318,3 +318,26 @@ Con {{ui:patties.group.figures}} viene ripetuta una sola figura: un cuore, una g
  {{ui:inspector.pattiesSvg}}, sotto le impostazioni, salva il bordo della piastra e ogni figura come disegno in millimetri, per un taglio laser o un plotter da taglio.
  
  Una piastra a motivo è una mesh, come un modello importato: si può raggruppare, tagliare ed esportare come STL o 3MF; un'esportazione STEP la tralascia.
@@ -9250,10 +9250,10 @@ index 76d2d9468..4fe91a00a 100644
 +5. Seleziona il muro, apri {{ui:inspector.surfaceTexture}} e scegli {{ui:surfaceTexture.bricks}}. I mattoni si fermano attorno alla finestra, che mantiene un letto liscio su cui incollarla.
 +6. Stampa la finestra sdraiata sul dorso, come si trova un elemento nuovo, e incollala sul suo letto. Oppure stampala insieme al muro, con il muro sdraiato sul dorso: i davanzali inclinati non hanno bisogno di supporti.
 diff --git a/docs/guide/ja/03-shapes.md b/docs/guide/ja/03-shapes.md
-index 1562694fd..02f934b94 100644
+index fff465e9f..4834a04fa 100644
 --- a/docs/guide/ja/03-shapes.md
 +++ b/docs/guide/ja/03-shapes.md
-@@ -312,3 +312,26 @@ layerling でのパーツ作りは、どれもシェイプから始まります
+@@ -313,3 +313,26 @@ layerling でのパーツ作りは、どれもシェイプから始まります
  設定の下にある{{ui:inspector.pattiesSvg}}を押すと、プレートの外側とすべての図形をレーザーカッターやカッティングプロッター向けのミリメートル単位の図面ファイルとして保存できます。
  
  模様プレートは読みこんだモデルと同じメッシュなので、グループ化したり切り抜いたりして STL や 3MF でエクスポートできますが、STEP エクスポートでは省かれます。
@@ -9281,10 +9281,10 @@ index 1562694fd..02f934b94 100644
 +5. 壁を選び、{{ui:inspector.surfaceTexture}}を開いて{{ui:surfaceTexture.bricks}}を選びます。レンガは窓のまわりで止まり、窓をはりつけるためのなめらかな台が残ります。
 +6. 窓は新しいパーツと同じようにあおむけで印刷し、台の上に接着します。または、壁をあおむけに寝かせて、窓を壁といっしょに印刷します。ななめの窓台にサポートはいりません。
 diff --git a/docs/guide/ko/03-shapes.md b/docs/guide/ko/03-shapes.md
-index cf57ae966..52b0012ea 100644
+index 85f2ba888..ad942bb79 100644
 --- a/docs/guide/ko/03-shapes.md
 +++ b/docs/guide/ko/03-shapes.md
-@@ -312,3 +312,26 @@ layerling의 모든 파트는 도형에서 시작합니다. 도형을 조합하
+@@ -313,3 +313,26 @@ layerling의 모든 파트는 도형에서 시작합니다. 도형을 조합하
  설정 아래의 {{ui:inspector.pattiesSvg}} 버튼은 판의 외곽선과 모든 무늬를 밀리미터 단위의 도면 파일로 저장하여 레이저 커터나 커팅 플로터에서 바로 사용할 수 있게 해 줍니다.
  
  패턴 판은 가져온 모델과 같은 메시 형태이므로 그룹화, 자르기, STL 및 3MF 내보내기가 모두 가능하지만 STEP 내보내기에는 포함되지 않습니다.
@@ -9312,10 +9312,10 @@ index cf57ae966..52b0012ea 100644
 +5. 벽을 선택하고 {{ui:inspector.surfaceTexture}}를 열어 {{ui:surfaceTexture.bricks}}을 고릅니다. 벽돌은 창문 둘레에서 멈추고, 창문을 붙일 매끄러운 바닥이 남습니다.
 +6. 창문은 새 부품이 놓인 그대로 등을 대고 눕혀 출력한 뒤 그 바닥에 붙입니다. 또는 벽을 등을 대고 눕힌 채 창문을 벽과 함께 출력할 수도 있습니다. 경사진 창턱에는 서포트가 필요 없습니다.
 diff --git a/docs/guide/ms/03-shapes.md b/docs/guide/ms/03-shapes.md
-index c3d53969c..c5613d803 100644
+index d1921c436..113861682 100644
 --- a/docs/guide/ms/03-shapes.md
 +++ b/docs/guide/ms/03-shapes.md
-@@ -312,3 +312,26 @@ Di bawah {{ui:patties.group.figures}}, satu bentuk diulangi - salah satu daripad
+@@ -313,3 +313,26 @@ Di bawah {{ui:patties.group.figures}}, satu bentuk diulangi - salah satu daripad
  {{ui:inspector.pattiesSvg}}, di bawah tetapan, menyimpan pinggir plat dan setiap bentuk sebagai lukisan dalam milimeter, untuk pemotong laser atau pemplot pemotong.
  
  Plat corak ialah mesh, seperti model yang diimport: ia boleh dikumpulkan, dipotong dan dieksport sebagai STL atau 3MF, manakala eksport STEP mengabaikannya.
@@ -9343,10 +9343,10 @@ index c3d53969c..c5613d803 100644
 +5. Pilih dinding, buka {{ui:inspector.surfaceTexture}} dan pilih {{ui:surfaceTexture.bricks}}. Bata berhenti di sekeliling tingkap, dan tingkap kekal dengan alas licin untuk dilekatkan.
 +6. Cetak tingkap dalam keadaan terbaring di atas belakangnya, seperti bahagian baharu terletak, dan lekatkan pada alasnya. Atau cetak ia bersama dinding, dengan dinding terbaring di atas belakangnya: ambang tingkap yang condong tidak memerlukan penyokong.
 diff --git a/docs/guide/nb/03-shapes.md b/docs/guide/nb/03-shapes.md
-index 7fea0df40..316bbd620 100644
+index 195e21b24..0c0d69c96 100644
 --- a/docs/guide/nb/03-shapes.md
 +++ b/docs/guide/nb/03-shapes.md
-@@ -312,3 +312,26 @@ Med {{ui:patties.group.figures}} gjentas én figur: et hjerte, en dråpe, en må
+@@ -313,3 +313,26 @@ Med {{ui:patties.group.figures}} gjentas én figur: et hjerte, en dråpe, en må
  {{ui:inspector.pattiesSvg}}, nedenfor innstillingene, lagrer kanten på platen og hver figur som en tegning i millimeter, for laserskjærer eller skjæreplotter.
  
  En mønsterplate er et nett slik som en importert modell: den kan grupperes, kuttes og eksporteres som STL eller 3MF, og en STEP-eksport utelater den.
@@ -9374,10 +9374,10 @@ index 7fea0df40..316bbd620 100644
 +5. Velg veggen, åpne {{ui:inspector.surfaceTexture}} og velg {{ui:surfaceTexture.bricks}}. Mursteinene stopper rundt vinduet, og det beholder et glatt leie å limes på.
 +6. Skriv ut vinduet på ryggen, slik en ny del ligger, og lim det på leiet sitt. Eller skriv det ut sammen med veggen, mens veggen ligger på ryggen: de skrå vinduskarmene trenger ingen støtte.
 diff --git a/docs/guide/nl/03-vormen.md b/docs/guide/nl/03-vormen.md
-index 57c7ec90e..184a3e0e1 100644
+index 6ff298a17..7b5870b4e 100644
 --- a/docs/guide/nl/03-vormen.md
 +++ b/docs/guide/nl/03-vormen.md
-@@ -317,3 +317,26 @@ Bij {{ui:patties.group.figures}} wordt één figuur herhaald: een hart, een drup
+@@ -318,3 +318,26 @@ Bij {{ui:patties.group.figures}} wordt één figuur herhaald: een hart, een drup
  {{ui:inspector.pattiesSvg}}, onder de instellingen, slaat de rand van de plaat en elke figuur op als tekening in millimeters, voor een lasersnijder of een snijplotter.
  
  Een patroonplaat is een mesh, net als een geïmporteerd model: hij is te groeperen, te snijden en te exporteren als STL of 3MF; een STEP-export laat hem weg.
@@ -9405,10 +9405,10 @@ index 57c7ec90e..184a3e0e1 100644
 +5. Selecteer de muur, open {{ui:inspector.surfaceTexture}} en kies {{ui:surfaceTexture.bricks}}. De bakstenen houden op rond het raam, en het raam houdt een glad bed om op te lijmen.
 +6. Print het raam op zijn rug, zoals een nieuw bouwdeel ligt, en lijm het op zijn bed. Of print het samen met de muur, die dan op zijn rug ligt: de schuine vensterbanken hebben geen steun nodig.
 diff --git a/docs/guide/pl/03-shapes.md b/docs/guide/pl/03-shapes.md
-index fc5aea7b8..41d78185c 100644
+index e8a4ecf67..2fdbead1c 100644
 --- a/docs/guide/pl/03-shapes.md
 +++ b/docs/guide/pl/03-shapes.md
-@@ -321,3 +321,26 @@ We wzorze {{ui:patties.group.figures}} powtarzana jest jedna figura: serce, krop
+@@ -322,3 +322,26 @@ We wzorze {{ui:patties.group.figures}} powtarzana jest jedna figura: serce, krop
  {{ui:inspector.pattiesSvg}}, pod ustawieniami, zapisuje brzeg płytki i każdą figurę jako rysunek w milimetrach, dla wycinarki laserowej lub plotera tnącego.
  
  Płytka ze wzorem to siatka, tak jak zaimportowany model: można ją grupować, ciąć i eksportować jako STL lub 3MF; eksport STEP ją pomija.
@@ -9436,10 +9436,10 @@ index fc5aea7b8..41d78185c 100644
 +5. Zaznacz ścianę, otwórz {{ui:inspector.surfaceTexture}} i wybierz {{ui:surfaceTexture.bricks}}. Cegły kończą się wokół okna, a okno zachowuje gładkie podłoże do przyklejenia.
 +6. Wydrukuj okno leżące na plecach, tak jak leży nowy element, i przyklej je na jego podłoże. Albo wydrukuj je razem ze ścianą, która leży wtedy na plecach: skośne parapety nie potrzebują podpór.
 diff --git a/docs/guide/pt-br/03-shapes.md b/docs/guide/pt-br/03-shapes.md
-index 74e06bf9b..7a14cba15 100644
+index af7cac6ce..208e911b3 100644
 --- a/docs/guide/pt-br/03-shapes.md
 +++ b/docs/guide/pt-br/03-shapes.md
-@@ -312,3 +312,26 @@ Com {{ui:patties.group.figures}}, uma única figura se repete: um coração, uma
+@@ -313,3 +313,26 @@ Com {{ui:patties.group.figures}}, uma única figura se repete: um coração, uma
  {{ui:inspector.pattiesSvg}}, abaixo das configurações, salva a borda da placa e cada figura como um desenho em milímetros, para uma cortadora a laser ou plotter de recorte.
  
  Uma placa com padrão é uma malha, como um modelo importado: pode ser agrupada, recortada e exportada como STL ou 3MF, e uma exportação STEP a deixa de fora.
@@ -9467,10 +9467,10 @@ index 74e06bf9b..7a14cba15 100644
 +5. Selecione a parede, abra {{ui:inspector.surfaceTexture}} e escolha {{ui:surfaceTexture.bricks}}. Os tijolos param em volta da janela, e ela mantém um leito liso para ser colada.
 +6. Imprima a janela deitada de costas, como fica uma peça nova, e cole-a sobre o seu leito. Ou imprima-a junto com a parede, com a parede deitada de costas: os peitoris inclinados não precisam de suportes.
 diff --git a/docs/guide/pt-pt/03-shapes.md b/docs/guide/pt-pt/03-shapes.md
-index 3ab420abd..50d7e9800 100644
+index 029f9e9fa..cda0f15e9 100644
 --- a/docs/guide/pt-pt/03-shapes.md
 +++ b/docs/guide/pt-pt/03-shapes.md
-@@ -312,3 +312,26 @@ Em {{ui:patties.group.figures}}, uma figura é repetida - uma das já disponíve
+@@ -313,3 +313,26 @@ Em {{ui:patties.group.figures}}, uma figura é repetida - uma das já disponíve
  {{ui:inspector.pattiesSvg}}, abaixo das definições, guarda a borda da placa e cada figura como um desenho em milímetros, para uma cortadora a laser ou uma plotter de corte.
  
  Uma placa de padrões é uma malha, tal como um modelo importado: pode ser agrupada, cortada e exportada como STL ou 3MF, e uma exportação STEP omite-a.
@@ -9498,10 +9498,10 @@ index 3ab420abd..50d7e9800 100644
 +5. Seleciona a parede, abre {{ui:inspector.surfaceTexture}} e escolhe {{ui:surfaceTexture.bricks}}. Os tijolos param à volta da janela, e esta mantém uma base lisa onde ser colada.
 +6. Imprime a janela deitada de costas, como fica uma peça nova, e cola-a na sua base. Ou imprime-a juntamente com a parede, com a parede deitada de costas: os peitoris inclinados não precisam de suportes.
 diff --git a/docs/guide/ro/03-shapes.md b/docs/guide/ro/03-shapes.md
-index cf341f593..447501f7c 100644
+index d23bc53ea..e617e3bd7 100644
 --- a/docs/guide/ro/03-shapes.md
 +++ b/docs/guide/ro/03-shapes.md
-@@ -312,3 +312,26 @@ Cu {{ui:patties.group.figures}} se repetă o singură figură: o inimă, o pică
+@@ -313,3 +313,26 @@ Cu {{ui:patties.group.figures}} se repetă o singură figură: o inimă, o pică
  {{ui:inspector.pattiesSvg}}, sub setări, salvează marginea plăcii și fiecare figură ca desen în milimetri, pentru un laser de tăiat sau un plotter de tăiere.
  
  O placă cu model este o plasă (mesh), ca un model importat: poate fi grupată, tăiată și exportată ca STL sau 3MF, iar un export STEP o omite.
@@ -9529,10 +9529,10 @@ index cf341f593..447501f7c 100644
 +5. Selectează peretele, deschide {{ui:inspector.surfaceTexture}} și alege {{ui:surfaceTexture.bricks}}. Cărămizile se opresc în jurul ferestrei, iar ea păstrează un pat neted pe care să fie lipită.
 +6. Printează fereastra culcată pe spate, așa cum stă un element nou, și lipește-o pe patul ei. Sau printeaz-o împreună cu peretele, cu peretele culcat pe spate: glafurile înclinate nu au nevoie de suporturi.
 diff --git a/docs/guide/ru/03-shapes.md b/docs/guide/ru/03-shapes.md
-index e561235b4..c8fe97a5e 100644
+index efb1c9a20..0634e5059 100644
 --- a/docs/guide/ru/03-shapes.md
 +++ b/docs/guide/ru/03-shapes.md
-@@ -319,3 +319,26 @@ summary: Библиотека фигур, размеры числами и ма
+@@ -320,3 +320,26 @@ summary: Библиотека фигур, размеры числами и ма
  {{ui:inspector.pattiesSvg}}, под настройками, сохраняет край пластины и каждую фигуру как чертёж в миллиметрах — для лазерного резака или режущего плоттера.
  
  Пластина с узором — это сетка, как импортированная модель: её можно группировать, резать и экспортировать в STL или 3MF; экспорт в STEP её пропускает.
@@ -9560,10 +9560,10 @@ index e561235b4..c8fe97a5e 100644
 +5. Выделите стену, откройте {{ui:inspector.surfaceTexture}} и выберите {{ui:surfaceTexture.bricks}}. Кирпичи заканчиваются вокруг окна, и у него остаётся гладкое основание для приклеивания.
 +6. Напечатайте окно, положив его на спину, как лежит новая деталь, и приклейте его на основание. Или напечатайте его вместе со стеной, положив стену на спину: скошенным подоконникам не нужны поддержки.
 diff --git a/docs/guide/sl/03-oblike.md b/docs/guide/sl/03-oblike.md
-index 52ac676fb..01e04c7d2 100644
+index 214181f60..8bbb45534 100644
 --- a/docs/guide/sl/03-oblike.md
 +++ b/docs/guide/sl/03-oblike.md
-@@ -321,3 +321,26 @@ Pri vzorcu {{ui:patties.group.figures}} se ponavlja en lik: srce, kaplja, luna,
+@@ -322,3 +322,26 @@ Pri vzorcu {{ui:patties.group.figures}} se ponavlja en lik: srce, kaplja, luna,
  {{ui:inspector.pattiesSvg}} pod nastavitvami shrani rob plošče in vsak lik kot risbo v milimetrih, za laserski rezalnik ali rezalni ploter.
  
  Plošča z vzorcem je mreža kot uvožen model: mogoče jo je združiti, rezati in izvoziti kot STL ali 3MF; izvoz STEP jo izpusti.
@@ -9591,10 +9591,10 @@ index 52ac676fb..01e04c7d2 100644
 +5. Izberi steno, odpri {{ui:inspector.surfaceTexture}} in izberi {{ui:surfaceTexture.bricks}}. Opeke se končajo okoli okna, ki obdrži gladko podlago za lepljenje.
 +6. Natisni okno na hrbtu, tako kot leži nov del, in ga prilepi na njegovo podlago. Ali pa ga natisni skupaj s steno, ki pri tem leži na hrbtu: poševne okenske police ne potrebujejo podpor.
 diff --git a/docs/guide/sv/03-shapes.md b/docs/guide/sv/03-shapes.md
-index 13344a671..1779119e9 100644
+index 75099454d..17fd0cd78 100644
 --- a/docs/guide/sv/03-shapes.md
 +++ b/docs/guide/sv/03-shapes.md
-@@ -321,3 +321,26 @@ Med {{ui:patties.group.figures}} upprepas en figur: ett hjärta, en droppe, en m
+@@ -322,3 +322,26 @@ Med {{ui:patties.group.figures}} upprepas en figur: ett hjärta, en droppe, en m
  {{ui:inspector.pattiesSvg}}, under inställningarna, sparar plattans kant och varje figur som en ritning i millimeter, för en laserskärare eller en skärplotter.
  
  En mönsterplatta är ett nät, som en importerad modell: den går att gruppera, skära och exportera som STL eller 3MF; en STEP-export hoppar över den.
@@ -9622,10 +9622,10 @@ index 13344a671..1779119e9 100644
 +5. Markera väggen, öppna {{ui:inspector.surfaceTexture}} och välj {{ui:surfaceTexture.bricks}}. Teglet slutar runt fönstret, och fönstret behåller en slät bädd att limmas fast på.
 +6. Skriv ut fönstret på rygg, så som en ny del ligger, och limma fast det på sin bädd. Eller skriv ut det tillsammans med väggen, som då ligger på rygg: de sneda fönsterbänkarna behöver inget stöd.
 diff --git a/docs/guide/th/03-shapes.md b/docs/guide/th/03-shapes.md
-index cddb70379..7909b392d 100644
+index aab6bfc92..5b462961a 100644
 --- a/docs/guide/th/03-shapes.md
 +++ b/docs/guide/th/03-shapes.md
-@@ -312,3 +312,26 @@ summary: คลังรูปทรง การกำหนดขนาดด
+@@ -313,3 +313,26 @@ summary: คลังรูปทรง การกำหนดขนาดด
  {{ui:inspector.pattiesSvg}} ที่อยู่ด้านล่างของการตั้งค่า จะบันทึกขอบแผ่นและรูปทรงทุกรูปออกมาเป็นไฟล์ภาพวาดในหน่วยมิลลิเมตร สำหรับนำไปใช้กับเครื่องตัดเลเซอร์หรือเครื่องตัดพล็อตเตอร์
  
  แผ่นลวดลายมีสถานะเป็นเมชเช่นเดียวกับโมเดลที่นำเข้า จึงสามารถจัดกลุ่ม ตัด และส่งออกเป็น STL หรือ 3MF ได้ แต่ในการส่งออกเป็น STEP จะไม่รวมแผ่นนี้เข้าไปด้วย
@@ -9653,10 +9653,10 @@ index cddb70379..7909b392d 100644
 +5. เลือกผนัง เปิด {{ui:inspector.surfaceTexture}} แล้วเลือก {{ui:surfaceTexture.bricks}} อิฐจะหยุดรอบหน้าต่าง และหน้าต่างยังคงมีฐานเรียบไว้สำหรับติดกาว
 +6. พิมพ์หน้าต่างในท่านอนหงายเหมือนชิ้นส่วนใหม่ แล้วติดกาวลงบนฐานของมัน หรือจะพิมพ์พร้อมกับผนังโดยวางผนังนอนหงายก็ได้: ขอบหน้าต่างที่ลาดเอียงไม่ต้องใช้ซัพพอร์ต
 diff --git a/docs/guide/tr/03-shapes.md b/docs/guide/tr/03-shapes.md
-index d0022649c..3e9550c7d 100644
+index 4210496b2..15c17f1b6 100644
 --- a/docs/guide/tr/03-shapes.md
 +++ b/docs/guide/tr/03-shapes.md
-@@ -312,3 +312,26 @@ Düz, yuvarlak bir vazo, döndürülmüş bir eskiz gibi tam bir katı gövdedir
+@@ -313,3 +313,26 @@ Düz, yuvarlak bir vazo, döndürülmüş bir eskiz gibi tam bir katı gövdedir
  Ayarların altındaki {{ui:inspector.pattiesSvg}}, lazer kesici veya kesim plotteri için plakanın kenarını ve her figürü milimetre cinsinden bir çizim olarak kaydeder.
  
  Desen plakası, içe aktarılmış bir model gibi bir ağdır: gruplandırılabilir, kesilebilir ve STL veya 3MF olarak dışa aktarılabilir; STEP dışa aktarımı ise onu dışarıda bırakır.
@@ -9684,10 +9684,10 @@ index d0022649c..3e9550c7d 100644
 +5. Duvarı seçin, {{ui:inspector.surfaceTexture}} kartını açın ve {{ui:surfaceTexture.bricks}} seçeneğini seçin. Tuğlalar pencerenin çevresinde durur ve pencerenin yapıştırılacağı pürüzsüz bir yatak kalır.
 +6. Pencereyi, yeni bir parçanın yattığı gibi sırtüstü yazdırın ve yatağına yapıştırın. Ya da duvar sırtüstü yatarken onu duvarla birlikte yazdırın: eğimli denizlikler destek gerektirmez.
 diff --git a/docs/guide/zh-cn/03-shapes.md b/docs/guide/zh-cn/03-shapes.md
-index feb1ac352..c2583f72a 100644
+index 8346a30d3..7aa5eeb3f 100644
 --- a/docs/guide/zh-cn/03-shapes.md
 +++ b/docs/guide/zh-cn/03-shapes.md
-@@ -317,3 +317,26 @@ layerling 里的每个零件都从一个形状开始。用这些形状，你可
+@@ -318,3 +318,26 @@ layerling 里的每个零件都从一个形状开始。用这些形状，你可
  设置下方的 {{ui:inspector.pattiesSvg}} 会把板的边缘和每个图形保存为以毫米为单位的图纸，用于激光切割机或刻字机。
  
  图案板是网格，和导入的模型一样：可以成组、切割，并导出为 STL 或 3MF；STEP 导出会略过它。
@@ -9715,10 +9715,10 @@ index feb1ac352..c2583f72a 100644
 +5. 选中墙，打开 {{ui:inspector.surfaceTexture}}，选择 {{ui:surfaceTexture.bricks}}。砖块会在窗户周围停下，窗户保留一块平滑的底面用于粘贴。
 +6. 让窗户背面朝下打印，就像新部件躺着的样子，然后把它粘到底面上。也可以让墙背面朝下，把窗户和墙一起打印：倾斜的窗台不需要支撑。
 diff --git a/docs/guide/zh-tw/03-shapes.md b/docs/guide/zh-tw/03-shapes.md
-index 66c956db4..51702820b 100644
+index 90d6126e3..a09be643f 100644
 --- a/docs/guide/zh-tw/03-shapes.md
 +++ b/docs/guide/zh-tw/03-shapes.md
-@@ -317,3 +317,26 @@ layerling 的每個零件都從一個形狀開始。其餘一切都是由形狀
+@@ -318,3 +318,26 @@ layerling 的每個零件都從一個形狀開始。其餘一切都是由形狀
  設定下方的 {{ui:inspector.pattiesSvg}} 會把板的邊緣和每個圖形儲存為以公釐為單位的圖面，用於雷射切割機或割字機。
  
  圖案板是網格，和匯入的模型一樣：可以成組、切割，並匯出為 STL 或 3MF；STEP 匯出會略過它。
@@ -9746,7 +9746,7 @@ index 66c956db4..51702820b 100644
 +5. 選取牆，開啟 {{ui:inspector.surfaceTexture}}，選擇 {{ui:surfaceTexture.bricks}}。磚塊會在窗戶周圍停止，窗戶保留一塊平滑的底面以便黏貼。
 +6. 讓窗戶背面朝下列印，就像新部件躺著的樣子，然後把它黏到底面上。也可以讓牆背面朝下，把窗戶和牆一起列印：傾斜的窗台不需支撐。
 diff --git a/docs/skills/layerling-mcp-skill/SKILL.md b/docs/skills/layerling-mcp-skill/SKILL.md
-index e12bbb2a1..7698c06f4 100644
+index b774f20db..ae53e67fc 100644
 --- a/docs/skills/layerling-mcp-skill/SKILL.md
 +++ b/docs/skills/layerling-mcp-skill/SKILL.md
 @@ -86,6 +86,7 @@ layerling_list_objects({ editorNumber })
@@ -9761,13 +9761,13 @@ index e12bbb2a1..7698c06f4 100644
  
  Creating
  - `shape_settings` - the settings of a shape kind; ask before using any beyond the ones `create_shape` shows.
--- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), screw holes, ports, enclosure parts, loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
-+- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, IKEA Skådis hooks, bins, round cups and pegboards (`skadis` with `skadisPart`), screw holes, ports, enclosure parts, building parts for model houses (`archPart`), loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
+-- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, Wall-System parts (`skadis` with `skadisPart`): Nordic Hook, Nordic Box, Nordic Cup and Nordic Board for pegboards with 5 × 15 mm slots on the common 40 mm grid, screw holes, ports, enclosure parts, loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
++- `create_shape` - every shape of the editor: basics, threads, springs, gears, Hirth joints, pulleys, hinges, Gridfinity, Wall-System parts (`skadis` with `skadisPart`): Nordic Hook, Nordic Box, Nordic Cup and Nordic Board for pegboards with 5 × 15 mm slots on the common 40 mm grid, screw holes, ports, enclosure parts, building parts for model houses (`archPart`), loft, vase (a decanter stopper among its lids), pattern plate, text, sketch.
  - `text_block` (several lines), `layer_text` / `layer_icon` (layered multicolour text or SVG icon tag), `create_qr_code`, `create_sbc_board` (Raspberry Pi, ESP32, Arduino ... true to size), `create_fan`, `create_folding_handle` (a carry handle that folds flat, printed in place with its lugs and pins, on a face or in a tray of its own), `create_tool_insert` (a tray with pockets fitted to tools, from a photo of them on a sheet of paper or from an SVG; box insert or Gridfinity block), `reference_image`.
  - `sweep_sketch` (a section along a path), `loft_sketches` (between two sketch bodies), `sketch_from_section`, `sketch_from_face` (start a mating part from an outline), `sketch_from_outline` (whole objects seen onto the workplane).
  - `import_file` (STL, OBJ, 3MF, STEP, SVG, DXF, ZIP), `import_mesh` (raw triangles), `add_font` / `list_fonts`.
 diff --git a/scripts/layerling-mcp-shape-settings.mjs b/scripts/layerling-mcp-shape-settings.mjs
-index 0d5960d63..8d8e45ace 100644
+index b0410275f..f887ca302 100644
 --- a/scripts/layerling-mcp-shape-settings.mjs
 +++ b/scripts/layerling-mcp-shape-settings.mjs
 @@ -245,6 +245,24 @@ export const settingKinds = {
@@ -9796,7 +9796,7 @@ index 0d5960d63..8d8e45ace 100644
    torusTubeRatio: ["torus"],
    torusAngle: ["torus"],
 diff --git a/scripts/layerling-mcp-tools.mjs b/scripts/layerling-mcp-tools.mjs
-index c0d389ab5..6ae2038c5 100644
+index de68df398..3691944e6 100644
 --- a/scripts/layerling-mcp-tools.mjs
 +++ b/scripts/layerling-mcp-tools.mjs
 @@ -23,7 +23,7 @@ export const editorTargetSchema = {
@@ -9834,20 +9834,20 @@ index c0d389ab5..6ae2038c5 100644
    torusTubeRatio: { type: "number", description: "Torus only: how thick the tube is seen from above, as a share of the torus's outer size, 0.01 to 1: at 0.5 the hole closes, above it the tube is wider than the ring and leaves a dimple on top and below, and 1 is a sphere. The height only squashes or stretches the tube, so a flat ring keeps its hole; resizing the torus scales the tube along. A tube as thick as the torus is high keeps the torus an exact CAD body." },
    torusAngle: { type: "number", description: "Torus only: how far the tube's cut runs round its own middle, centred on its bottom so the gap opens at the top, in degrees (1 to 360; 360 is a whole tube, 180 the lower half with a flat top). Below 360 a straight chord closes the cut; the bottom always stays on the floor of the frame." },
 diff --git a/tests/e2e/shapeLibraryList.e2e.ts b/tests/e2e/shapeLibraryList.e2e.ts
-index d4a342869..05913e1f9 100644
+index f55d9c563..2c505adbb 100644
 --- a/tests/e2e/shapeLibraryList.e2e.ts
 +++ b/tests/e2e/shapeLibraryList.e2e.ts
 @@ -77,7 +77,7 @@ describe("the shape library in sections (#1170)", () => {
      // The names in their order, each with the number of shapes its row in SHAPE_LIBRARY_SECTIONS names: a new shape
      // changes a number there, not here.
      const names = ["Basic shapes", "Vessels, tubes & transitions", "Holes & cut-outs", "Connections", "Enclosure parts", "Mechanics & moving parts",
--      "Systems & templates", "Lettering & signs", "Decorative outlines", "Helpers"];
-+      "Systems & templates", "Lettering & signs", "Decorative outlines", "Helpers", "Houses & building parts"];
+-      "Systems & templates", "Wall-System", "Lettering & signs", "Decorative outlines", "Helpers"];
++      "Systems & templates", "Wall-System", "Lettering & signs", "Decorative outlines", "Helpers", "Houses & building parts"];
      expect(SHAPE_LIBRARY_SECTIONS).toHaveLength(names.length);
      expect(headings).toEqual(names.map((name, index) => `${name}${SHAPE_LIBRARY_SECTIONS[index].shapes.length}`));
      expect([...panel.querySelectorAll(".shape-library-toggle")].every((button) => button.getAttribute("aria-expanded") === "true")).toBe(true);
 diff --git a/tests/tools/renderShapeIcons.tool.ts b/tests/tools/renderShapeIcons.tool.ts
-index e0e2d4c03..d7eb28c54 100644
+index 3ceddac77..3c22fdec1 100644
 --- a/tests/tools/renderShapeIcons.tool.ts
 +++ b/tests/tools/renderShapeIcons.tool.ts
 @@ -34,6 +34,7 @@ import { createHirthGeometry } from "@/lib/hirthGeometry";
@@ -9858,7 +9858,7 @@ index e0e2d4c03..d7eb28c54 100644
  import manifoldModule from "manifold-3d";
  import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
  import { rememberManifoldRuntime } from "@/lib/manifoldHandle";
-@@ -880,3 +881,31 @@ describe("palette icon of the SBC board (#1098)", () => {
+@@ -1005,3 +1006,31 @@ describe("palette icons of the Nordic Hook and the tools beside the shapes", ()
      });
    });
  });
